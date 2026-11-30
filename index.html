@@ -80,7 +80,7 @@ ul.pts li { margin: 3px 0; max-width: 72ch; }
 .subj-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 .subj-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .brand span b { color: var(--accent); font-weight: 600; }
-@media (max-width: 520px) { .subjects { margin-left: 0; width: 100%; display: grid; grid-template-columns: 1fr 1fr; border-radius: 14px; } .subj-btn { padding: 8px 6px; font-size: .84rem; border-radius: 10px; } }
+@media (max-width: 520px) { .subjects { margin-left: 0; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 14px; } .subj-btn { padding: 8px 4px; font-size: .8rem; border-radius: 10px; } }
 
 /* Controles */
 .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 20px; }
@@ -184,7 +184,7 @@ textarea { width: 100%; min-height: 96px; resize: vertical; font: .95rem/1.5 var
 <header class="top">
   <div class="wrap top-inner">
     <div class="brand"><h1>Repaso de medicina</h1><span>Grupo 5-4 · <b id="subj-label">Reumatología</b></span></div>
-    <div class="subjects" role="group" aria-label="Materia"><button class="subj-btn" type="button" data-subj="reuma" aria-pressed="true">Reumatología</button><button class="subj-btn" type="button" data-subj="farma" aria-pressed="false">Farmacología</button><button class="subj-btn" type="button" data-subj="ciru" aria-pressed="false">Cirugía</button><button class="subj-btn" type="button" data-subj="pivote" aria-pressed="false">Datos pivote</button></div>
+    <div class="subjects" role="group" aria-label="Materia"><button class="subj-btn" type="button" data-subj="reuma" aria-pressed="true">Reumatología</button><button class="subj-btn" type="button" data-subj="farma" aria-pressed="false">Farmacología</button><button class="subj-btn" type="button" data-subj="ciru" aria-pressed="false">Cirugía</button><button class="subj-btn" type="button" data-subj="pivote" aria-pressed="false">Datos pivote</button><button class="subj-btn" type="button" data-subj="imagen" aria-pressed="false">Imagen</button></div>
     <nav class="tabs" role="tablist" aria-label="Secciones">
       <button class="tab" role="tab" id="tab-resumen" data-view="resumen">Resumen</button>
       <button class="tab" role="tab" id="tab-cuestionario" data-view="cuestionario">Cuestionario</button>
@@ -767,6 +767,126 @@ textarea { width: 100%; min-height: 96px; resize: vertical; font: .95rem/1.5 var
       <tr><td>Anormalidad paraclínica</td><td>Anemia en la BH, creatinina elevada, alteración en la Rx</td></tr>
     </table></div>
     <p class="key"><b>Complemento (no viene en la presentación):</b> <b>síntoma</b> = manifestación subjetiva que refiere el paciente; <b>signo</b> = manifestación objetiva que el médico encuentra o mide en la exploración.</p>
+  </article>
+</div>
+<div class="subj-sum" data-subj="imagen" hidden>
+  <p class="lede">Lo más importante de los apuntes de Imagen: ultrasonido obstétrico (embarazo temprano, ectópico, primer y segundo trimestre) y apendicitis aguda (clínica, Alvarado, ultrasonido y tomografía). Los valores clave vienen <span class="lab">resaltados así</span>; los marcados «de clase» no son umbrales universales.</p>
+  <div class="controls chips" data-nav="imagen"></div>
+
+  <article class="topic" id="sum-UT">
+    <h3>1. Ultrasonido en el embarazo temprano</h3>
+    <ul class="pts">
+      <li>Ante una prueba casera positiva se confirma con <b>β-hCG en sangre</b> (producida por el trofoblasto; confirma, cuantifica y sirve de seguimiento) y <b>ultrasonido pélvico</b> transvaginal o transabdominal. El USG temprano busca <b>localizar el saco y valorar la evolución</b>.</li>
+      <li><b>Una sola β-hCG no localiza el embarazo ni confirma su viabilidad.</b></li>
+      <li><b>Estructuras tempranas</b> en orden: reacción decidual y endometrio engrosado → saco gestacional → saco vitelino → embrión → amnios → actividad cardiaca (según la edad gestacional).</li>
+      <li><b>Signo intradecidual:</b> saco dentro del endometrio con halo ecogénico (reacción decidual) y vascularidad periférica; orienta a gestación intrauterina.</li>
+      <li><b>Doble saco decidual:</b> <b>dos anillos ecogénicos</b> alrededor del saco; aumenta la certeza de embarazo intrauterino.</li>
+      <li><b>Decidua ≠ corion:</b> la decidua es endometrio materno modificado; el corion es membrana extraembrionaria fetal (del trofoblasto). La decidua no se convierte en corion.</li>
+      <li><b>Datos de mal pronóstico:</b> saco irregular, alteración decidual o coriónica, amnios pequeño, saco vitelino anormal, desproporción embrión-saco, ausencia de embrión cuando ya debería verse, FC embrionaria anormal, hemorragia o separación. Un hallazgo aislado no siempre significa pérdida.</li>
+      <li><b>Hemorragia subcoriónica:</b> sangre entre el corion y la pared uterina; heterogénea o ecogénica, cambia con el tiempo, <b>sin vascularidad interna</b>; se valora tamaño y localización. No significa necesariamente pérdida, y la actividad cardiaca no garantiza buena evolución.</li>
+    </ul>
+  </article>
+
+  <article class="topic" id="sum-EC">
+    <h3>2. Embarazo de localización desconocida y ectópico</h3>
+    <ul class="pts">
+      <li><b>Localización desconocida:</b> prueba positiva sin embarazo intrauterino ni ectópico definitivos. Puede ser intrauterino muy temprano, ectópico o pérdida ya resuelta. Seguimiento: β-hCG cuantitativa seriada (cada <span class="lab">~48 h</span>), USG transvaginal y vigilancia hemodinámica. <b>La β-hCG no tiene que duplicarse exactamente cada 48 h.</b></li>
+      <li><b>Urgencia:</b> inestabilidad o sospecha de ruptura → atención inmediata, sin esperar la β-hCG seriada.</li>
+      <li><b>Ectópico:</b> implantación fuera de la cavidad endometrial. Más frecuente: <b>trompa, región ampular</b>. Otras: intersticial, ovárica, cervical, abdominal, cicatriz de cesárea.</li>
+      <li><b>Signos:</b> <b>anillo tubárico o signo del bagel</b> (imagen anular anexial); <b>anillo de fuego</b> (vascularidad periférica en Doppler; <b>no es exclusivo</b>, también en el cuerpo lúteo); <b>saco pseudogestacional</b> (líquido intrauterino que simula un saco, sin sus estructuras); <b>líquido libre</b> (si es sangre: hemoperitoneo, sugiere ruptura).</li>
+      <li><b>Confirma el ectópico:</b> saco gestacional extrauterino con <b>saco vitelino o embrión</b>.</li>
+    </ul>
+    <div class="tbl-wrap"><table>
+      <tr><th>Zona discriminatoria (de clase)</th><th>β-hCG</th></tr>
+      <tr><td>USG transabdominal</td><td><span class="lab">6,500 mUI/mL</span></td></tr>
+      <tr><td>USG transvaginal</td><td><span class="lab">4,500 mUI/mL</span> (algunos protocolos usan hasta 3,500 como valor conservador)</td></tr>
+    </table></div>
+    <ul class="pts">
+      <li>No ver saco intrauterino por encima de la zona discriminatoria <b>aumenta la sospecha</b>, pero <b>no confirma</b> el ectópico.</li>
+      <li><b>Tratamiento:</b> expectante en casos seleccionados, <b>metotrexato</b> si se cumplen criterios, o cirugía (<b>salpingostomía o salpingectomía</b>). <b>No se retira el ovario de rutina.</b></li>
+    </ul>
+  </article>
+
+  <article class="topic" id="sum-T1">
+    <h3>3. Primer trimestre: tamizaje cromosómico</h3>
+    <ul class="pts">
+      <li>Ventana: <span class="lab">11 a 13 + 6 semanas</span>. Estima el riesgo de <b>trisomías 21, 18 y 13</b> combinando marcadores ecográficos y bioquímicos.</li>
+      <li><b>LCC / CRL</b> (longitud cráneo-rabadilla): medición fundamental para la <b>edad gestacional</b> en el primer trimestre y para interpretar la TN.</li>
+      <li><b>Translucencia nucal:</b> líquido en la parte posterior del cuello; corte medio sagital, feto en posición neutra, imagen ampliada, distinguir piel de amnios, medir el grosor máximo. Valores de clase <span class="lab">2.5 y 3 mm</span>, pero se interpreta según la LCC. <b>Es marcador de riesgo, no diagnóstico.</b></li>
+      <li><b>Hueso nasal:</b> presente, ausente o hipoplásico; ausencia o hipoplasia → mayor riesgo de <b>trisomía 21</b>, sin confirmarla.</li>
+      <li><b>Ductus venoso:</b> comunica la vena umbilical intrahepática con la <b>vena cava inferior</b>; Doppler. <b>Onda A</b> = contracción auricular; normal anterógrada; <b>ausente o reversa = anormal</b> (riesgo cromosómico y cardiaco).</li>
+      <li>También se revisan: actividad cardiaca, cráneo y plexos coroideos, perfil y órbitas, columna, pared abdominal, extremidades, número de fetos, placenta e inserción del cordón.</li>
+    </ul>
+    <div class="tbl-wrap"><table>
+      <tr><th>Estudio</th><th>Tipo</th></tr>
+      <tr><td>Translucencia nucal</td><td>Marcador ecográfico (tamizaje)</td></tr>
+      <tr><td>β-hCG libre y PAPP-A</td><td>Marcadores bioquímicos (tamizaje)</td></tr>
+      <tr><td>ADN fetal libre circulante</td><td><b>Tamizaje</b>, no diagnóstico definitivo</td></tr>
+      <tr><td>Biopsia de vellosidades coriónicas</td><td><b>Diagnóstico</b> invasivo (tejido coriónico); no implica romper el amnios</td></tr>
+      <tr><td>Amniocentesis</td><td><b>Diagnóstico</b> invasivo (líquido amniótico guiado por USG)</td></tr>
+    </table></div>
+  </article>
+
+  <article class="topic" id="sum-T2">
+    <h3>4. Segundo trimestre: ultrasonido estructural</h3>
+    <ul class="pts">
+      <li>Ventana de clase: <span class="lab">18–22 semanas</span>; dura ~45–50 min. Revisa cabeza (cráneo, ventrículos, plexos), cara (perfil, hueso nasal, órbitas, labios, mandíbula), corazón (<b>4 cámaras</b>, tractos de salida aórtico y pulmonar), tórax (pulmones, diafragma), abdomen (hígado, estómago, riñones, vejiga, pared), columna, extremidades y cordón.</li>
+      <li><b>Cordón normal: 3 vasos = 2 arterias y 1 vena.</b> La <b>arteria umbilical única</b> obliga a una evaluación anatómica más detallada.</li>
+      <li><b>Biometría:</b> <b>DBP</b> (diámetro biparietal), <b>CC</b> (circunferencia cefálica), <b>CA</b> (circunferencia abdominal), <b>LF</b> (longitud femoral).</li>
+      <li><b>Percentiles:</b> p50 = mediana; p10 = 10 % de los fetos está en ese valor o por debajo; p90 = 90 %. <b>&lt;p10 no es automáticamente restricción del crecimiento</b>: se integra con la evolución y el contexto.</li>
+      <li><b>Restricción del crecimiento:</b> causas maternas (desnutrición, diabetes, HTA, enfermedad renal, hepática, autoinmune), placentarias y fetales (cromosómicas, malformaciones).</li>
+      <li><b>Líquido amniótico:</b> <b>ILA</b> = dividir el útero en 4 cuadrantes, medir el bolsillo vertical más profundo de cada uno sin partes fetales ni cordón y <b>sumar</b>. <b>Bolsillo vertical máximo:</b> <span class="lab">≤2 cm bajo</span> (oligohidramnios), <span class="lab">&gt;8 cm alto</span> (polihidramnios).</li>
+      <li><b>Placenta:</b> localización, apariencia, relación con el cérvix, inserción del cordón. El grado de madurez placentaria <b>no</b> define por sí solo el bienestar fetal ni cuándo terminar el embarazo.</li>
+      <li><b>Marcadores blandos:</b> pliegue nucal engrosado, dilatación urinaria, foco ecogénico intracardiaco, alteraciones cardiacas, de extremidades o intracraneales, bandas amnióticas, arteria umbilical única. No diagnostican aneuploidía. <b>Translucencia nucal = primer trimestre; pliegue nucal = segundo trimestre.</b></li>
+      <li><b>Doppler:</b> el del ductus venoso es parte del tamizaje del primer trimestre; el Doppler obstétrico complementario se pide según hallazgos y la pregunta clínica.</li>
+    </ul>
+  </article>
+
+  <article class="topic" id="sum-AQ">
+    <h3>5. Apendicitis aguda: anatomía, fisiopatología y clínica</h3>
+    <ul class="pts">
+      <li>Inflamación aguda del apéndice, habitualmente por <b>obstrucción de su luz</b>; causa frecuente de abdomen agudo.</li>
+      <li><b>Anatomía:</b> tubo de fondo ciego en fosa ilíaca derecha; nace de la pared <b>posteromedial del ciego</b>, <span class="lab">2–3 cm</span> por debajo de la válvula ileocecal; mide <span class="lab">3–20 cm</span>; diámetro normal <span class="lab">≤6 mm</span>; rico en tejido linfoide. Hasta 30 posiciones: <b>retrocecal</b> (difícil de ver por USG) y <b>pélvica</b> (29.2 % de clase, por corroborar).</li>
+      <li><b>Epidemiología (de clase):</b> 7–12 % de la población; niños, adolescentes y adultos jóvenes; pico ~22 años.</li>
+      <li><b>Fisiopatología:</b> obstrucción → secreciones y ↑ presión → proliferación bacteriana → compromiso vascular → isquemia y necrosis → perforación → absceso, plastrón o peritonitis.</li>
+      <li><b>Causas de obstrucción:</b> <b>fecalitos</b>, <b>hiperplasia linfoide</b>, semillas y cuerpos extraños, parásitos, tumores.</li>
+      <li><b>Clasificación:</b> no complicada (sin perforación ni absceso) y complicada (perforación, gangrena, absceso o plastrón, peritonitis).</li>
+      <li><b>Clínica:</b> malestar, anorexia, náuseas y vómito, dolor <b>periumbilical que migra a fosa ilíaca derecha</b>, fiebre, dolor a la palpación, leucocitosis y neutrofilia. La posición del apéndice cambia la localización del dolor.</li>
+      <li>No confundir: dolor a la palpación en el <b>punto de McBurney</b> ≠ <b>signo de Blumberg</b> (dolor de rebote al retirar la presión).</li>
+    </ul>
+    <div class="tbl-wrap"><table>
+      <tr><th>Escala de Alvarado</th><th>Puntos</th></tr>
+      <tr><td>Migración del dolor a FID</td><td>1</td></tr>
+      <tr><td>Anorexia</td><td>1</td></tr>
+      <tr><td>Náuseas o vómito</td><td>1</td></tr>
+      <tr><td>Dolor a la palpación en FID</td><td><b>2</b></td></tr>
+      <tr><td>Rebote</td><td>1</td></tr>
+      <tr><td>Fiebre</td><td>1</td></tr>
+      <tr><td>Leucocitosis</td><td><b>2</b></td></tr>
+      <tr><td>Neutrofilia / desviación a la izquierda</td><td>1</td></tr>
+      <tr><td><b>Total</b></td><td><b>10</b></td></tr>
+    </table></div>
+    <p class="key"><b>Interpretación:</b> 0–4 baja, 5–6 intermedia, 7–8 alta, 9–10 muy alta probabilidad. Apoya la clínica pero no sustituye la exploración ni la imagen.</p>
+  </article>
+
+  <article class="topic" id="sum-AG">
+    <h3>6. Apendicitis: diagnóstico por imagen</h3>
+    <ul class="pts">
+      <li><b>Ultrasonido:</b> útil en niños y para evitar radiación. Apéndice normal: tubular de fondo ciego, <b>≤6 mm</b>, pared sin engrosamiento, puede tener aire, líquido o heces, se comprime, sin inflamación de la grasa.</li>
+      <li><b>Hallazgos sugestivos:</b> diámetro <span class="lab">&gt;6 mm</span> (<span class="lab">&gt;7 mm</span> muy sugestivo según el profesor), pared <span class="lab">&gt;3 mm</span>, <b>no compresible</b>, edema, <b>fecalito</b>, grasa periapendicular ecogénica, dolor focal con el transductor, asas vecinas con poco peristaltismo.</li>
+      <li><b>Técnica:</b> cortes longitudinales y transversales, seguir el trayecto y <b>ver el extremo distal</b>, medir diámetro y pared, comprobar compresibilidad, buscar fecalitos, cambios inflamatorios y perforación o absceso.</li>
+      <li><b>Limitaciones:</b> posición retrocecal o pélvica. <b>No ver el apéndice no descarta apendicitis.</b></li>
+      <li><b>Tomografía</b> (con contraste IV, ideal en ciertas situaciones): ↑ diámetro, pared engrosada, <b>realce anormal</b> con contraste, <b>estriación de la grasa periapendicular</b> (hallazgo importante), fecalito, engrosamiento del ciego o válvula ileocecal, colecciones, perforación.</li>
+      <li><b>Contraste IV:</b> realce de la pared, vascularización, estructuras vecinas y complicaciones. <b>Contraste oral: no es rutinario</b>; se usa en casos seleccionados (fugas de anastomosis, algunos traumas). En trauma grave no se retrasa la atención.</li>
+      <li><b>Perforada:</b> contaminación peritoneal, abscesos, peritonitis, <b>plastrón</b> (reacción inflamatoria localizada que intenta contener el proceso).</li>
+      <li>El diagnóstico integra historia, evolución del dolor, exploración, laboratorio e imagen; no todo dolor abdominal requiere TC.</li>
+    </ul>
+    <div class="tbl-wrap"><table>
+      <tr><th>Pregunta</th><th>Respuesta</th></tr>
+      <tr><td>Confirmación definitiva</td><td><b>Histopatología</b> de la pieza quirúrgica</td></tr>
+      <tr><td>Imagen de gran utilidad en adultos</td><td><b>TC de abdomen y pelvis con contraste IV</b></td></tr>
+      <tr><td>Niños y embarazadas</td><td><b>Ultrasonido</b> primero; en embarazadas no concluyente, <b>resonancia</b></td></tr>
+    </table></div>
   </article>
 </div>
 </section>
@@ -2313,6 +2433,315 @@ const GENS = {
       ['Dolor de cabeza que aparece cada mes y desaparece en 2 días', 'Recurrente / intermitente'],
       ['Episodios de palpitaciones que van y vienen desde hace un año', 'Recurrente / intermitente']]);
     return { kind: 'choice', ans: S[1], opts: ['Agudo / súbito', 'Crónico / progresivo', 'Recurrente / intermitente'], q: `${S[0]}. ¿Cómo describes su cronología?`, sol: `La cronología de inicio y desarrollo es lo más importante de un dato pivote: cambia por completo el diagnóstico diferencial. → <b>${S[1]}</b>.` }; } },
+};
+
+    return { TOPICS, MC, OP, FC, CASES, GENS };
+  } },
+  imagen: { name: "Imagen", calcLede: "Ejercicios con datos nuevos en cada intento: puntaje e interpretación de Alvarado, hallazgos del ultrasonido del apéndice, estudio de imagen indicado, ILA y bolsillo vertical máximo, β-hCG y zona discriminatoria, signos ecográficos, tamizaje o diagnóstico, ventana de cada estudio, percentiles y biometría. Usa punto o coma para decimales. Al calificar verás la explicación. Se aprueba con <b>80 %</b>.", load() {
+const TOPICS = { UT: 'Embarazo temprano', EC: 'Ectópico y localización desconocida', T1: 'Primer trimestre (tamizaje)', T2: 'Segundo trimestre (estructural)', AQ: 'Apendicitis: clínica y Alvarado', AG: 'Apendicitis: imagen' };
+
+const MC = [
+['UT','Ante una prueba casera de embarazo positiva, ¿qué estudios iniciales se hacen?',['β-hCG en sangre y ultrasonido pélvico','Tomografía de abdomen','Solo urocultivo','Amniocentesis'],'La β-hCG confirma y el USG localiza.'],
+['UT','La β-hCG es producida por:',['El tejido trofoblástico','La hipófisis materna','El ovario','El hígado fetal'],'Apoya el diagnóstico y el seguimiento.'],
+['UT','Una sola medición de β-hCG:',['No localiza el embarazo ni confirma por sí sola su viabilidad','Confirma que es intrauterino','Descarta el ectópico','Determina el sexo fetal'],'Es una excepción clave del apunte.'],
+['UT','Objetivo principal del ultrasonido en el embarazo temprano:',['Localizar el saco gestacional y valorar la evolución','Estudiar la anatomía fetal completa','Medir el fémur','Ver la placenta madura'],'No es lo mismo que el estudio anatómico posterior.'],
+['UT','¿Cuál es la primera estructura que aparece en el orden del apunte?',['Reacción decidual y engrosamiento endometrial','Embrión','Amnios','Actividad cardiaca'],'Luego saco gestacional, saco vitelino, embrión, amnios y latido.'],
+['UT','El signo intradecidual consiste en:',['Saco gestacional dentro del endometrio con halo ecogénico','Dos anillos ecogénicos','Anillo vascular anexial','Líquido intrauterino que simula un saco'],'Orienta a gestación intrauterina temprana.'],
+['UT','El signo del doble saco decidual se caracteriza por:',['Dos anillos ecogénicos alrededor del saco gestacional','Un saco en la trompa','Vascularidad en anillo','Ausencia de saco'],'Aumenta la certeza de embarazo intrauterino.'],
+['UT','La decidua es:',['Endometrio materno modificado durante el embarazo','Membrana fetal derivada del trofoblasto','El saco vitelino','El cordón umbilical'],'El corion es la membrana fetal; son distintos.'],
+['UT','El corion es:',['Una membrana extraembrionaria de origen fetal derivada del trofoblasto','Endometrio materno','Tejido del ovario','El amnios'],'La decidua no se transforma en corion.'],
+['UT','¿Cuál NO es un hallazgo de mal pronóstico en el embarazo temprano?',['Doble saco decidual bien definido','Saco gestacional irregular','Amnios pequeño respecto al saco','Ausencia de embrión cuando ya debería verse'],'El doble saco aumenta la certeza de embarazo intrauterino.'],
+['UT','La hemorragia subcoriónica se localiza:',['Entre el corion y la pared uterina','Dentro del saco vitelino','En la trompa','En el ovario'],'Generalmente sin vascularidad interna.'],
+['UT','Característica de la hemorragia subcoriónica en el Doppler:',['Generalmente no presenta vascularidad interna','Vascularidad en anillo de fuego','Flujo arterial intenso','Onda A reversa'],'Su apariencia cambia con el tiempo.'],
+['UT','Una hemorragia subcoriónica:',['No significa necesariamente que el embarazo se perderá','Siempre indica aborto','Confirma ectópico','Es normal y nunca se vigila'],'Se valora su tamaño y localización.'],
+['UT','Los porcentajes de 30 % y 80 % mencionados en clase sobre la hemorragia subcoriónica son:',['Estimaciones visuales, no puntos de corte pronósticos universales','Criterios para interrumpir el embarazo','Valores de β-hCG','Percentiles de crecimiento'],'Aclaración del apunte.'],
+
+['EC','Embarazo de localización desconocida significa:',['Prueba positiva sin embarazo intrauterino ni ectópico definitivo en el ultrasonido','Embarazo ectópico confirmado','Embarazo gemelar','Embarazo en el segundo trimestre'],'Puede ser intrauterino muy temprano, ectópico o pérdida resuelta.'],
+['EC','Intervalo habitual entre mediciones seriadas de β-hCG:',['Aproximadamente 48 horas','15 minutos','1 mes','1 año'],'Junto con USG transvaginal de seguimiento.'],
+['EC','Respecto a la β-hCG seriada:',['No tiene que duplicarse exactamente cada 48 horas','Debe duplicarse exacto o es ectópico','Debe triplicarse','No sirve para seguimiento'],'Se interpreta según el valor inicial y el contexto.'],
+['EC','Paciente con sospecha de ectópico roto e inestabilidad hemodinámica:',['Atención urgente sin esperar la β-hCG seriada','Repetir β-hCG en 48 h','Tamizaje del primer trimestre','Alta y control'],'La urgencia tiene prioridad.'],
+['EC','Localización más frecuente del embarazo ectópico:',['Trompa, región ampular','Ovario','Cérvix','Abdomen'],'Otras: intersticial, ovárica, cervical, abdominal, cicatriz de cesárea.'],
+['EC','El anillo tubárico o signo del bagel es:',['Imagen anular anexial que puede ser el saco ectópico rodeado de trofoblasto','Dos anillos intrauterinos','Líquido libre','Placenta previa'],'Es un signo ecográfico de ectópico.'],
+['EC','El signo del anillo de fuego:',['Es vascularidad periférica en Doppler y no es exclusivo del ectópico','Confirma siempre el ectópico','Es un hallazgo de apendicitis','Solo ocurre en el útero'],'También se ve en el cuerpo lúteo.'],
+['EC','¿En qué otra estructura puede verse el anillo de fuego?',['Cuerpo lúteo','Saco vitelino','Cordón umbilical','Apéndice'],'Excepción clásica del apunte.'],
+['EC','El saco pseudogestacional es:',['Líquido dentro de la cavidad uterina que simula un saco, sin sus estructuras','Un saco intrauterino verdadero','Un saco ectópico con embrión','El saco vitelino'],'Puede confundir al estudiante.'],
+['EC','El líquido libre pélvico en contexto de ectópico puede sugerir:',['Ruptura y hemoperitoneo','Embarazo normal','Polihidramnios','Apendicitis siempre'],'Si el líquido corresponde a sangre.'],
+['EC','Hallazgo que CONFIRMA un embarazo ectópico:',['Saco gestacional extrauterino con saco vitelino o embrión','Anillo de fuego aislado','β-hCG de 2,000','Líquido libre escaso'],'Es el hallazgo definitivo.'],
+['EC','Zona discriminatoria de β-hCG por vía transvaginal mencionada en clase:',['4,500 mUI/mL','6,500 mUI/mL','450 mUI/mL','45,000 mUI/mL'],'Transabdominal: 6,500. Algunos protocolos usan hasta 3,500.'],
+['EC','Zona discriminatoria por vía transabdominal mencionada en clase:',['6,500 mUI/mL','4,500 mUI/mL','1,000 mUI/mL','25,000 mUI/mL'],'No son umbrales universales.'],
+['EC','No ver saco intrauterino con β-hCG por encima de la zona discriminatoria:',['Aumenta la sospecha de ectópico, pero no lo confirma por sí solo','Confirma el ectópico','Descarta el embarazo','Es normal siempre'],'Perla del apunte.'],
+['EC','Valor conservador transvaginal que pueden usar algunos protocolos:',['Hasta 3,500 mUI/mL','10,000 mUI/mL','500 mUI/mL','No existen protocolos'],'Para no diagnosticar mal un embarazo viable.'],
+['EC','Opciones de tratamiento del embarazo ectópico:',['Expectante, metotrexato o cirugía según el caso','Solo reposo','Solo antibióticos','Amniocentesis'],'Cirugía: salpingostomía o salpingectomía.'],
+['EC','En un ectópico tubárico, ¿se retira el ovario de rutina?',['No; el tratamiento se dirige a la localización afectada','Sí, siempre','Solo si es derecho','Siempre ambos ovarios'],'Excepción del apunte.'],
+
+['T1','Ventana del tamizaje del primer trimestre:',['11 a 13 + 6 semanas','6 a 8 semanas','18 a 22 semanas','30 a 34 semanas'],'Estima el riesgo de trisomías 21, 18 y 13.'],
+['T1','El tamizaje del primer trimestre busca estimar el riesgo de:',['Trisomías 21, 18 y 13','Diabetes gestacional','Placenta previa','Apendicitis'],'Combina marcadores ecográficos y bioquímicos.'],
+['T1','Medición fundamental para la edad gestacional en el primer trimestre:',['Longitud cráneo-rabadilla (LCC o CRL)','Longitud femoral','Circunferencia abdominal','ILA'],'También es necesaria para interpretar la TN.'],
+['T1','La translucencia nucal es:',['El espacio de líquido en la región posterior del cuello fetal','El hueso de la nariz','Un vaso venoso','La placenta'],'Se mide en el primer trimestre.'],
+['T1','¿Cuál NO es un requisito para medir la translucencia nucal?',['Que el feto esté en flexión forzada','Corte medio sagital','Imagen ampliada','Diferenciar la piel del amnios'],'El feto debe estar en posición neutra.'],
+['T1','Una translucencia nucal aumentada es:',['Un marcador de riesgo, no un diagnóstico cromosómico','Diagnóstico de trisomía 21','Siempre normal','Indicación de cesárea'],'Se interpreta según la LCC.'],
+['T1','Valores de translucencia nucal comentados en clase:',['2.5 y 3 mm','25 y 30 mm','0.1 mm','10 cm'],'No se aplica un único punto de corte a todos los fetos.'],
+['T1','La ausencia o hipoplasia del hueso nasal se relaciona con:',['Mayor riesgo de trisomía 21, sin confirmarla','Diagnóstico seguro de trisomía 18','Embarazo ectópico','Placenta madura'],'Se evalúa en el perfil fetal.'],
+['T1','El ductus venoso comunica:',['La vena umbilical intrahepática con la vena cava inferior','La aorta con la pulmonar','Las arterias umbilicales','El estómago con el intestino'],'Se evalúa con Doppler.'],
+['T1','La onda A del ductus venoso corresponde a:',['La contracción auricular','La sístole ventricular','El llenado placentario','La respiración fetal'],'Normal: flujo anterógrado.'],
+['T1','Onda A ausente o reversa en el ductus venoso:',['Hallazgo anormal: mayor riesgo cromosómico y cardiaco','Normal','Indica embarazo ectópico','Indica polihidramnios'],'Perla de examen.'],
+['T1','Marcadores bioquímicos del tamizaje del primer trimestre:',['β-hCG libre y PAPP-A','Troponina y CK','PCR y VSG','Glucosa y urea'],'Complementan la translucencia nucal.'],
+['T1','El ADN fetal libre circulante es:',['Una prueba de tamizaje, no diagnóstica','El diagnóstico definitivo','Un estudio invasivo','Un marcador de ectópico'],'Excepción importante.'],
+['T1','Estudio diagnóstico invasivo que obtiene tejido coriónico:',['Biopsia de vellosidades coriónicas','Amniocentesis','ADN fetal libre','Translucencia nucal'],'Permite estudios cromosómicos y genéticos.'],
+['T1','La amniocentesis consiste en:',['Obtener líquido amniótico por punción guiada por ultrasonido','Tomar sangre materna','Medir el cuello fetal','Hacer una biopsia de placenta'],'Analiza células fetales.'],
+['T1','La biopsia de vellosidades coriónicas:',['No implica necesariamente romper el amnios ni perder el embarazo','Siempre rompe el amnios','Es un tamizaje no invasivo','Se hace a las 30 semanas'],'Requiere indicación y consentimiento.'],
+
+['T2','Ventana del ultrasonido estructural mencionada en clase:',['18 a 22 semanas','11 a 13 + 6 semanas','6 a 8 semanas','36 a 40 semanas'],'Los protocolos pueden variar un poco.'],
+['T2','Duración aproximada del ultrasonido estructural según la docente:',['45–50 minutos','5 minutos','3 horas','1 día'],'Depende de la posición fetal.'],
+['T2','En el corazón fetal, el estructural revisa:',['Vista de 4 cámaras y tractos de salida aórtico y pulmonar','Solo la frecuencia','Solo el pericardio','Nada'],'Además proporciones y características.'],
+['T2','Composición del cordón umbilical normal:',['Dos arterias y una vena','Una arteria y dos venas','Una arteria y una vena','Tres arterias'],'Tres vasos.'],
+['T2','La arteria umbilical única:',['Requiere evaluación anatómica fetal más detallada','Es siempre normal y no requiere nada','Confirma trisomía 21','Indica embarazo ectópico'],'Para descartar anomalías asociadas.'],
+['T2','¿Qué significa DBP en biometría fetal?',['Diámetro biparietal','Densidad de baja placenta','Doppler de bajo pulso','Distancia del borde pélvico'],'Junto con CC, CA y LF.'],
+['T2','¿Qué significa CA en biometría fetal?',['Circunferencia abdominal','Cráneo anterior','Cordón arterial','Cavidad amniótica'],'La CC es la circunferencia cefálica.'],
+['T2','El percentil 50 corresponde a:',['La mediana','El 50 % por encima de lo normal','Un feto pequeño','Un feto grande'],'Es el valor central.'],
+['T2','Un feto por debajo del percentil 10:',['Requiere valoración, pero no es automáticamente restricción del crecimiento','Siempre tiene restricción','Es normal y no se vigila','Debe nacer de inmediato'],'Se integra con la evolución y el contexto.'],
+['T2','¿Cuál es un factor materno de restricción del crecimiento?',['Hipertensión','Polihidramnios','Cordón de 3 vasos','Hueso nasal presente'],'También diabetes, desnutrición, enfermedad renal, hepática y autoinmune.'],
+['T2','¿Cómo se calcula el ILA?',['Se divide el útero en 4 cuadrantes y se suman los bolsillos verticales más profundos','Se mide un solo bolsillo','Se pesa el líquido','Se mide la placenta'],'Evitando partes fetales y cordón.'],
+['T2','Bolsillo vertical máximo de 1.8 cm se considera:',['Bajo (oligohidramnios)','Normal','Elevado','Polihidramnios'],'≤2 cm es bajo; >8 cm es elevado.'],
+['T2','Bolsillo vertical máximo de 9.5 cm se considera:',['Elevado (polihidramnios)','Bajo','Normal','Oligohidramnios'],'Más de 8 cm.'],
+['T2','El grado de madurez placentaria por sí solo:',['No determina el bienestar fetal ni cuándo terminar el embarazo','Indica cesárea inmediata','Define el sexo fetal','Diagnostica ectópico'],'Excepción importante.'],
+['T2','Diferencia entre translucencia nucal y pliegue nucal:',['La TN se mide en el primer trimestre y el pliegue nucal en el segundo','Son lo mismo','La TN es del tercer trimestre','El pliegue se mide en la semana 6'],'No confundirlos.'],
+['T2','Los marcadores blandos del segundo trimestre:',['No diagnostican por sí solos una aneuploidía','Confirman trisomía','Son siempre normales','Sustituyen la amniocentesis'],'Ej.: foco ecogénico intracardiaco, pliegue nucal engrosado.'],
+['T2','El Doppler obstétrico complementario se solicita:',['Según los hallazgos del estructural y la pregunta clínica','A todas las embarazadas a las 6 semanas','Nunca','Solo para ver el sexo'],'El del ductus venoso es parte del tamizaje del primer trimestre.'],
+
+['AQ','La apendicitis aguda se asocia habitualmente a:',['Obstrucción de la luz apendicular','Exceso de fibra','Hipertiroidismo','Embarazo ectópico'],'Es el mecanismo habitual.'],
+['AQ','El apéndice se origina en:',['La pared posteromedial del ciego','La pared lateral del colon ascendente','El íleon terminal','El colon sigmoides'],'2–3 cm por debajo de la válvula ileocecal.'],
+['AQ','Distancia del origen del apéndice a la válvula ileocecal:',['2–3 cm por debajo','10 cm por encima','En la misma válvula','20 cm por debajo'],'Perla de examen.'],
+['AQ','Longitud del apéndice según el apunte:',['3–20 cm','1 mm','50 cm','Siempre 5 cm'],'Es variable.'],
+['AQ','Diámetro normal aproximado del apéndice:',['Hasta 6 mm','Hasta 15 mm','Hasta 1 mm','Más de 10 mm'],'Mayor de 6 mm es sugestivo de apendicitis.'],
+['AQ','Posición que dificulta la visualización del apéndice por ultrasonido:',['Retrocecal','Anterior','Preileal','Subhepática siempre visible'],'También la pélvica.'],
+['AQ','Pico de edad de presentación mencionado en clase:',['Cerca de los 22 años','A los 70 años','Al nacer','A los 50 años'],'Más frecuente en niños, adolescentes y adultos jóvenes.'],
+['AQ','¿Cuál NO es causa de obstrucción apendicular?',['Hipertensión arterial','Fecalitos','Hiperplasia linfoide','Parásitos'],'También semillas, cuerpos extraños y tumores.'],
+['AQ','Orden de la fisiopatología:',['Obstrucción → presión → bacterias → compromiso vascular → necrosis → perforación','Perforación → obstrucción → fiebre','Necrosis → obstrucción → bacterias','Bacterias → perforación → obstrucción'],'Si progresa: absceso, plastrón o peritonitis.'],
+['AQ','Es apendicitis complicada:',['Perforación, gangrena, absceso o plastrón','Inflamación sin perforación','Dolor periumbilical leve','Apéndice de 5 mm'],'La no complicada no tiene perforación ni absceso.'],
+['AQ','Evolución característica del dolor en la apendicitis:',['Periumbilical y luego migra a la fosa ilíaca derecha','Empieza en la FID y migra al hombro','Solo lumbar','Solo en el epigastrio sin cambio'],'Puede variar según la posición del apéndice.'],
+['AQ','Puntuación máxima de la escala de Alvarado:',['10','15','7','5'],'Perla de examen.'],
+['AQ','Criterios de Alvarado que valen 2 puntos:',['Dolor a la palpación en FID y leucocitosis','Anorexia y fiebre','Náuseas y rebote','Migración y neutrofilia'],'Los demás valen 1.'],
+['AQ','Paciente con Alvarado de 7 puntos:',['Probabilidad alta','Probabilidad baja','Probabilidad intermedia','Descarta apendicitis'],'7–8 alta; 9–10 muy alta.'],
+['AQ','Alvarado de 3 puntos:',['Probabilidad baja (0–4)','Probabilidad muy alta','Indica cirugía inmediata','Confirma apendicitis'],'La escala no sustituye la exploración ni la imagen.'],
+['AQ','El signo de Blumberg corresponde a:',['Dolor de rebote al retirar la presión','Dolor a la palpación en el punto de McBurney','Dolor periumbilical','Fiebre'],'No confundir con el punto de McBurney.'],
+
+['AG','¿En qué pacientes es especialmente útil el ultrasonido para apendicitis?',['Niños y cuando se busca evitar radiación','Solo adultos mayores','Pacientes con trauma grave','Nunca'],'Y en embarazadas como primer estudio.'],
+['AG','Hallazgo ecográfico sugestivo de apendicitis:',['Diámetro mayor de 6 mm','Diámetro de 4 mm compresible','Apéndice con aire y compresible','Grasa normal'],'Mayor de 7 mm fue destacado por el profesor.'],
+['AG','Grosor de pared apendicular sugestivo de apendicitis:',['Mayor de 3 mm','Mayor de 30 mm','Menor de 1 mm','No se mide'],'Junto con edema de la pared.'],
+['AG','Un apéndice inflamado en ultrasonido suele ser:',['No compresible','Compresible','Invisible siempre','De 2 mm'],'Perla de examen.'],
+['AG','En la técnica de ultrasonido es importante:',['Visualizar el extremo distal del apéndice','Ver solo la base','Medir el ovario','No comprimir'],'No basta con ver solo una parte del trayecto.'],
+['AG','Si no se visualiza el apéndice en el ultrasonido:',['No se descarta la apendicitis','Se descarta la apendicitis','Se confirma la apendicitis','Se da de alta siempre'],'Puede ser por posición retrocecal o pélvica.'],
+['AG','Hallazgo tomográfico importante que refleja inflamación alrededor del apéndice:',['Estriación o aumento de densidad de la grasa periapendicular','Ausencia de gas','Hígado normal','Riñón pequeño'],'Perla de examen.'],
+['AG','El contraste intravenoso en la TC permite:',['Valorar el realce de la pared y las complicaciones','Ver el apéndice sin radiación','Diagnosticar embarazo','Nada'],'También la vascularización.'],
+['AG','El contraste oral para diagnosticar apendicitis:',['No es rutinario','Es obligatorio siempre','Sustituye al IV','Se da en embarazadas siempre'],'Se usa en casos seleccionados.'],
+['AG','Situación en que se mencionó el uso de contraste oral:',['Valorar fugas de anastomosis tras cirugía o algunos traumas','Toda apendicitis','Primer trimestre','Ectópico'],'En trauma grave no debe retrasar la atención.'],
+['AG','El plastrón apendicular es:',['Reacción inflamatoria localizada donde estructuras vecinas rodean el proceso','Un tumor maligno','Un fecalito','Un apéndice normal'],'Puede acompañarse de absceso.'],
+['AG','¿Qué confirma DEFINITIVAMENTE la apendicitis?',['La histopatología de la pieza quirúrgica','La tomografía','El ultrasonido','La escala de Alvarado'],'Perla: no es lo mismo que el mejor estudio de imagen.'],
+['AG','Estudio de imagen de gran utilidad en adultos con sospecha de apendicitis:',['TC de abdomen y pelvis con contraste IV','Radiografía de cráneo','Ecocardiograma','Mastografía'],'La confirmación definitiva es la histopatología.'],
+['AG','En una embarazada con ultrasonido no concluyente para apendicitis puede considerarse:',['Resonancia magnética','TC con contraste oral siempre','Amniocentesis','Nada'],'Evita radiación.'],
+['AG','El diagnóstico de apendicitis debe basarse en:',['Historia, evolución del dolor, exploración, laboratorio e imagen','Solo la imagen','Solo el laboratorio','Solo la escala de Alvarado'],'Y la comunicación entre urgencias, radiología y cirugía.'],
+];
+
+const OP = [
+['UT','Describe los estudios iniciales y las estructuras del ultrasonido en el embarazo temprano.','Se confirma con β-hCG en sangre, producida por el trofoblasto, y ultrasonido pélvico transvaginal o transabdominal para localizar el saco y valorar la evolución; una sola β-hCG no localiza el embarazo ni confirma viabilidad. Estructuras en orden: reacción decidual con endometrio engrosado, saco gestacional, saco vitelino, embrión, amnios y actividad cardiaca, según la edad gestacional y la vía del estudio.',[['β-hCG','hcg'],['trofoblasto','trofoblast'],['ultrasonido transvaginal / pélvico','transvaginal','pelvico','pélvico'],['saco gestacional','saco gestacional'],['saco vitelino','vitelino'],['embrión / amnios','embrion','embrión','amnios'],['actividad cardiaca','cardiaca','cardíaca','latido']]],
+['UT','Explica el signo intradecidual, el doble saco decidual y la diferencia entre decidua y corion.','Signo intradecidual: saco dentro del endometrio con halo ecogénico por la reacción decidual y vascularidad periférica; orienta a gestación intrauterina temprana. Doble saco decidual: dos anillos ecogénicos alrededor del saco que aumentan la certeza de embarazo intrauterino. La decidua es el endometrio materno modificado; el corion es una membrana extraembrionaria de origen fetal derivada del trofoblasto; la decidua no se convierte en corion.',[['intradecidual','intradecidual'],['halo ecogénico','halo','ecogenic','ecogénic'],['dos anillos','dos anillos','doble'],['intrauterino','intrauterin'],['decidua = endometrio materno','endometrio','materno'],['corion = membrana fetal','fetal','trofoblast']]],
+['UT','¿Qué es la hemorragia subcoriónica y cómo se interpreta?','Es una colección de sangre entre el corion y la pared uterina; se ve heterogénea o ecogénica, cambia con el tiempo y generalmente no tiene vascularidad interna. Se valora su tamaño y localización respecto al saco. Los porcentajes de clase (30 % y 80 %) son estimaciones visuales, no puntos de corte. No significa necesariamente pérdida del embarazo, y la actividad cardiaca no garantiza una evolución favorable.',[['entre corion y pared uterina','corion','pared uterina'],['heterogénea / ecogénica','heterogen','heterogén','ecogenic','ecogénic'],['sin vascularidad interna','vascularidad'],['tamaño y localización','tamaño','tamano','localizac'],['no es necesariamente pérdida','perdida','pérdida','aborto'],['latido no garantiza','garantiza']]],
+['EC','Define embarazo de localización desconocida y explica su seguimiento.','Prueba de embarazo positiva sin embarazo intrauterino ni ectópico definitivos en el ultrasonido. Puede ser un intrauterino muy temprano, un ectópico o una pérdida ya resuelta. Se sigue con β-hCG cuantitativa seriada cada 48 horas aproximadamente (no tiene que duplicarse exactamente), ultrasonido transvaginal y vigilancia de síntomas y estabilidad hemodinámica; ante inestabilidad o sospecha de ruptura se atiende de urgencia sin esperar la β-hCG.',[['prueba positiva sin localización','positiva','no se ve','sin embarazo'],['ectópico','ectopic','ectópic'],['β-hCG seriada','seriad','hcg'],['48 horas','48'],['no se duplica exacto','duplic'],['transvaginal','transvaginal'],['inestabilidad / urgencia','inestab','urgen']]],
+['EC','Describe los signos ecográficos del embarazo ectópico y qué lo confirma.','Anillo tubárico o signo del bagel: imagen anular anexial que puede ser el saco ectópico rodeado de trofoblasto. Anillo de fuego: vascularidad periférica en Doppler, no exclusivo del ectópico porque también aparece en el cuerpo lúteo. Saco pseudogestacional: líquido intrauterino que simula un saco sin sus estructuras. Líquido libre pélvico: si es sangre, hemoperitoneo y posible ruptura. Lo confirma un saco gestacional extrauterino con saco vitelino o embrión.',[['bagel / anillo tubárico','bagel','tubaric','tubáric'],['anillo de fuego','anillo de fuego','fuego'],['cuerpo lúteo','luteo','lúteo'],['pseudogestacional','pseudogest','pseudo'],['líquido libre / hemoperitoneo','liquido libre','líquido libre','hemoperiton'],['saco vitelino o embrión extrauterino','vitelino','embrion','embrión']]],
+['EC','Explica la zona discriminatoria y el tratamiento del embarazo ectópico.','La zona discriminatoria es el valor de β-hCG por encima del cual debería verse un saco intrauterino: en clase, 6,500 mUI/mL transabdominal y 4,500 transvaginal, aunque no son universales y algunos protocolos usan hasta 3,500. No ver saco por encima aumenta la sospecha de ectópico pero no lo confirma. Tratamiento: expectante en casos seleccionados, metotrexato si cumple criterios o cirugía (salpingostomía o salpingectomía); no se retira el ovario de rutina.',[['6,500 transabdominal','6500','6,500','6 500'],['4,500 transvaginal','4500','4,500','4 500'],['no confirma','no confirma','sospecha'],['expectante','expectante'],['metotrexato','metotrexato'],['salpingostomía / salpingectomía','salping'],['no retirar ovario','ovario']]],
+['T1','Describe el tamizaje del primer trimestre: ventana, objetivo y marcadores ecográficos.','Se realiza de las 11 a las 13 + 6 semanas para estimar el riesgo de trisomías 21, 18 y 13. La LCC establece la edad gestacional e interpreta la translucencia nucal. La translucencia nucal se mide en corte sagital con el feto en posición neutra, imagen ampliada y distinguiendo piel de amnios; aumentada es marcador de riesgo. Hueso nasal ausente o hipoplásico aumenta el riesgo de trisomía 21. Ductus venoso con onda A ausente o reversa es anormal.',[['11 a 13+6','11','13'],['trisomías 21, 18 y 13','trisom'],['LCC / CRL','lcc','crl','craneo','cráneo'],['translucencia nucal','translucencia'],['hueso nasal','hueso nasal','nasal'],['ductus venoso','ductus'],['onda A reversa','onda a','reversa']]],
+['T1','Diferencia los estudios de tamizaje de los diagnósticos en el primer trimestre.','Tamizaje: translucencia nucal (marcador ecográfico), β-hCG libre y PAPP-A (marcadores bioquímicos) y ADN fetal libre circulante, que estima el riesgo pero no es diagnóstico definitivo. Diagnósticos invasivos: biopsia de vellosidades coriónicas, que obtiene tejido coriónico para estudio cromosómico y genético sin implicar necesariamente romper el amnios, y amniocentesis, que obtiene líquido amniótico por punción guiada por ultrasonido. Ambos requieren indicación, riesgos y consentimiento informado.',[['tamizaje','tamiz'],['PAPP-A','papp'],['ADN fetal libre','adn'],['no diagnóstico','no es diagnost','no diagnost','tamizaje, no'],['biopsia de vellosidades','vellosidad'],['amniocentesis','amniocentesis'],['consentimiento','consentimiento']]],
+['T2','Describe el ultrasonido estructural del segundo trimestre y el cordón umbilical.','Se realiza a las 18–22 semanas (puede durar 45–50 min) y evalúa la anatomía fetal: cabeza (cráneo, ventrículos, plexos), cara (perfil, hueso nasal, órbitas, labios, mandíbula), corazón (cuatro cámaras y tractos de salida aórtico y pulmonar), tórax, abdomen (hígado, estómago, riñones, vejiga, pared), columna, extremidades y cordón. El cordón normal tiene dos arterias y una vena; la arteria umbilical única requiere evaluación anatómica detallada.',[['18–22 semanas','18','22'],['anatomía fetal','anatom'],['cuatro cámaras','cuatro camaras','cuatro cámaras','4 camaras','4 cámaras'],['tractos de salida','tracto'],['dos arterias y una vena','dos arterias','una vena'],['arteria umbilical única','arteria umbilical unica','arteria umbilical única','unica']]],
+['T2','Explica la biometría fetal, los percentiles y la evaluación del líquido amniótico.','Biometría: DBP (diámetro biparietal), CC (circunferencia cefálica), CA (circunferencia abdominal) y LF (longitud femoral) para valorar tamaño y peso. Percentil 50 es la mediana; por debajo del percentil 10 requiere valoración, pero no es automáticamente restricción del crecimiento. Líquido amniótico: ILA dividiendo el útero en cuatro cuadrantes y sumando el bolsillo vertical más profundo de cada uno, o bolsillo vertical máximo: 2 cm o menos bajo (oligohidramnios) y más de 8 cm elevado (polihidramnios).',[['DBP / CC / CA / LF','biparietal','dbp','femoral'],['percentil 10','percentil 10','p10'],['no es automáticamente restricción','restricc'],['ILA cuatro cuadrantes','cuadrante','ila'],['sumar','suma'],['oligohidramnios ≤2 cm','oligohidr','2 cm'],['polihidramnios >8 cm','polihidr','8 cm']]],
+['T2','Explica los marcadores blandos del segundo trimestre, la diferencia con la translucencia nucal y el papel del Doppler.','Marcadores blandos: pliegue nucal engrosado, dilatación de vías urinarias, foco ecogénico intracardiaco, alteraciones cardiacas, de extremidades o intracraneales, bandas amnióticas y arteria umbilical única; aumentan el riesgo pero no diagnostican aneuploidía. La translucencia nucal se mide en el primer trimestre y el pliegue nucal en el segundo. El Doppler del ductus venoso forma parte del tamizaje del primer trimestre; el Doppler obstétrico complementario se pide según los hallazgos del estructural y la pregunta clínica.',[['pliegue nucal','pliegue'],['foco ecogénico','foco'],['no diagnostican','no diagnost'],['TN primer trimestre','primer trimestre'],['pliegue segundo trimestre','segundo trimestre'],['Doppler según hallazgos','doppler'],['ductus venoso','ductus']]],
+['AQ','Describe la anatomía del apéndice y la fisiopatología de la apendicitis.','El apéndice es un tubo de fondo ciego en fosa ilíaca derecha que nace de la pared posteromedial del ciego, 2–3 cm por debajo de la válvula ileocecal; mide 3–20 cm, su diámetro normal es de hasta 6 mm y tiene tejido linfoide; puede ser retrocecal o pélvico. La apendicitis inicia con obstrucción de la luz (fecalitos, hiperplasia linfoide, cuerpos extraños, parásitos, tumores), aumento de presión, proliferación bacteriana, compromiso vascular, isquemia y necrosis, perforación y absceso, plastrón o peritonitis.',[['posteromedial del ciego','posteromedial','ciego'],['válvula ileocecal','ileocecal'],['6 mm','6 mm'],['retrocecal / pélvico','retrocecal','pelvic','pélvic'],['obstrucción de la luz','obstruc'],['fecalito / hiperplasia linfoide','fecalito','linfoide'],['isquemia / necrosis / perforación','isquemia','necrosis','perforac']]],
+['AQ','Describe la clínica de la apendicitis y la escala de Alvarado con su interpretación.','Malestar, anorexia, náuseas y vómito, dolor periumbilical que migra a fosa ilíaca derecha, fiebre, dolor a la palpación, leucocitosis y neutrofilia. Alvarado: migración del dolor 1, anorexia 1, náuseas o vómito 1, dolor en FID 2, rebote 1, fiebre 1, leucocitosis 2 y neutrofilia 1, total 10. Interpretación: 0–4 baja, 5–6 intermedia, 7–8 alta y 9–10 muy alta probabilidad. Apoya la clínica pero no sustituye la exploración ni la imagen.',[['periumbilical → FID','periumbilical','fosa iliaca','fosa ilíaca'],['anorexia','anorexia'],['leucocitosis','leucocitosis'],['Alvarado','alvarado'],['total 10','10'],['dolor en FID y leucocitosis = 2','2'],['7–8 alta','alta','7']]],
+['AG','Describe los hallazgos de apendicitis en ultrasonido, la técnica y sus limitaciones.','Normal: tubo de fondo ciego de hasta 6 mm, pared sin engrosamiento, compresible. Sugestivos: diámetro mayor de 6 mm (más de 7 mm muy sugestivo), pared mayor de 3 mm, no compresible, edema, fecalito, grasa periapendicular ecogénica, dolor focal con el transductor y asas con poco peristaltismo. Técnica: cortes longitudinales y transversales, seguir el trayecto hasta el extremo distal, medir y comprimir. Limitaciones: posición retrocecal o pélvica; no ver el apéndice no descarta apendicitis.',[['>6 mm','6 mm','mayor de 6'],['pared >3 mm','3 mm'],['no compresible','no compresible','compresib'],['fecalito','fecalito'],['grasa periapendicular','grasa'],['extremo distal','distal'],['no ver no descarta','no descarta']]],
+['AG','Explica el papel de la tomografía, el contraste y la confirmación definitiva de la apendicitis.','La TC de abdomen y pelvis con contraste IV es muy útil en adultos: muestra aumento del diámetro, pared engrosada, realce anormal con contraste, estriación de la grasa periapendicular, fecalito, engrosamiento del ciego, colecciones o perforación. El contraste IV valora el realce y las complicaciones; el oral no es rutinario (fugas de anastomosis o algunos traumas). En niños y embarazadas se prefiere primero el ultrasonido y en embarazadas no concluyente, la resonancia. La confirmación definitiva es la histopatología de la pieza quirúrgica.',[['tomografía con contraste IV','tomograf','tc'],['realce','realce'],['grasa periapendicular','grasa'],['contraste oral no rutinario','oral'],['ultrasonido en niños y embarazadas','niño','nino','embarazad'],['resonancia','resonancia'],['histopatología','histopatolog']]],
+];
+
+const FC = [
+['UT','Estudios iniciales ante prueba positiva','β-hCG en sangre y ultrasonido pélvico.'],
+['UT','¿Qué produce la β-hCG?','El tejido trofoblástico.'],
+['UT','Limitación de una sola β-hCG','No localiza el embarazo ni confirma su viabilidad.'],
+['UT','Orden de estructuras tempranas','Reacción decidual → saco gestacional → saco vitelino → embrión → amnios → latido.'],
+['UT','Signo intradecidual','Saco dentro del endometrio con halo ecogénico.'],
+['UT','Doble saco decidual','Dos anillos ecogénicos: más certeza de embarazo intrauterino.'],
+['UT','Decidua vs corion','Decidua: endometrio materno. Corion: membrana fetal del trofoblasto.'],
+['UT','Hemorragia subcoriónica','Sangre entre corion y pared uterina; sin vascularidad interna.'],
+['EC','Embarazo de localización desconocida','Prueba positiva sin intrauterino ni ectópico definitivos en el USG.'],
+['EC','β-hCG seriada','Cada ~48 h; no tiene que duplicarse exactamente.'],
+['EC','Localización más frecuente del ectópico','Trompa, región ampular.'],
+['EC','Signo del bagel','Anillo tubárico anexial.'],
+['EC','Anillo de fuego','Vascularidad periférica; también en el cuerpo lúteo.'],
+['EC','Saco pseudogestacional','Líquido intrauterino que simula un saco.'],
+['EC','Confirma el ectópico','Saco extrauterino con saco vitelino o embrión.'],
+['EC','Zona discriminatoria (clase)','Transabdominal 6,500; transvaginal 4,500 mUI/mL.'],
+['EC','Tratamiento del ectópico','Expectante, metotrexato o cirugía; no se retira el ovario de rutina.'],
+['T1','Ventana del tamizaje','11 a 13 + 6 semanas.'],
+['T1','Objetivo del tamizaje','Riesgo de trisomías 21, 18 y 13.'],
+['T1','LCC / CRL','Edad gestacional en el primer trimestre.'],
+['T1','Translucencia nucal','Líquido en la nuca; marcador de riesgo, no diagnóstico.'],
+['T1','Hueso nasal ausente','Más riesgo de trisomía 21, sin confirmarla.'],
+['T1','Ductus venoso','Vena umbilical intrahepática → vena cava inferior.'],
+['T1','Onda A anormal','Ausente o reversa.'],
+['T1','Marcadores bioquímicos','β-hCG libre y PAPP-A.'],
+['T1','ADN fetal libre','Tamizaje, no diagnóstico.'],
+['T1','Estudios diagnósticos invasivos','Biopsia de vellosidades coriónicas y amniocentesis.'],
+['T2','Ventana del estructural','18–22 semanas.'],
+['T2','Cordón umbilical normal','Dos arterias y una vena.'],
+['T2','Biometría fetal','DBP, CC, CA y LF.'],
+['T2','Por debajo del percentil 10','Requiere valoración; no es automáticamente RCF.'],
+['T2','ILA','Suma de los bolsillos más profundos de los 4 cuadrantes.'],
+['T2','Bolsillo vertical máximo','≤2 cm bajo; >8 cm elevado.'],
+['T2','TN vs pliegue nucal','TN: primer trimestre. Pliegue: segundo trimestre.'],
+['T2','Madurez placentaria','No define por sí sola el bienestar fetal.'],
+['AQ','Mecanismo de la apendicitis','Obstrucción de la luz apendicular.'],
+['AQ','Origen del apéndice','Pared posteromedial del ciego, 2–3 cm bajo la válvula ileocecal.'],
+['AQ','Diámetro normal del apéndice','Hasta 6 mm.'],
+['AQ','Causas de obstrucción','Fecalitos, hiperplasia linfoide, cuerpos extraños, parásitos, tumores.'],
+['AQ','Evolución del dolor','Periumbilical → fosa ilíaca derecha.'],
+['AQ','Alvarado: criterios de 2 puntos','Dolor en FID y leucocitosis.'],
+['AQ','Alvarado: interpretación','0–4 baja, 5–6 intermedia, 7–8 alta, 9–10 muy alta.'],
+['AQ','Blumberg vs McBurney','Blumberg: rebote. McBurney: dolor a la palpación en ese punto.'],
+['AG','USG sugestivo de apendicitis','>6 mm, pared >3 mm, no compresible, fecalito.'],
+['AG','No ver el apéndice en el USG','No descarta apendicitis.'],
+['AG','Hallazgo clave en TC','Estriación de la grasa periapendicular.'],
+['AG','Contraste oral','No es rutinario.'],
+['AG','Confirmación definitiva','Histopatología.'],
+['AG','Imagen útil en adultos','TC de abdomen y pelvis con contraste IV.'],
+['AG','Niños y embarazadas','Ultrasonido primero; embarazada no concluyente: resonancia.'],
+];
+
+const CASES = [
+{ t:'UT', title:'Prueba casera positiva', text:'Mujer de 27 años con 6 semanas de amenorrea y prueba casera positiva, sin dolor ni sangrado. Se realiza ultrasonido transvaginal.',
+  labs:[['β-hCG','positiva'],['USG','saco intrauterino con dos anillos ecogénicos']],
+  steps:[
+   ['¿Qué estudios confirman y localizan el embarazo?',['β-hCG en sangre y ultrasonido pélvico','Solo la prueba casera','Tomografía','Amniocentesis'],'La β-hCG confirma; el USG localiza.'],
+   ['¿Cómo se llama el signo de los dos anillos ecogénicos?',['Doble saco decidual','Anillo de fuego','Signo del bagel','Saco pseudogestacional'],'Aumenta la certeza de embarazo intrauterino.'],
+   ['¿Qué estructura esperas ver después del saco gestacional?',['Saco vitelino','Placenta madura','Fémur','Cordón de 3 vasos'],'Luego embrión, amnios y latido.'],
+   ['La estructura que rodea al saco y genera el halo ecogénico es:',['La decidua (endometrio materno modificado)','El corion fetal','El amnios','El ovario'],'Decidua y corion son distintos.'],
+  ]},
+{ t:'UT', title:'Sangrado en el primer trimestre', text:'Mujer de 31 años con 9 semanas de embarazo y sangrado leve. El USG muestra embrión con latido y una colección heterogénea sin flujo entre el corion y la pared uterina.',
+  labs:[['Latido','presente'],['Colección','sin vascularidad']],
+  steps:[
+   ['¿Qué es la colección?',['Hemorragia subcoriónica','Saco pseudogestacional','Embarazo ectópico','Placenta previa'],'Sangre entre el corion y la pared uterina.'],
+   ['¿Significa que perderá el embarazo?',['No necesariamente; se vigila tamaño y localización','Sí, siempre','Sí, si es mayor de 1 mm','Confirma aborto'],'Un hallazgo aislado no siempre significa pérdida.'],
+   ['El latido presente, ¿garantiza buena evolución?',['No por completo','Sí, al 100 %','Solo si es mujer','Nunca importa'],'Excepción del apunte.'],
+  ]},
+{ t:'EC', title:'Dolor pélvico y β-hCG alta sin saco', text:'Mujer de 29 años con dolor en fosa ilíaca izquierda y manchado. β-hCG de 5,200 mUI/mL. En el USG transvaginal no hay saco intrauterino; en el anexo izquierdo hay una imagen anular con vascularidad periférica.',
+  labs:[['β-hCG','5,200 mUI/mL'],['USG','útero vacío, imagen anular anexial'],['TA','110/70']],
+  steps:[
+   ['Con esa β-hCG y sin saco intrauterino por vía transvaginal, ¿qué concluyes?',['Está por encima de la zona discriminatoria de clase (4,500): aumenta la sospecha de ectópico, sin confirmarlo','Es un embarazo intrauterino normal','Se descarta el embarazo','Es normal no ver nada'],'La zona discriminatoria no confirma por sí sola.'],
+   ['¿Cómo se llama la imagen anular anexial?',['Anillo tubárico o signo del bagel','Doble saco decidual','Signo intradecidual','Pliegue nucal'],'Puede ser el saco ectópico rodeado de trofoblasto.'],
+   ['La vascularidad periférica (anillo de fuego), ¿es exclusiva del ectópico?',['No, también aparece en el cuerpo lúteo','Sí, siempre','Solo en apendicitis','Solo en embarazos gemelares'],'Excepción clásica.'],
+   ['¿Qué hallazgo confirmaría el ectópico?',['Saco extrauterino con saco vitelino o embrión','β-hCG mayor de 1,000','Útero vacío','Dolor'],'Es el hallazgo definitivo.'],
+  ]},
+{ t:'EC', title:'Ectópico roto', text:'Mujer de 24 años con dolor abdominal intenso, palidez, TA 80/50 y FC 128. Prueba de embarazo positiva. El USG muestra abundante líquido libre ecogénico en la pelvis.',
+  labs:[['TA','80/50'],['FC','128'],['USG','líquido libre abundante']],
+  steps:[
+   ['¿Qué sugiere el líquido libre en este contexto?',['Hemoperitoneo por ruptura de un ectópico','Polihidramnios','Hemorragia subcoriónica','Algo normal'],'Si el líquido es sangre.'],
+   ['¿Esperas otra β-hCG en 48 h antes de actuar?',['No: atención urgente; no se espera el seguimiento seriado','Sí, siempre','Sí, y una tomografía','Sí, y un tamizaje'],'La inestabilidad tiene prioridad.'],
+   ['¿Cuál es la localización más probable del ectópico?',['Trompa, región ampular','Ovario','Cuello uterino','Cicatriz de cesárea siempre'],'Es la más frecuente.'],
+   ['En la cirugía, ¿se retira el ovario de rutina?',['No; se trata la trompa (salpingostomía o salpingectomía)','Sí, siempre','Se retiran ambos ovarios','Se retira el útero'],'Excepción del apunte.'],
+  ]},
+{ t:'T1', title:'Tamizaje a las 12 semanas', text:'Mujer de 38 años con 12 semanas por LCC. El USG muestra translucencia nucal aumentada, hueso nasal no visible y onda A reversa en el ductus venoso.',
+  labs:[['Semanas','12'],['TN','aumentada'],['Hueso nasal','no visible'],['Ductus venoso','onda A reversa']],
+  steps:[
+   ['¿Está en la ventana del tamizaje del primer trimestre?',['Sí, es de 11 a 13 + 6 semanas','No, debe ser a las 20 semanas','No, debe ser a las 6','No existe ventana'],'Ventana del apunte.'],
+   ['¿Qué significa la translucencia nucal aumentada?',['Es un marcador de riesgo, no un diagnóstico cromosómico','Confirma trisomía 21','Es normal','Indica ectópico'],'Se interpreta según la LCC.'],
+   ['La onda A reversa del ductus venoso es:',['Anormal: mayor riesgo cromosómico y cardiaco','Normal','Signo de embarazo gemelar','Signo de apendicitis'],'La normal es anterógrada.'],
+   ['La paciente quiere un diagnóstico definitivo. ¿Qué ofreces?',['Biopsia de vellosidades coriónicas o amniocentesis','ADN fetal libre como diagnóstico definitivo','Repetir la TN','Nada'],'El ADN fetal libre es tamizaje, no diagnóstico.'],
+  ]},
+{ t:'T2', title:'Ultrasonido estructural a las 20 semanas', text:'Embarazo de 20 semanas. El cordón tiene solo dos vasos. La biometría está en el percentil 8 y el bolsillo vertical máximo mide 1.6 cm.',
+  labs:[['Semanas','20'],['Cordón','2 vasos'],['Biometría','percentil 8'],['Bolsillo vertical máximo','1.6 cm']],
+  steps:[
+   ['¿Qué tiene el cordón umbilical?',['Arteria umbilical única (lo normal es 2 arterias y 1 vena)','Es normal','Tres arterias','Dos venas'],'Requiere evaluación anatómica detallada.'],
+   ['El percentil 8, ¿significa restricción del crecimiento?',['No automáticamente; requiere valoración con la evolución y el contexto','Sí, siempre','Es un feto grande','Es normal sin vigilancia'],'Excepción del apunte.'],
+   ['¿Cómo interpretas el bolsillo vertical de 1.6 cm?',['Bajo: oligohidramnios','Normal','Elevado: polihidramnios','No se puede medir'],'≤2 cm es bajo.'],
+   ['¿Qué estudio puede complementarse según estos hallazgos?',['Doppler obstétrico según la indicación clínica','Tamizaje del primer trimestre','β-hCG cuantitativa','Ninguno'],'Se pide según los hallazgos del estructural.'],
+  ]},
+{ t:'AQ', title:'Joven con dolor que migró', text:'Hombre de 20 años con dolor periumbilical que migró a la fosa ilíaca derecha, anorexia, náuseas, fiebre de 38.2 °C, dolor a la palpación en FID y rebote positivo.',
+  labs:[['Leucocitos','15,400/mm³'],['Neutrófilos','84 %']],
+  steps:[
+   ['¿Cuánto suma en la escala de Alvarado?',['10 puntos','6 puntos','8 puntos','4 puntos'],'Migración 1 + anorexia 1 + náusea 1 + dolor FID 2 + rebote 1 + fiebre 1 + leucocitosis 2 + neutrofilia 1 = 10.'],
+   ['¿Cómo se interpreta?',['Probabilidad muy alta (9–10)','Baja','Intermedia','Descarta apendicitis'],'Apoya la clínica.'],
+   ['¿Cuál es el mecanismo fisiopatológico habitual?',['Obstrucción de la luz apendicular','Infección viral primaria','Isquemia por trombosis arterial','Torsión'],'Por fecalitos o hiperplasia linfoide, entre otros.'],
+   ['El dolor al retirar súbitamente la presión se llama:',['Signo de Blumberg (rebote)','Punto de McBurney','Signo de Murphy','Signo del bagel'],'No confundir con McBurney.'],
+  ]},
+{ t:'AG', title:'Niño con sospecha de apendicitis', text:'Niño de 9 años con dolor en FID y Alvarado de 6 puntos. Se realiza ultrasonido.',
+  labs:[['Diámetro apendicular','8 mm'],['Pared','4 mm'],['Compresión','no compresible'],['Otros','fecalito y grasa ecogénica']],
+  steps:[
+   ['¿Por qué se eligió ultrasonido como primer estudio?',['Es útil en niños y evita radiación','Es el gold standard','Porque la TC está prohibida','No había otra opción'],'En niños suele preferirse inicialmente.'],
+   ['¿Cómo interpretas los hallazgos?',['Sugestivos de apendicitis','Apéndice normal','Embarazo ectópico','Imposible interpretar'],'>6 mm, pared >3 mm, no compresible, fecalito.'],
+   ['¿Qué parte del apéndice es importante visualizar en la técnica?',['El extremo distal','Solo la base','El ovario','El riñón'],'No basta con ver solo una parte del trayecto.'],
+   ['¿Qué confirma definitivamente el diagnóstico?',['La histopatología de la pieza quirúrgica','El ultrasonido','La escala de Alvarado','La biometría'],'Perla de examen.'],
+  ]},
+{ t:'AG', title:'Adulto con ultrasonido no concluyente', text:'Mujer de 35 años, no embarazada, con dolor en FID. En el ultrasonido no se logra ver el apéndice, que probablemente es retrocecal.',
+  labs:[['USG','apéndice no visualizado']],
+  steps:[
+   ['¿Se descarta apendicitis porque no se vio el apéndice?',['No, no visualizarlo no la descarta','Sí, se descarta','Sí, si no hay fiebre','Solo en hombres'],'La posición retrocecal dificulta la visión.'],
+   ['¿Qué estudio de imagen es de gran utilidad en adultos?',['TC de abdomen y pelvis con contraste IV','Radiografía de tórax','Mastografía','Densitometría'],'Muestra el apéndice y sus complicaciones.'],
+   ['¿Qué hallazgo tomográfico refleja inflamación de los tejidos vecinos?',['Estriación de la grasa periapendicular','Hígado graso','Riñón pequeño','Vesícula llena'],'Perla de examen.'],
+   ['¿Necesita contraste oral?',['No es rutinario para diagnosticar apendicitis','Sí, siempre','Solo contraste oral sin IV','Nunca se usa contraste'],'El IV valora el realce de la pared.'],
+  ]},
+{ t:'AG', title:'Embarazada con dolor en FID', text:'Mujer de 26 años con 22 semanas de embarazo, dolor en fosa ilíaca derecha y leucocitosis. El ultrasonido no es concluyente.',
+  labs:[['Semanas','22'],['USG','no concluyente']],
+  steps:[
+   ['¿Qué estudio de imagen se prefiere primero en embarazadas?',['Ultrasonido','TC con contraste','Radiografía simple','Gammagrafía'],'Para evitar radiación.'],
+   ['Si el ultrasonido no es concluyente, ¿qué puede considerarse?',['Resonancia magnética','TC con contraste oral siempre','Amniocentesis','Esperar al parto'],'Según el apunte.'],
+   ['Si se perfora el apéndice, ¿qué puede formarse?',['Absceso, plastrón o peritonitis','Placenta previa','Hemorragia subcoriónica','Hueso nasal'],'Complicaciones de la apendicitis.'],
+  ]},
+];
+
+const GENS = {
+  alvarado: { t: 'AQ', name: 'Puntaje de Alvarado', make() {
+    const C = [['migración del dolor a FID', 1], ['anorexia', 1], ['náuseas o vómito', 1], ['dolor a la palpación en FID', 2], ['rebote', 1], ['fiebre', 1], ['leucocitosis', 2], ['neutrofilia', 1]];
+    let sel = C.filter(() => Math.random() < 0.55); if (!sel.length) sel = [pick(C)];
+    const ans = sel.reduce((a, c) => a + c[1], 0);
+    const interp = ans <= 4 ? 'baja' : ans <= 6 ? 'intermedia' : ans <= 8 ? 'alta' : 'muy alta';
+    return { kind: 'num', ans, tol: 0, unit: 'puntos', q: `Paciente con: <b>${sel.map(c => c[0]).join(', ')}</b>. ¿Cuántos puntos suma en la escala de Alvarado?`, sol: `${sel.map(c => `${c[0]} ${c[1]}`).join(' + ')} = <b>${ans} puntos</b> → probabilidad <b>${interp}</b>. (Dolor en FID y leucocitosis valen 2; los demás 1; máximo 10.)` }; } },
+  alvaradoInt: { t: 'AQ', name: 'Interpretar Alvarado', make() {
+    const v = R(0, 10), ans = v <= 4 ? 'Baja (0–4)' : v <= 6 ? 'Intermedia (5–6)' : v <= 8 ? 'Alta (7–8)' : 'Muy alta (9–10)';
+    return { kind: 'choice', ans, opts: ['Baja (0–4)', 'Intermedia (5–6)', 'Alta (7–8)', 'Muy alta (9–10)'], q: `Un paciente tiene <span class="lab">${v} puntos</span> en la escala de Alvarado. ¿Qué probabilidad de apendicitis indica?`, sol: `→ <b>${ans}</b>. La escala apoya, pero no sustituye la exploración ni la imagen.` }; } },
+  usgApendice: { t: 'AG', name: 'Ultrasonido del apéndice', make() {
+    const sug = Math.random() < 0.5;
+    const d = sug ? Rf(6.5, 11, 1) : Rf(3.5, 5.8, 1), w = sug ? Rf(3.2, 5, 1) : Rf(1.2, 2.6, 1), comp = sug ? 'no compresible' : 'compresible';
+    const extra = sug ? pick([', con fecalito', ', con grasa periapendicular ecogénica', ', con dolor focal al comprimir']) : pick([', con aire en su luz', ', sin cambios en la grasa vecina', '']);
+    const ans = sug ? 'Sugestivo de apendicitis' : 'Apéndice de aspecto normal';
+    return { kind: 'choice', ans, opts: ['Sugestivo de apendicitis', 'Apéndice de aspecto normal'], q: `USG: apéndice de <span class="lab">${d} mm</span> de diámetro, pared de <span class="lab">${w} mm</span>, ${comp}${extra}. ¿Cómo lo interpretas?`, sol: `Normal: ≤6 mm y compresible. Sugestivo: >6 mm (>7 mm muy sugestivo), pared >3 mm, no compresible, fecalito o grasa inflamada. → <b>${ans}</b>.` }; } },
+  imagenElegir: { t: 'AG', name: 'Estudio de imagen indicado', make() {
+    const S = pick([['Niño de 8 años con sospecha de apendicitis', 'Ultrasonido'], ['Embarazada con sospecha de apendicitis (primer estudio)', 'Ultrasonido'], ['Embarazada con ultrasonido no concluyente para apendicitis', 'Resonancia magnética'], ['Adulto no embarazado con sospecha de apendicitis', 'TC de abdomen y pelvis con contraste IV'], ['¿Qué confirma definitivamente la apendicitis?', 'Histopatología']]);
+    return { kind: 'choice', ans: S[1], opts: ['Ultrasonido', 'Resonancia magnética', 'TC de abdomen y pelvis con contraste IV', 'Histopatología'], q: `${S[0]}. ¿Qué eliges?`, sol: `Niños y embarazadas: USG primero; embarazada no concluyente: RM; adultos: TC con contraste IV; confirmación definitiva: histopatología. → <b>${S[1]}</b>.` }; } },
+  ila: { t: 'T2', name: 'Índice de líquido amniótico', make() {
+    const q = [Rf(1, 7, 1), Rf(1, 7, 1), Rf(1, 7, 1), Rf(1, 7, 1)], ans = q.reduce((a, b) => a + b, 0);
+    return { kind: 'num', ans, tol: 0.1, unit: 'cm', q: `Bolsillos verticales más profundos en los 4 cuadrantes: <span class="lab">${q.join(' cm, ')} cm</span>. ¿Cuál es el ILA?`, sol: `El ILA es la suma de los cuatro: ${q.join(' + ')} = <b>${f1(ans)} cm</b>.` }; } },
+  bolsillo: { t: 'T2', name: 'Bolsillo vertical máximo', make() {
+    const v = pick([Rf(0.5, 2, 1), Rf(2.2, 7.8, 1), Rf(8.2, 12, 1)]), ans = v <= 2 ? 'Bajo (oligohidramnios)' : v > 8 ? 'Elevado (polihidramnios)' : 'Normal';
+    return { kind: 'choice', ans, opts: ['Bajo (oligohidramnios)', 'Normal', 'Elevado (polihidramnios)'], q: `Bolsillo vertical máximo de <span class="lab">${v} cm</span>. ¿Cómo lo clasificas?`, sol: `≤2 cm bajo; >8 cm elevado (según el apunte; depende del protocolo). → <b>${ans}</b>.` }; } },
+  zonaDisc: { t: 'EC', name: 'β-hCG y zona discriminatoria', make() {
+    const via = pick(['transvaginal', 'transabdominal']), z = via === 'transvaginal' ? 4500 : 6500;
+    const v = Math.random() < 0.5 ? R(z + 200, z + 4000) : R(600, z - 300), above = v > z;
+    const ans = above ? 'Por encima: aumenta la sospecha de ectópico, sin confirmarlo' : 'Por debajo: puede ser intrauterino muy temprano; seguimiento con β-hCG y USG';
+    return { kind: 'choice', ans, opts: ['Por encima: aumenta la sospecha de ectópico, sin confirmarlo', 'Por debajo: puede ser intrauterino muy temprano; seguimiento con β-hCG y USG', 'Confirma embarazo ectópico'], q: `β-hCG de <span class="lab">${v.toLocaleString('es-MX')} mUI/mL</span> sin saco intrauterino visible por ultrasonido <b>${via}</b>. ¿Cómo lo interpretas?`, sol: `Zona discriminatoria de clase: transvaginal 4,500 y transabdominal 6,500 mUI/mL (no universales). ${v.toLocaleString('es-MX')} ${above ? '>' : '<'} ${z.toLocaleString('es-MX')} → <b>${ans}</b>. Nunca confirma por sí sola.` }; } },
+  signo: { t: 'EC', name: 'Signos ecográficos', make() {
+    const S = pick([['Dos anillos ecogénicos alrededor del saco gestacional', 'Doble saco decidual'], ['Saco dentro del endometrio con halo ecogénico', 'Signo intradecidual'], ['Imagen anular en el anexo', 'Anillo tubárico (bagel)'], ['Vascularidad periférica en Doppler alrededor de una estructura anexial', 'Anillo de fuego'], ['Líquido intrauterino que simula un saco sin sus estructuras', 'Saco pseudogestacional'], ['Colección de sangre entre corion y pared uterina sin vascularidad', 'Hemorragia subcoriónica']]);
+    const all = ['Doble saco decidual', 'Signo intradecidual', 'Anillo tubárico (bagel)', 'Anillo de fuego', 'Saco pseudogestacional', 'Hemorragia subcoriónica'];
+    const opts = shuffle([S[1], ...shuffle(all.filter(x => x !== S[1])).slice(0, 3)]);
+    return { kind: 'choice', ans: S[1], opts, q: `«${S[0]}». ¿Qué signo o hallazgo es?`, sol: `→ <b>${S[1]}</b>.${S[1] === 'Anillo de fuego' ? ' Ojo: no es exclusivo del ectópico, también aparece en el cuerpo lúteo.' : ''}` }; } },
+  tamizDiag: { t: 'T1', name: '¿Tamizaje o diagnóstico?', make() {
+    const S = pick([['Translucencia nucal', 'Tamizaje'], ['β-hCG libre y PAPP-A', 'Tamizaje'], ['ADN fetal libre circulante', 'Tamizaje'], ['Hueso nasal', 'Tamizaje'], ['Biopsia de vellosidades coriónicas', 'Diagnóstico'], ['Amniocentesis', 'Diagnóstico']]);
+    return { kind: 'choice', ans: S[1], opts: ['Tamizaje', 'Diagnóstico'], q: `<b>${S[0]}</b>: ¿es una prueba de tamizaje o diagnóstica?`, sol: `Tamizaje: estima riesgo (TN, hueso nasal, β-hCG libre, PAPP-A, ADN fetal libre). Diagnóstico invasivo: biopsia de vellosidades coriónicas y amniocentesis. → <b>${S[1]}</b>.` }; } },
+  ventana: { t: 'T1', name: 'Semana del estudio', make() {
+    const S = pick([['Translucencia nucal', '11 a 13 + 6 semanas'], ['Tamizaje del primer trimestre con hueso nasal y ductus venoso', '11 a 13 + 6 semanas'], ['Ultrasonido estructural', '18 a 22 semanas'], ['Pliegue nucal', '18 a 22 semanas']]);
+    return { kind: 'choice', ans: S[1], opts: ['11 a 13 + 6 semanas', '18 a 22 semanas', '6 a 8 semanas', '34 a 36 semanas'], q: `¿En qué ventana se evalúa: <b>${S[0]}</b>?`, sol: `Primer trimestre (TN, hueso nasal, ductus): 11–13+6 semanas. Estructural y pliegue nucal: 18–22 semanas. → <b>${S[1]}</b>.` }; } },
+  percentil: { t: 'T2', name: 'Percentil de crecimiento', make() {
+    const p = pick([R(2, 9), R(12, 88), R(91, 98)]), ans = p < 10 ? 'Requiere valoración (no es automáticamente RCF)' : p > 90 ? 'Por encima del percentil 90' : 'Dentro del rango esperado';
+    return { kind: 'choice', ans, opts: ['Requiere valoración (no es automáticamente RCF)', 'Dentro del rango esperado', 'Por encima del percentil 90'], q: `La biometría fetal está en el <span class="lab">percentil ${p}</span>. ¿Cómo lo interpretas?`, sol: `p50 es la mediana. <p10 requiere valoración con la evolución y el contexto, pero no diagnostica restricción por sí solo. → <b>${ans}</b>.` }; } },
+  biometria: { t: 'T2', name: 'Abreviaturas de biometría', make() {
+    const S = pick([['DBP', 'Diámetro biparietal'], ['CC', 'Circunferencia cefálica'], ['CA', 'Circunferencia abdominal'], ['LF', 'Longitud femoral'], ['LCC', 'Longitud cráneo-rabadilla']]);
+    return { kind: 'choice', ans: S[1], opts: shuffle(['Diámetro biparietal', 'Circunferencia cefálica', 'Circunferencia abdominal', 'Longitud femoral', 'Longitud cráneo-rabadilla']), q: `¿Qué significa <b>${S[0]}</b>?`, sol: `→ <b>${S[1]}</b>.${S[0] === 'LCC' ? ' Es la medición para la edad gestacional en el primer trimestre.' : ' Forma parte de la biometría del segundo trimestre.'}` }; } },
 };
 
     return { TOPICS, MC, OP, FC, CASES, GENS };
