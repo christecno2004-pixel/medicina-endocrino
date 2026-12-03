@@ -1,0 +1,992 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="Cafeína bajo la lupa: infografía interactiva del Equipo 7, Grupo 5-4."><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Cafeína bajo la lupa · Equipo 7</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito:wght@400;500;600;700;800&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: cuaderno de estudio cuidado: bandas pastel que alternan crema, rubor y cacao; tarjetas con cinta washi y notas a mano en los márgenes */
+:root{
+  --cream:#FBF6F1; --paper:#FFFFFF; --blush:#F8E3DE; --cocoa:#3B2620;
+  --mocha:#4A2F27; --muted:#8A7068; --line:#EADBD3;
+  --rose:#E29A9A; --rose-d:#B45F69; --sage:#A3C1A0; --sage-d:#4C7A55;
+  --lav:#C4AEE6; --lav-d:#7256A8; --butter:#F2D28A; --butter-d:#94690F; --sky:#A5C9E8; --sky-d:#3A6C9C;
+  --f-display:"DM Serif Display",Georgia,"Times New Roman",serif;
+  --f-body:"Nunito","Segoe UI",system-ui,sans-serif;
+  --f-hand:"Caveat","Segoe Print","Comic Sans MS",cursive;
+  --f-data:"JetBrains Mono",Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--cream);color:var(--mocha);font:400 17px/1.65 var(--f-body)}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;margin:0;line-height:1.08;text-wrap:balance}
+p{margin:0}
+.mono{font-family:var(--f-data);font-variant-numeric:tabular-nums}
+.cite{opacity:.7;font-size:.82em;white-space:nowrap}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.print-only{display:none}
+
+/* ---------- bandas ---------- */
+.band{--bg:var(--cream);--fg:var(--mocha);--mut:var(--muted);--line:#EADBD3;--card:#FFFFFF;--soft:#F3E9E2;
+  background:var(--bg);color:var(--fg);padding-block:84px;position:relative;
+  padding-left:max(18px, env(safe-area-inset-left,0px));padding-right:max(18px, env(safe-area-inset-right,0px))}
+.band.pink{--bg:var(--blush);--soft:#F1D3CC;--line:#EDCBC3}
+.band.dark{--bg:var(--cocoa);--fg:#FBEFE8;--mut:#D3BDB2;--line:#5A3D33;--card:#4A3029;--soft:#5A3D33}
+.w{max-width:1100px;margin:0 auto;position:relative}
+.c-butter{--c:var(--butter);--ct:var(--butter-d)}
+.c-rose{--c:var(--rose);--ct:var(--rose-d)}
+.band.dark.c-rose{--ct:#F4B3B3}
+.c-sage{--c:var(--sage);--ct:var(--sage-d)}
+.c-lav{--c:var(--lav);--ct:var(--lav-d)}
+.c-sky{--c:var(--sky);--ct:var(--sky-d)}
+.k{color:var(--ct);font-weight:800}
+.mut{color:var(--mut)}
+
+/* puntitos de fondo como papel de cuaderno */
+.dots{background-image:radial-gradient(rgba(74,47,39,.09) 1.2px, transparent 1.3px);background-size:22px 22px}
+.band.dark.dots{background-image:radial-gradient(rgba(255,255,255,.06) 1.2px, transparent 1.3px)}
+
+/* ---------- navegación ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--cream)}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(251,246,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:10px;
+  padding-left:max(14px, env(safe-area-inset-left,0px));padding-right:max(14px, env(safe-area-inset-right,0px))}
+nav.top a{color:var(--mocha);text-decoration:none;font:700 13px var(--f-body);padding:7px 15px;border-radius:99px;white-space:nowrap;transition:background .2s}
+nav.top a i{font-style:normal;font-family:var(--f-display);color:var(--rose-d);margin-right:5px}
+nav.top a:hover{background:var(--blush)}
+
+/* ---------- detalles decorativos ---------- */
+.tape{position:relative}
+.tape::before{content:"";position:absolute;top:-12px;left:50%;width:92px;height:24px;transform:translateX(-50%) rotate(-3deg);
+  background:repeating-linear-gradient(45deg, color-mix(in srgb,var(--c,var(--rose)) 75%,#fff) 0 8px, color-mix(in srgb,var(--c,var(--rose)) 55%,#fff) 8px 16px);
+  opacity:.85;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.tape.r::before{left:auto;right:24px;transform:rotate(4deg)}
+.tape.l::before{left:24px;transform:rotate(-5deg)}
+.scribble{font:700 clamp(21px,2.4vw,26px)/1.1 var(--f-hand);color:var(--ct);display:inline-flex;gap:8px;align-items:center}
+.scribble svg{width:46px;height:30px;flex:0 0 auto}
+.scribble.tilt{transform:rotate(-3deg)}
+.sparkle{display:inline-block;width:18px;height:18px;vertical-align:middle}
+
+/* ---------- portada ---------- */
+.hero{padding-block:70px 56px;overflow:hidden;background:
+  radial-gradient(circle at 92% 10%, #F6C9C3 0, transparent 34%),
+  radial-gradient(circle at 0% 90%, #E6DAF5 0, transparent 34%),
+  radial-gradient(circle at 60% 110%, #F7E6BF 0, transparent 30%), var(--blush)}
+.hero .w{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
+.pill{display:inline-flex;gap:8px;align-items:center;font:800 11.5px var(--f-body);letter-spacing:.14em;text-transform:uppercase;background:var(--paper);color:var(--mocha);padding:7px 14px;border-radius:99px;border:1.5px solid var(--line)}
+.pill b{width:8px;height:8px;border-radius:50%;background:var(--c,var(--rose))}
+.hero h1{font-size:clamp(54px,9vw,108px);margin-block:16px 10px;color:var(--mocha);letter-spacing:-.01em}
+.hero h1 em{display:block;color:var(--rose-d)}
+.hero .lede{font-size:clamp(17px,2vw,20px);max-width:40ch}
+.hero .by{margin-top:18px;font:700 25px var(--f-hand);color:var(--rose-d)}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:24px;background:var(--mocha);color:#FBEFE8;text-decoration:none;font:800 14px var(--f-body);letter-spacing:.04em;padding:15px 26px;border-radius:99px;transition:transform .2s, box-shadow .2s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 8px 18px -6px rgba(74,47,39,.45)}
+.polaroid{background:#fff;padding:16px 16px 54px;border-radius:6px;box-shadow:0 18px 40px -18px rgba(74,47,39,.45);transform:rotate(3deg);max-width:340px;justify-self:center;position:relative;--c:var(--lav)}
+.polaroid svg{display:block;width:100%;height:auto;border-radius:3px}
+.polaroid figcaption{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:700 24px var(--f-hand);color:var(--mocha)}
+.steam path{animation:steam 3.6s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:.6s}.steam path:nth-child(3){animation-delay:1.2s}
+@keyframes steam{0%,100%{transform:translateY(0);opacity:.9}50%{transform:translateY(-7px);opacity:.4}}
+.hstats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:50px}
+.hstat{background:rgba(255,255,255,.75);border:1.5px solid #EDCBC3;border-radius:22px;padding:16px 18px}
+.hstat b{display:block;font:400 clamp(28px,3.4vw,36px)/1 var(--f-display);color:var(--rose-d)}
+.hstat span{display:block;font-size:14px;color:var(--muted);margin-top:6px;line-height:1.4}
+
+/* ---------- encabezados ---------- */
+.shead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center;margin-bottom:36px}
+.chap{width:clamp(96px,13vw,138px);aspect-ratio:1;border-radius:50%;background:var(--c);display:grid;place-items:center;text-align:center;position:relative;color:var(--mocha)}
+.chap span{font:700 18px/1 var(--f-hand);display:block}
+.chap b{font:400 clamp(46px,6.5vw,66px)/.9 var(--f-display);display:block}
+.chap::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1.5px dashed var(--c)}
+.shead h2{font-size:clamp(32px,4.8vw,54px)}
+.shead .sub{font-size:clamp(16px,1.8vw,19px);color:var(--mut);margin-top:10px;max-width:56ch}
+.subhead{font:400 clamp(22px,2.4vw,27px)/1.15 var(--f-display);color:var(--fg);margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.subhead::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--c);transform:rotate(45deg);flex:0 0 auto}
+.blk{margin-top:52px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:26px;padding:26px;min-width:0}
+.card p + p,.card p + ul{margin-top:10px}
+.card ul{margin:0;padding-left:20px}
+.card li{margin-bottom:6px}
+.note{font-size:13.5px;color:var(--mut);margin-top:10px}
+.hint{font:700 21px/1.1 var(--f-hand);color:var(--ct);margin-bottom:12px;display:flex;gap:8px;align-items:center}
+.hint svg{width:34px;height:22px}
+
+/* tarjetas desplegables */
+details.flip{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:20px 22px;transition:box-shadow .25s,border-color .25s}
+details.flip[open]{border-color:var(--c);box-shadow:0 14px 30px -18px color-mix(in srgb,var(--ct) 70%,transparent)}
+details.flip summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
+details.flip summary::-webkit-details-marker{display:none}
+details.flip .ic{width:48px;height:48px;border-radius:16px;background:color-mix(in srgb,var(--c) 35%,#fff);display:grid;place-items:center}
+details.flip .ic svg{width:26px;height:26px}
+details.flip summary b{font:400 19px/1.2 var(--f-display)}
+details.flip summary small{display:block;font:600 13px var(--f-body);color:var(--mut);margin-top:3px}
+details.flip .plus{width:30px;height:30px;border-radius:50%;background:var(--c);display:grid;place-items:center;color:var(--mocha);font-weight:800;transition:transform .25s}
+details.flip[open] .plus{transform:rotate(45deg)}
+details.flip .body{margin-top:14px;font-size:15.5px}
+
+/* botones */
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.seg button{font:700 14px var(--f-body);padding:10px 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;transition:all .2s}
+.seg button:hover{border-color:var(--c)}
+.seg button[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:var(--mocha)}
+
+/* ---------- 1. calculadora ---------- */
+.calc{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);gap:24px;align-items:start}
+.crow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 62px auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px dashed var(--line)}
+.crow:last-child{border-bottom:0}
+.cname{font-weight:800;font-size:15px;line-height:1.25}
+.cname small{display:block;font-weight:600;color:var(--mut);font-size:12.5px}
+.cbar{height:12px;border-radius:99px;background:var(--soft);overflow:hidden}
+.cbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--butter),#E8B45E);width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.cmg{font:700 13.5px var(--f-data);text-align:right}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{width:30px;height:30px;border-radius:50%;border:0;background:var(--blush);color:var(--mocha);font:800 16px var(--f-body);cursor:pointer;line-height:1;transition:background .2s}
+.stepper button:hover{background:var(--rose)}
+.stepper output{font:700 14px var(--f-data);min-width:18px;text-align:center}
+.meter{position:sticky;top:78px;background:var(--cocoa);color:#FBEFE8;border-radius:28px;padding:26px}
+.meter .lab{font:700 22px var(--f-hand);color:#F4B3B3}
+.meter .tot{font:400 70px/1 var(--f-display);margin-top:4px;color:var(--mcol,var(--sage));transition:color .3s}
+.meter .tot small{font:700 18px var(--f-body);color:#D3BDB2;margin-left:4px}
+.gauge{position:relative;height:16px;border-radius:99px;background:#5A3D33;margin:28px 0 34px}
+.gauge .gf{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--mcol,var(--sage));transition:width .4s,background .3s}
+.gauge .mk{position:absolute;top:-7px;bottom:-7px;width:2px;background:#FBEFE8}
+.gauge .mk span{position:absolute;top:28px;transform:translateX(-50%);font:600 11px var(--f-data);white-space:nowrap;color:#D3BDB2}
+.verdict{font-weight:800;font-size:15.5px;color:var(--mcol,var(--sage))}
+.cups{font-size:14px;color:#D3BDB2;margin-top:8px}
+
+/* recorrido */
+.journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.jbtn{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:16px;display:grid;gap:8px;transition:transform .2s,background .2s,border-color .2s}
+.jbtn:hover{transform:translateY(-3px) rotate(-.6deg)}
+.jbtn[aria-pressed="true"]{background:var(--c);border-color:var(--c)}
+.jbtn .n{font:700 19px/1 var(--f-hand);color:var(--ct)}
+.jbtn[aria-pressed="true"] .n{color:var(--mocha)}
+.jbtn b{font:400 19px var(--f-display)}
+.jbtn svg{width:34px;height:34px}
+.jpanel{display:none;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.jpanel.on{display:grid}
+.jpanel .fig{font:400 clamp(42px,6vw,66px)/1 var(--f-display);color:var(--ct)}
+.jpanel .fig small{display:block;font:600 13px var(--f-body);color:var(--mut);margin-top:6px;max-width:16ch}
+.stack{display:flex;height:30px;border-radius:12px;overflow:hidden;margin-top:12px;font:700 12px var(--f-data);color:var(--mocha)}
+.stack div{display:flex;align-items:center;padding-left:8px;white-space:nowrap;overflow:hidden}
+
+/* mecanismo */
+.mech svg{width:100%;height:auto;display:block}
+.mech .ado,.mech .caf{transition:transform .7s cubic-bezier(.3,1.4,.5,1),opacity .5s}
+.mech .caf{transform:translateY(-110px);opacity:0}
+.mech.s1 .ado,.mech.s2 .ado{transform:translate(34px,-86px);opacity:.35}
+.mech.s1 .caf,.mech.s2 .caf{transform:none;opacity:1}
+.mech .spark{opacity:0;transition:opacity .4s}
+.mech.s2 .spark{opacity:1}
+.mech .inside1{opacity:0}
+.mech .inside0,.mech .inside1{transition:opacity .4s}
+.mech.s1 .inside0,.mech.s2 .inside0{opacity:0}
+.mech.s1 .inside1,.mech.s2 .inside1{opacity:1}
+.mtxt{display:none;font-size:16px;margin-top:8px}
+.mtxt.on{display:block}
+
+/* ---------- 2. hipertensión ---------- */
+.monitor{background:#2A1A16;border:1.5px solid #5A3D33;border-radius:30px;padding:22px}
+.screen{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:#1C110E;border-radius:20px;padding:18px}
+.screen div{display:grid;gap:2px}
+.screen span{font:700 11px var(--f-data);letter-spacing:.12em;color:#A88F85}
+.screen b{font:700 clamp(36px,5vw,54px)/1 var(--f-data);color:#F4B3B3}
+.screen div:nth-child(3) b{color:var(--sage)}
+.screen em{font-style:normal;font:700 13px var(--f-data);color:var(--butter);min-height:1.3em}
+.ecg{width:100%;height:60px;margin-top:12px}
+.ecg path{stroke:var(--sage);stroke-width:2.5;fill:none;stroke-dasharray:420;animation:ecg 2.6s linear infinite}
+@keyframes ecg{from{stroke-dashoffset:420}to{stroke-dashoffset:0}}
+.heartwrap{position:relative;max-width:340px;margin:0 auto}
+.heartwrap svg{width:100%;height:auto;display:block}
+.hot{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:3px solid #FBEFE8;background:var(--butter);color:var(--mocha);font:800 15px var(--f-body);cursor:pointer;animation:pulse2 2s infinite}
+.hot[aria-pressed="true"]{background:#FBEFE8}
+@keyframes pulse2{50%{box-shadow:0 0 0 10px rgba(242,210,138,.28)}}
+.htxt{display:none}.htxt.on{display:block}
+.htxt h3{font-size:24px;color:#F4B3B3;margin-bottom:8px}
+.x2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center;background:var(--rose);color:var(--mocha);border-radius:30px;padding:30px}
+.x2 .big{font:400 clamp(86px,13vw,150px)/.85 var(--f-display)}
+.x2 p{font-size:17px;font-weight:600}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.tip{border:1.5px solid var(--line);border-radius:22px;padding:18px;background:var(--card)}
+.tip b{display:block;font:400 20px var(--f-display);color:#F4B3B3;margin-bottom:4px}
+.tip p{font-size:15px}
+
+/* ---------- 3. homocisteína ---------- */
+.scale{display:flex;height:34px;border-radius:14px;overflow:hidden;font:800 12px var(--f-body)}
+.scale div{display:flex;align-items:center;justify-content:center;color:var(--mocha);min-width:0;white-space:nowrap;overflow:hidden}
+.scalewrap{position:relative;margin-top:32px}
+.pin{position:absolute;top:-28px;transform:translateX(-50%);font:700 12px var(--f-data);background:var(--mocha);color:#FBEFE8;padding:3px 9px;border-radius:9px;white-space:nowrap;transition:left .2s}
+.pin::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:var(--mocha)}
+.legend{display:flex;justify-content:space-between;font:600 12px var(--f-data);color:var(--mut);margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--ct);margin-top:16px}
+.hcyout{font-weight:700;margin-top:6px}
+.cycle svg{width:100%;height:auto;display:block;min-width:600px}
+.cycle .scroll{overflow-x:auto}
+.node{cursor:pointer}
+.node rect{fill:#fff;stroke:var(--sage);stroke-width:2.2;transition:fill .2s}
+.node text{fill:var(--mocha);font:800 14px var(--f-body)}
+.node.on rect{fill:var(--sage)}
+.node:hover rect{stroke-width:3.5}
+.cycle .lbl{fill:var(--muted);font:600 13px var(--f-body)}
+.cycle .lblb{fill:var(--mocha);font:800 13px var(--f-body)}
+.cycle .coffee{fill:var(--rose-d);font:700 22px var(--f-hand)}
+.detail{margin-top:14px;padding:16px 18px;border-radius:18px;background:color-mix(in srgb,var(--c) 22%,#fff);min-height:5em}
+.stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.stat3 .fig{font:400 clamp(38px,4.8vw,54px)/1 var(--f-display);color:var(--ct);margin-bottom:10px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr 1fr;gap:16px;align-items:center}
+.flow .card{text-align:center}
+.flow .fig{font:400 clamp(42px,5.4vw,62px)/1 var(--f-display);color:var(--ct)}
+.flow .arrow{font:700 46px var(--f-hand);color:var(--ct)}
+
+/* ---------- 4. embarazo ---------- */
+.pk svg{width:100%;height:auto;display:block}
+.pk text{fill:var(--muted);font:600 12px var(--f-body)}
+.readout{font-size:16px;margin-top:10px}
+.readout b{font-family:var(--f-data);color:var(--ct)}
+.plac svg{width:100%;height:auto;display:block}
+.orgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.org{border-radius:26px;padding:22px;background:var(--card);border:1.5px solid var(--line)}
+.org .big{font:400 clamp(34px,4.4vw,48px)/1 var(--f-display);color:var(--ct)}
+.org b{display:block;font:700 22px var(--f-hand);color:var(--mut);margin-bottom:6px}
+
+/* ---------- 5. perinatal ---------- */
+.rr{font:400 clamp(58px,8vw,96px)/1 var(--f-display);color:var(--ct)}
+.rrbar{height:16px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:14px}
+.rrbar i{display:block;height:100%;background:linear-gradient(90deg,var(--sky),var(--lav));border-radius:99px;transition:width .3s}
+.recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rec{background:var(--card);border:1.5px solid var(--line);border-radius:26px;padding:22px;transition:transform .25s, box-shadow .25s}
+.rec:nth-child(odd){transform:rotate(-.6deg)}.rec:nth-child(even){transform:rotate(.6deg)}
+.rec:hover{transform:translateY(-4px) rotate(0);box-shadow:0 16px 30px -18px rgba(58,108,156,.6)}
+.rec .ic{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;margin-bottom:12px}
+.rec .ic svg{width:28px;height:28px}
+.rec b{display:block;font:400 21px var(--f-display);margin-bottom:4px}
+.rec p{font-size:15px;color:var(--mut)}
+
+/* ---------- quiz ---------- */
+.quiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.q{background:var(--card);border:1.5px solid var(--line);border-radius:26px;padding:24px}
+.q p.st{font:400 22px/1.3 var(--f-display);margin-bottom:14px}
+.q .opts{display:flex;gap:8px}
+.q button{font:800 13px var(--f-body);letter-spacing:.06em;padding:10px 20px;border-radius:99px;border:0;background:#FBEFE8;color:var(--mocha);cursor:pointer;transition:background .2s}
+.q button:hover{background:var(--rose)}
+.q .ans{display:none;margin-top:14px;font-size:15.5px}
+.q.done .ans{display:block}.q.done .opts{display:none}
+.q .ans b{font:700 24px var(--f-hand)}
+.q.right .ans b{color:var(--sage)} .q.wrong .ans b{color:#F4B3B3}
+.score{font:700 24px var(--f-hand);color:var(--butter);margin-top:18px}
+
+/* ---------- cierre, proceso y créditos ---------- */
+.closing{text-align:center}
+.closing h2{font-size:clamp(42px,8vw,96px)}
+.closing h2 em{color:var(--rose-d)}
+.closing p{max-width:600px;margin:18px auto 0;font-size:18px}
+.process{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}
+.pstep{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:20px;position:relative}
+.pstep .n{font:700 34px/1 var(--f-hand);color:var(--rose-d)}
+.pstep b{display:block;font:400 20px var(--f-display);margin:6px 0 4px}
+.pstep p{font-size:14.5px;color:var(--mut)}
+.madeby{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:30px;align-items:start}
+.madeby h2{font-size:clamp(36px,5vw,58px)}
+.madeby .meta{display:grid;gap:14px;margin-top:22px}
+.madeby .meta div{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:14px 18px}
+.madeby .meta span{font:700 20px var(--f-hand);color:var(--rose-d);display:block;line-height:1}
+.madeby .meta b{font:400 23px/1.25 var(--f-display)}
+.members{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.members li{display:flex;gap:16px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:14px 18px;font:400 20px/1.2 var(--f-display)}
+.members li span{width:46px;height:46px;flex:0 0 46px;border-radius:50%;display:grid;place-items:center;font:800 14px var(--f-body);color:var(--mocha)}
+.members li:nth-child(1) span{background:var(--rose)}
+.members li:nth-child(2) span{background:var(--lav)}
+.members li:nth-child(3) span{background:var(--sage)}
+.members li:nth-child(4) span{background:var(--butter)}
+.members li:nth-child(5) span{background:var(--sky)}
+.signoff{font:700 28px/1.2 var(--f-hand);color:var(--rose-d);margin-top:18px;transform:rotate(-2deg)}
+.refs{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;font-size:14.5px}
+.refs li{padding-left:2em;text-indent:-2em}
+footer{background:var(--cocoa);color:#D3BDB2;text-align:center;font-size:14px;padding-block:30px;
+  padding-left:max(18px, env(safe-area-inset-left,0px));padding-right:max(18px, env(safe-area-inset-right,0px))}
+footer b{font:700 22px var(--f-hand);color:#F4B3B3;display:block}
+
+/* ---------- responsivo ---------- */
+@media (max-width:860px){
+  .hero .w,.calc,.grid2,.madeby{grid-template-columns:1fr}
+  .polaroid{max-width:260px}
+  .hstats,.process{grid-template-columns:repeat(2,1fr)}
+  .grid3,.tips,.recs,.orgs,.stat3,.quiz{grid-template-columns:1fr}
+  .journey{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow{grid-template-columns:1fr}
+  .flow .arrow{transform:rotate(90deg);justify-self:center}
+  .meter{position:static}
+  .shead{grid-template-columns:1fr;gap:16px}
+  .band{padding-block:64px}
+}
+@media (max-width:560px){
+  .crow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n s" "b m"}
+  .cname{grid-area:n}.stepper{grid-area:s}.cbar{grid-area:b}.cmg{grid-area:m}
+  .jpanel{grid-template-columns:1fr}
+  .x2{grid-template-columns:1fr}
+  .process{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  nav.top,.seg,.stepper button,.cta,.hint,input[type=range],.q .opts,.score,.hot{display:none!important}
+  .jpanel{display:grid!important;margin-bottom:12px}.mtxt,.htxt{display:block!important}
+  .q .ans,.print-only{display:block}.meter{position:static}
+  .blk,.card,.rec,.q,details.flip{break-inside:avoid}
+}
+</style>
+
+<nav class="top" aria-label="Secciones">
+  <a href="#inicio">Inicio</a>
+  <a href="#generalidades"><i>1</i>Generalidades</a>
+  <a href="#hipertension"><i>2</i>Hipertensión</a>
+  <a href="#homocisteina"><i>3</i>Homocisteína</a>
+  <a href="#embarazo"><i>4</i>Embarazo</a>
+  <a href="#perinatal"><i>5</i>Perinatal</a>
+  <a href="#quiz">Mito o realidad</a>
+  <a href="#elaborado">Elaborado por</a>
+</nav>
+
+<!-- ================= PORTADA ================= -->
+<header class="band hero" id="inicio">
+  <div class="w">
+    <div>
+      <span class="pill" style="--c:var(--rose)"><b></b>Equipo 7 · Grupo 5-4</span>
+      <h1>Cafeína <em>bajo la lupa</em></h1>
+      <p class="lede">Casi todos empezamos el día con una taza. Nos dio curiosidad saber qué hace realmente dentro del cuerpo: en la presión, en la sangre y durante un embarazo. Esto es lo que encontramos.</p>
+      <p class="by">investigada y hecha por nosotros, taza por taza</p>
+      <a class="cta" href="#generalidades">Empecemos <span aria-hidden="true">↓</span></a>
+    </div>
+    <figure class="polaroid tape" style="margin:0">
+      <svg viewBox="0 0 300 280" role="img" aria-label="Ilustración de una taza de café con corazón de espuma">
+        <rect width="300" height="280" fill="#F8E3DE"/>
+        <circle cx="240" cy="50" r="34" fill="#F2D28A" opacity=".6"/>
+        <circle cx="50" cy="230" r="44" fill="#C4AEE6" opacity=".45"/>
+        <g class="steam" fill="none" stroke="#B45F69" stroke-width="6" stroke-linecap="round" opacity=".8">
+          <path d="M115 86c-12-14 10-22 0-38"/><path d="M150 80c-12-14 10-22 0-40"/><path d="M185 86c-12-14 10-22 0-38"/>
+        </g>
+        <ellipse cx="150" cy="246" rx="120" ry="17" fill="#E6C9C0"/>
+        <path d="M240 140h12a27 27 0 0 1 0 54h-22" fill="none" stroke="#FFFFFF" stroke-width="12"/>
+        <path d="M60 118h180v40a90 90 0 0 1-90 90h0a90 90 0 0 1-90-90z" fill="#FFFFFF"/>
+        <path d="M60 140h180" stroke="#E29A9A" stroke-width="10"/>
+        <path d="M60 154h180" stroke="#F2D28A" stroke-width="5"/>
+        <ellipse cx="150" cy="118" rx="90" ry="15" fill="#7A4A35"/>
+        <ellipse cx="150" cy="118" rx="70" ry="9" fill="#C98F62"/>
+        <path d="M150 126c-13-7-17-11-14-15 3-4 9-3 14 2 5-5 11-6 14-2 3 4-1 8-14 15z" fill="#FFF6F0"/>
+        <g fill="#B45F69"><path d="M92 198l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M206 186l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
+      </svg>
+      <figcaption>nuestra taza de cada mañana</figcaption>
+    </figure>
+  </div>
+  <div class="w hstats">
+    <div class="hstat"><b>~99 %</b><span>se absorbe en el tubo digestivo</span></div>
+    <div class="hstat"><b>+8/+6</b><span>mmHg sube la presión tras 2–3 tazas</span></div>
+    <div class="hstat"><b>~15 h</b><span>tarda en eliminarse la mitad al final del embarazo</span></div>
+    <div class="hstat"><b>&lt;200 mg</b><span>al día, el límite sugerido si estás embarazada</span></div>
+  </div>
+</header>
+
+<!-- ================= 1 ================= -->
+<section class="band dots c-butter" id="generalidades">
+  <div class="w">
+    <div class="shead"><div class="chap"><div><span>parte</span><b>1</b></div></div>
+      <div><h2>Primero, ¿qué es la cafeína?</h2>
+      <p class="sub">Antes de hablar de riesgos, quisimos entender qué es lo que tomamos en cada taza y qué camino recorre en el cuerpo.</p></div></div>
+
+    <div class="grid2">
+      <div class="card tape">
+        <div class="subhead">¿Qué es la cafeína?</div>
+        <p>Es un alcaloide de la familia de las <span class="k">metilxantinas</span> (su nombre químico es 1,3,7-trimetilxantina). Está de forma natural en el grano de café, las hojas de té, el cacao, la nuez de cola y el guaraná <span class="cite">(Fredholm et al., 1999)</span>.</p>
+        <p>Actúa como <span class="k">estimulante del sistema nervioso central</span>: nos despierta y nos quita el cansancio por un rato. Para un adulto sano, hasta <b>400 mg al día</b> se consideran seguros <span class="cite">(EFSA, 2015)</span>.</p>
+        <p class="scribble tilt" style="margin-top:16px"><svg viewBox="0 0 46 30" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 6c10 18 24 20 36 14"/><path d="M34 14l6 6-8 3"/></svg>400 mg son unas 4 tazas de café filtrado</p>
+      </div>
+      <div class="card" style="display:grid;place-items:center;text-align:center">
+        <svg viewBox="0 0 230 210" style="width:100%;max-width:300px" role="img" aria-label="Estructura química de la cafeína">
+          <g stroke="#4A2F27" stroke-width="2.8" fill="none" stroke-linecap="round">
+            <path d="M100 60 L134.6 80 L134.6 120 L100 140 L65.4 120 L65.4 80 Z"/>
+            <path d="M134.6 80 L170 66 L192 100 L170 134 L134.6 120"/>
+            <path d="M128 87 L128 113"/><path d="M184 100 L166 127"/>
+            <path d="M100 60 L100 28 M94 60 L94 30"/><path d="M65.4 120 L38 136 M62 114 L35 130"/>
+            <path d="M65.4 80 L38 64"/><path d="M100 140 L100 170"/><path d="M170 66 L182 36"/>
+          </g>
+          <g font-family="JetBrains Mono,monospace" font-weight="700" font-size="15">
+            <g fill="#FFFFFF"><circle cx="65.4" cy="80" r="11"/><circle cx="100" cy="140" r="11"/><circle cx="170" cy="66" r="11"/><circle cx="170" cy="134" r="11"/><circle cx="97" cy="22" r="11"/><circle cx="30" cy="138" r="11"/></g>
+            <g fill="#3A6C9C"><text x="65.4" y="85" text-anchor="middle">N</text><text x="100" y="145" text-anchor="middle">N</text><text x="170" y="71" text-anchor="middle">N</text><text x="170" y="139" text-anchor="middle">N</text></g>
+            <g fill="#B45F69"><text x="97" y="27" text-anchor="middle">O</text><text x="30" y="143" text-anchor="middle">O</text></g>
+            <g fill="#94690F"><text x="34" y="62" text-anchor="end">H₃C</text><text x="100" y="188" text-anchor="middle">CH₃</text><text x="184" y="30">CH₃</text></g>
+          </g>
+        </svg>
+        <p class="scribble" style="justify-content:center">los tres CH₃ son los "metilos" de su nombre</p>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="subhead">Fuentes principales de consumo</div>
+      <p class="hint"><svg viewBox="0 0 34 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 4c8 14 18 16 28 10"/><path d="M24 8l6 6-7 3"/></svg>¿cuánta tomas tú en un día? haz la cuenta con + y −</p>
+      <div class="calc">
+        <div class="card" id="calcRows" style="padding-block:10px"></div>
+        <div class="meter" aria-live="polite">
+          <div class="lab">tu total del día</div>
+          <div class="tot"><span id="total">190</span><small>mg</small></div>
+          <div class="gauge"><div class="gf" id="gfill"></div>
+            <div class="mk" style="left:33.33%"><span>200 · embarazo</span></div>
+            <div class="mk" style="left:66.66%"><span>400 · adulto</span></div>
+          </div>
+          <p class="verdict" id="verdict"></p>
+          <p class="cups" id="cups"></p>
+        </div>
+      </div>
+      <p class="note">Ejemplo cargado: 2 tazas de café filtrado. Los valores son aproximados; cambian según el grano, la preparación y la marca <span class="cite">(FDA, 2018)</span>.</p>
+    </div>
+
+    <div class="blk">
+      <div class="subhead">Absorción, metabolismo y eliminación</div>
+      <p class="hint"><svg viewBox="0 0 34 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 4c8 14 18 16 28 10"/><path d="M24 8l6 6-7 3"/></svg>sigue el viaje de la cafeína, paso a paso</p>
+      <div class="journey" role="group" aria-label="Etapas">
+        <button class="jbtn" type="button" data-j="0" aria-pressed="true"><span class="n">paso 1</span>
+          <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 6c0 8 14 6 14 14 0 5-4 8-8 8s-7-3-6-7"/><path d="M14 4v4"/></svg><b>Absorción</b></button>
+        <button class="jbtn" type="button" data-j="1" aria-pressed="false"><span class="n">paso 2</span>
+          <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="17" cy="17" r="4"/><path d="M17 3v6M17 25v6M3 17h6M25 17h6M7 7l4 4M23 23l4 4M27 7l-4 4M7 27l4-4"/></svg><b>Distribución</b></button>
+        <button class="jbtn" type="button" data-j="2" aria-pressed="false"><span class="n">paso 3</span>
+          <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M4 14c0-6 8-8 16-6s10 4 10 8-6 10-14 10S4 20 4 14z"/><path d="M12 14h8"/></svg><b>Metabolismo</b></button>
+        <button class="jbtn" type="button" data-j="3" aria-pressed="false"><span class="n">paso 4</span>
+          <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4c-6 2-8 10-4 16 3 4 8 3 8-2 0-4-4-6-2-10M22 4c6 2 8 10 4 16-3 4-8 3-8-2"/><path d="M17 22v8"/></svg><b>Eliminación</b></button>
+      </div>
+      <div class="card">
+        <div class="jpanel on" data-j="0"><div class="fig">~99 %<small>llega a la sangre en 30–120 min</small></div>
+          <p>Prácticamente toda la cafeína se absorbe en el <b>estómago y el intestino delgado</b>. Por eso el efecto se siente tan rápido: en promedio, el nivel más alto en sangre llega a los 45 minutos <span class="cite">(Nehlig, 2018)</span>.</p></div>
+        <div class="jpanel" data-j="1"><div class="fig">Todo<small>el cuerpo, incluida la placenta</small></div>
+          <p>Se mezcla bien con agua y con grasa, así que llega a todos los tejidos. Cruza la <b>barrera hematoencefálica</b> (por eso actúa en el cerebro), la <b>placenta</b> y también pasa a la leche materna.</p></div>
+        <div class="jpanel" data-j="2"><div class="fig">CYP1A2<small>la enzima del hígado que hace ~95 % del trabajo</small></div>
+          <div><p>El <b>hígado</b> la convierte en tres metabolitos que también son activos:</p>
+          <div class="stack" aria-label="Metabolitos">
+            <div style="flex:84;background:var(--butter)">Paraxantina 84 %</div>
+            <div style="flex:12;background:var(--rose)">12 %</div>
+            <div style="flex:4;background:var(--sage)"></div>
+          </div>
+          <p class="note">Paraxantina 84 % · teobromina 12 % · teofilina 4 %. Fumar acelera esta enzima; los anticonceptivos orales y el embarazo la hacen más lenta <span class="cite">(Nehlig, 2018)</span>.</p></div></div>
+        <div class="jpanel" data-j="3"><div class="fig">2.5–5 h<small>de vida media en un adulto sano</small></div>
+          <p>Al final sale por la <b>orina</b>, casi toda ya transformada (menos del 3 % sale como cafeína). La vida media es el tiempo que tarda el cuerpo en eliminar la mitad de lo que tomamos.</p></div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="subhead">Mecanismo de acción en el organismo</div>
+      <div class="seg" role="group" aria-label="Pasos del mecanismo">
+        <button type="button" data-m="0" aria-pressed="true">1 · La adenosina</button>
+        <button type="button" data-m="1" aria-pressed="false">2 · Llega la cafeína</button>
+        <button type="button" data-m="2" aria-pressed="false">3 · ¿Qué sentimos?</button>
+      </div>
+      <div class="card">
+        <div class="mech" id="mech">
+          <svg viewBox="0 0 560 230" role="img" aria-label="La cafeína ocupa los receptores de adenosina de la neurona">
+            <text x="20" y="26" font-family="Caveat,cursive" font-weight="700" font-size="22" fill="#8A7068">el espacio entre dos neuronas</text>
+            <g class="spark" stroke="#94690F" stroke-width="4" stroke-linecap="round">
+              <path d="M420 30l12-14M450 40l20-6M440 60l20 6"/>
+              <text x="466" y="76" font-family="Caveat,cursive" font-weight="700" font-size="30" fill="#94690F" stroke="none">¡alerta!</text>
+            </g>
+            <rect x="10" y="138" width="540" height="34" rx="17" fill="#F3E9E2"/>
+            <g fill="#EAD3C9"><circle cx="40" cy="155" r="6"/><circle cx="70" cy="155" r="6"/><circle cx="200" cy="155" r="6"/><circle cx="230" cy="155" r="6"/><circle cx="330" cy="155" r="6"/><circle cx="360" cy="155" r="6"/><circle cx="490" cy="155" r="6"/><circle cx="520" cy="155" r="6"/></g>
+            <g fill="#A3C1A0" stroke="#4A2F27" stroke-width="2.2" stroke-linejoin="round">
+              <path d="M105 160 V112 h16 v20 h28 v-20 h16 V160 z"/><path d="M255 160 V112 h16 v20 h28 v-20 h16 V160 z"/><path d="M395 160 V112 h16 v20 h28 v-20 h16 V160 z"/>
+            </g>
+            <g class="ado" fill="#E29A9A" stroke="#4A2F27" stroke-width="2.2" stroke-linejoin="round">
+              <polygon points="135,108 150,132 120,132"/><polygon points="285,108 300,132 270,132"/><polygon points="425,108 440,132 410,132"/>
+            </g>
+            <g class="caf" fill="#7A4A35" stroke="#4A2F27" stroke-width="2">
+              <polygon points="135,110 149,118 149,132 135,140 121,132 121,118"/><polygon points="285,110 299,118 299,132 285,140 271,132 271,118"/><polygon points="425,110 439,118 439,132 425,140 411,132 411,118"/>
+            </g>
+            <g font-family="Nunito,sans-serif" font-size="13" font-weight="800">
+              <text x="20" y="62" fill="#B45F69">▲ adenosina</text>
+              <text x="20" y="82" fill="#7A4A35">⬢ cafeína</text>
+              <text x="140" y="104" text-anchor="middle" fill="#8A7068" font-size="11">receptor A1/A2A</text>
+              <text class="inside0" x="280" y="206" text-anchor="middle" fill="#8A7068">Dentro de la neurona: señal de cansancio</text>
+              <text class="inside1" x="280" y="206" text-anchor="middle" fill="#94690F">Dentro de la neurona: ↑ dopamina y noradrenalina</text>
+            </g>
+          </svg>
+        </div>
+        <p class="mtxt on" data-m="0"><b>La adenosina.</b> Mientras estamos despiertos se va acumulando. Cuando se une a sus receptores A1 y A2A, frena a las neuronas y empezamos a sentir sueño. También dilata los vasos sanguíneos.</p>
+        <p class="mtxt" data-m="1"><b>Llega la cafeína.</b> Aquí está el truco: tiene una forma muy parecida a la adenosina, así que se sienta en sus receptores, pero no los activa. Solo los <b>bloquea</b> <span class="cite">(Fredholm et al., 1999)</span>.</p>
+        <p class="mtxt" data-m="2"><b>¿Qué sentimos?</b> Sin el freno de la adenosina suben la dopamina y la noradrenalina: más alerta, más concentración y menos cansancio. Los vasos se contraen un poco. En dosis muy altas también inhibe la fosfodiesterasa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2 ================= -->
+<section class="band dark dots c-rose" id="hipertension">
+  <div class="w">
+    <div class="shead"><div class="chap"><div><span>parte</span><b>2</b></div></div>
+      <div><h2>Cafeína e hipertensión</h2>
+      <p class="sub">Aquí encontramos algo interesante: el efecto sobre la presión es real, pero depende mucho de quién toma el café y de qué tan seguido.</p></div></div>
+
+    <div class="grid2">
+      <div>
+        <div class="subhead">Relación entre cafeína y presión arterial</div>
+        <p>Con <b>200–300 mg</b> (unas 2–3 tazas) la presión sube durante la primera hora y se mantiene así <b>3 horas o más</b> <span class="cite">(Mesas et al., 2011)</span>.</p>
+        <p style="margin-top:10px">Lo que nos llamó la atención: en quienes toman café todos los días, el cuerpo se acostumbra en parte. En ese consumo habitual y moderado no se ha visto que la presión se quede alta.</p>
+        <p class="hint" style="margin-top:18px"><svg viewBox="0 0 34 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 4c8 14 18 16 28 10"/><path d="M24 8l6 6-7 3"/></svg>cambia el momento de la medición</p>
+        <div class="seg" role="group" aria-label="Momento">
+          <button type="button" data-bp="0" aria-pressed="false">Antes del café</button>
+          <button type="button" data-bp="1" aria-pressed="true">1–3 h después</button>
+        </div>
+      </div>
+      <div class="monitor" aria-live="polite">
+        <div class="screen">
+          <div><span>SYS mmHg</span><b id="sys">128</b><em id="dsys">+8</em></div>
+          <div><span>DIA mmHg</span><b id="dia">86</b><em id="ddia">+6</em></div>
+          <div><span>PULSO</span><b id="pul">74</b><em></em></div>
+        </div>
+        <svg class="ecg" viewBox="0 0 420 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34h80l10-6 10 6h30l8-26 10 46 8-20h40l10-6 10 6h60l8-26 10 46 8-20h40l10-6 10 6h40"/></svg>
+        <p class="note">Ejemplo con 120/80 mmHg de base más el aumento promedio de +8.1/+5.7 mmHg <span class="cite">(Mesas et al., 2011)</span>.</p>
+      </div>
+    </div>
+
+    <div class="blk grid2" style="align-items:center">
+      <div>
+        <div class="subhead">Efectos sobre el sistema cardiovascular</div>
+        <p class="hint"><svg viewBox="0 0 34 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 4c8 14 18 16 28 10"/><path d="M24 8l6 6-7 3"/></svg>toca los puntitos del corazón</p>
+        <div class="heartwrap">
+          <svg viewBox="0 0 260 250" role="img" aria-label="Corazón con puntos interactivos">
+            <path d="M112 84V40c0-20 20-28 34-28s30 10 30 28v14" fill="none" stroke="#C97A80" stroke-width="16" stroke-linecap="round"/>
+            <path d="M92 70c-4-16-2-30 8-36" fill="none" stroke="#A5C9E8" stroke-width="12" stroke-linecap="round"/>
+            <path d="M130 236C48 180 18 132 38 88c18-38 66-38 92 0 26-38 74-38 92 0 20 44-10 92-92 148z" fill="#E29A9A"/>
+            <path d="M96 100c10 34 22 64 50 104" fill="none" stroke="#FBE0DC" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+            <path d="M160 96c-6 30-2 60 10 86" fill="none" stroke="#FBE0DC" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+            <path d="M70 92c4-14 14-22 26-22" fill="none" stroke="#FFF" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+          </svg>
+          <button class="hot" type="button" data-h="0" style="left:56%;top:8%" aria-label="Vasos sanguíneos">1</button>
+          <button class="hot" type="button" data-h="1" style="left:27%;top:44%" aria-label="Ritmo cardiaco">2</button>
+          <button class="hot" type="button" data-h="2" style="left:70%;top:48%" aria-label="Presión arterial">3</button>
+          <button class="hot" type="button" data-h="3" style="left:48%;top:74%" aria-label="A largo plazo">4</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="htxt on" data-h="0"><h3>1 · Los vasos sanguíneos</h3><p>Al bloquear los receptores A2A, la cafeína hace que los vasos se <b>contraigan</b> y aumenta la resistencia por la que el corazón tiene que bombear.</p></div>
+        <div class="htxt" data-h="1"><h3>2 · El ritmo del corazón</h3><p>Libera <b>adrenalina y noradrenalina</b>. Con dosis altas, o en personas sensibles, puede acelerar el corazón y dar palpitaciones.</p></div>
+        <div class="htxt" data-h="2"><h3>3 · La presión</h3><p>Sube <b>por unas horas</b>: unos 8 mmHg la sistólica y 6 mmHg la diastólica. Las arterias también se vuelven un poco más rígidas mientras dura el efecto.</p></div>
+        <div class="htxt" data-h="3"><h3>4 · A largo plazo</h3><p>Esto nos sorprendió: en la población general, tomar <b>3–4 tazas al día</b> se asocia con <span class="k">menos</span> muertes por enfermedad cardiovascular. Se cree que ayudan los polifenoles del café <span class="cite">(Poole et al., 2017)</span>.</p></div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="subhead">Riesgos en personas hipertensas</div>
+      <div class="x2">
+        <div class="big">×2</div>
+        <p>Un estudio en Japón siguió a miles de personas durante casi 19 años. Quienes tenían <b>hipertensión grave (≥160/100 mmHg)</b> y tomaban <b>2 o más tazas de café al día</b> tuvieron cerca del doble de muertes por causas cardiovasculares que quienes no lo tomaban. En personas sin hipertensión o con hipertensión leve no pasó, y con el té verde tampoco <span class="cite">(Teramoto et al., 2023)</span>.</p>
+      </div>
+      <div class="tips">
+        <div class="tip"><b>Con moderación</b><p>Si la presión no está controlada, lo más prudente es 1 taza al día y nada de bebidas energéticas.</p></div>
+        <div class="tip"><b>Al medir la presión</b><p>Evita la cafeína 30 minutos antes; si no, la lectura sale más alta de lo real.</p></div>
+        <div class="tip"><b>Cada cuerpo es distinto</b><p>Hay personas que metabolizan lento la cafeína (por su gen CYP1A2) y les afecta más.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3 ================= -->
+<section class="band dots c-sage" id="homocisteina">
+  <div class="w">
+    <div class="shead"><div class="chap"><div><span>parte</span><b>3</b></div></div>
+      <div><h2>Homocisteína, la parte que casi nadie conoce</h2>
+      <p class="sub">Antes de esta investigación no sabíamos que el café tenía algo que ver con este aminoácido. Resulta que sí, y vale la pena entenderlo.</p></div></div>
+
+    <div class="grid2">
+      <div class="card tape l">
+        <div class="subhead">¿Qué es la homocisteína?</div>
+        <p>Es un <span class="k">aminoácido que contiene azufre</span> y que no se usa para formar proteínas. Aparece cuando el cuerpo usa la metionina que comemos en la carne, el huevo y los lácteos.</p>
+        <p>En sangre, lo normal es tener entre <b class="mono">5 y 15 µmol/L</b>. Arriba de 15 se le llama <b>hiperhomocisteinemia</b>.</p>
+      </div>
+      <div class="card">
+        <div class="subhead">Clasificación</div>
+        <div class="scalewrap">
+          <span class="pin" id="hcyPin">11 µmol/L</span>
+          <div class="scale">
+            <div style="flex:15;background:#BFD8BC">Normal</div>
+            <div style="flex:15;background:#F2D28A">Moderada</div>
+            <div style="flex:25;background:#EDB0AE">Intermedia</div>
+            <div style="flex:15;background:#C98A96">Grave</div>
+          </div>
+        </div>
+        <div class="legend"><span>5</span><span>15</span><span>30</span><span>100</span><span>150</span></div>
+        <label for="hcyRange" class="hint" style="margin:14px 0 0">mueve el control y mira dónde cae</label>
+        <input type="range" id="hcyRange" min="5" max="150" value="11">
+        <p class="hcyout" id="hcyOut"></p>
+      </div>
+    </div>
+
+    <div class="blk cycle">
+      <div class="subhead">Metabolismo de la homocisteína</div>
+      <p class="hint"><svg viewBox="0 0 34 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 4c8 14 18 16 28 10"/><path d="M24 8l6 6-7 3"/></svg>toca cada paso del ciclo</p>
+      <div class="card">
+        <div class="scroll">
+          <svg viewBox="0 0 720 320" role="img" aria-label="Ciclo de la metionina con remetilación y transulfuración">
+            <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4C7A55"/></marker></defs>
+            <g fill="none" stroke="#4C7A55" stroke-width="2.4" marker-end="url(#ah)">
+              <path d="M322 60 L392 92"/><path d="M430 124 L430 184"/><path d="M392 222 L322 256"/>
+              <path d="M195 262 C110 240 110 80 196 58"/><path d="M327 278 L416 288"/><path d="M546 292 L584 292"/>
+            </g>
+            <text class="lblb" x="10" y="150">Remetilación</text>
+            <text class="lbl" x="10" y="168">B12 + folato</text>
+            <text class="lbl" x="10" y="186">(MTHFR)</text>
+            <text class="lbl" x="330" y="266" font-size="12">Transulfuración · B6</text>
+            <text class="coffee" x="498" y="150">aquí entra el café:</text>
+            <text class="coffee" x="498" y="174">su ácido clorogénico</text>
+            <text class="coffee" x="498" y="198">gasta grupos metilo</text>
+            <g class="node" data-k="met" tabindex="0" role="button"><rect x="200" y="28" width="120" height="38" rx="14"/><text x="260" y="52" text-anchor="middle">Metionina</text></g>
+            <g class="node" data-k="sam" tabindex="0" role="button"><rect x="370" y="88" width="120" height="38" rx="14"/><text x="430" y="112" text-anchor="middle">SAM</text></g>
+            <g class="node" data-k="sah" tabindex="0" role="button"><rect x="370" y="188" width="120" height="38" rx="14"/><text x="430" y="212" text-anchor="middle">SAH</text></g>
+            <g class="node on" data-k="hcy" tabindex="0" role="button"><rect x="190" y="252" width="138" height="38" rx="14"/><text x="259" y="276" text-anchor="middle">Homocisteína</text></g>
+            <g class="node" data-k="cis" tabindex="0" role="button"><rect x="420" y="274" width="126" height="38" rx="14"/><text x="483" y="298" text-anchor="middle">Cistationina</text></g>
+            <g class="node" data-k="cys" tabindex="0" role="button"><rect x="588" y="274" width="110" height="38" rx="14"/><text x="643" y="298" text-anchor="middle">Cisteína</text></g>
+          </svg>
+        </div>
+        <p class="detail" id="hcyDetail" aria-live="polite"></p>
+        <div class="print-only" id="hcyAll"></div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="subhead">Relación entre consumo de café y homocisteína</div>
+      <div class="stat3">
+        <div class="card"><div class="fig">↑ tazas</div><p>En Noruega, el <b>Hordaland Homocysteine Study</b> vio que entre más café tomaba la gente, más alta tenía la homocisteína <span class="cite">(Nygård et al., 1997)</span>.</p></div>
+        <div class="card"><div class="fig">+10 %</div><p>Voluntarios sanos que tomaron <b>1 litro de café sin filtrar</b> al día por 2 semanas <span class="cite">(Grubben et al., 2000)</span>.</p></div>
+        <div class="card"><div class="fig">½</div><p>Cerca de la mitad del aumento se debe a la <b>cafeína</b>; la otra mitad, al ácido clorogénico <span class="cite">(Verhoef et al., 2002)</span>.</p></div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="subhead">Importancia clínica y riesgo cardiovascular</div>
+      <p style="max-width:70ch;margin-bottom:18px">¿Por qué nos importa? Porque la homocisteína alta daña el <b>endotelio</b> (la capa interna de los vasos), aumenta el <b>estrés oxidativo</b> y facilita la <b>trombosis</b> y la aterosclerosis.</p>
+      <div class="flow">
+        <div class="card"><div class="fig">−25 %</div><p>de homocisteína<br><span class="mut">(unos 3 µmol/L)</span></p></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="card"><div class="fig">−11 %</div><p>de cardiopatía isquémica</p></div>
+        <div class="card"><div class="fig">−19 %</div><p>de evento vascular cerebral</p></div>
+      </div>
+      <p class="note">Según la Homocysteine Studies Collaboration (2002). El café la sube poco (≈1 µmol/L); importa más si además hay falta de folato, B12 o B6, o la variante genética MTHFR C677T. Hoy se ve sobre todo como un <b>marcador de riesgo</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4 ================= -->
+<section class="band pink c-lav" id="embarazo">
+  <div class="w">
+    <div class="shead"><div class="chap"><div><span>parte</span><b>4</b></div></div>
+      <div><h2>Una taza en el embarazo dura mucho más</h2>
+      <p class="sub">Esta fue la parte que más nos impresionó: el cuerpo de la mamá la elimina mucho más lento, y el bebé casi no puede eliminarla.</p></div></div>
+
+    <div class="grid2">
+      <div class="card tape r">
+        <div class="subhead">Consumo de cafeína durante el embarazo</div>
+        <p>La mayoría de las embarazadas consume algo de cafeína cada día: café, té, refrescos o chocolate. Muchas veces no se cuentan las fuentes "escondidas", como las bebidas energéticas o algunos analgésicos <span class="cite">(Qian et al., 2020)</span>.</p>
+      </div>
+      <div class="card">
+        <div class="subhead">Metabolismo de la cafeína en la gestación</div>
+        <p>Los estrógenos y la progesterona <b>frenan a la enzima CYP1A2</b>. Así, la vida media pasa de <b class="mono">2.5–4.5 h</b> a cerca de <span class="k">15 h en el tercer trimestre</span>. Vuelve a la normalidad unas semanas después del parto <span class="cite">(Nehlig, 2018; Qian et al., 2020)</span>.</p>
+      </div>
+    </div>
+
+    <div class="blk card pk">
+      <div class="subhead">Cafeína en sangre después de una taza (~100 mg)</div>
+      <div class="seg" role="group" aria-label="Etapa">
+        <button type="button" data-t="4" aria-pressed="false">Sin embarazo</button>
+        <button type="button" data-t="5.5" aria-pressed="false">1.er trimestre</button>
+        <button type="button" data-t="8" aria-pressed="false">2.º trimestre</button>
+        <button type="button" data-t="15" aria-pressed="true">3.er trimestre</button>
+      </div>
+      <svg id="pk" viewBox="0 0 620 250" role="img" aria-label="Curva de cafeína en sangre en 24 horas"></svg>
+      <p class="readout" id="pkread"></p>
+      <p class="note">Modelo ilustrativo hecho con las vidas medias aproximadas de cada etapa.</p>
+    </div>
+
+    <div class="blk grid2" style="align-items:center">
+      <div>
+        <div class="subhead">Paso de la cafeína a través de la placenta</div>
+        <p>La cafeína <b>cruza la placenta sin ningún obstáculo</b> y el bebé llega a tener niveles parecidos a los de su mamá. El problema es que el feto <span class="k">todavía no tiene la enzima CYP1A2 funcionando</span>, así que no puede deshacerse de ella. En un recién nacido, la vida media puede pasar de <b>80 horas</b> <span class="cite">(Qian et al., 2020)</span>.</p>
+        <p class="scribble tilt" style="margin-top:14px">¡más de 3 días para eliminar la mitad!</p>
+      </div>
+      <div class="card plac">
+        <svg id="placSvg" viewBox="0 0 440 200" role="img" aria-label="Moléculas de cafeína pasan de la madre por la placenta al feto">
+          <defs><path id="route" d="M70 100 C140 60 170 140 220 100 S330 60 372 100"/></defs>
+          <use href="#route" fill="none" stroke="#EFE4F8" stroke-width="18" stroke-linecap="round"/>
+          <circle cx="62" cy="100" r="50" fill="#F8E3DE" stroke="#E29A9A" stroke-width="2.5"/>
+          <text x="62" y="96" text-anchor="middle" font-family="DM Serif Display,serif" font-size="18" fill="#4A2F27">Mamá</text>
+          <text x="62" y="115" text-anchor="middle" font-family="Nunito,sans-serif" font-size="11.5" fill="#8A7068">t½ hasta 15 h</text>
+          <ellipse cx="220" cy="100" rx="44" ry="34" fill="#C4AEE6"/>
+          <text x="220" y="105" text-anchor="middle" font-family="DM Serif Display,serif" font-size="16" fill="#4A2F27">Placenta</text>
+          <circle cx="378" cy="100" r="50" fill="#E3EEF8" stroke="#A5C9E8" stroke-width="2.5"/>
+          <text x="378" y="96" text-anchor="middle" font-family="DM Serif Display,serif" font-size="18" fill="#4A2F27">Bebé</text>
+          <text x="378" y="115" text-anchor="middle" font-family="Nunito,sans-serif" font-size="11.5" fill="#8A7068">sin CYP1A2</text>
+          <g fill="#94690F">
+            <circle r="6"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#route"/></animateMotion></circle>
+            <circle r="6"><animateMotion dur="3.2s" begin="1.06s" repeatCount="indefinite"><mpath href="#route"/></animateMotion></circle>
+            <circle r="6"><animateMotion dur="3.2s" begin="2.13s" repeatCount="indefinite"><mpath href="#route"/></animateMotion></circle>
+          </g>
+          <text x="220" y="188" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="20" fill="#7256A8">pasa por difusión pasiva, sin filtro</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="subhead">Recomendaciones de consumo</div>
+      <div class="orgs">
+        <div class="org"><b>ACOG · 2010</b><div class="big">&lt;200 mg</div><p class="mut">al día durante el embarazo</p></div>
+        <div class="org"><b>EFSA · 2015</b><div class="big">≤200 mg</div><p class="mut">al día no representa riesgo para el bebé</p></div>
+        <div class="org"><b>OMS · 2016</b><div class="big">&gt;300 mg</div><p class="mut">al día: se recomienda bajarle</p></div>
+      </div>
+      <p class="note">Para darse una idea: 200 mg son unas 2 tazas de café filtrado de 240 mL.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5 ================= -->
+<section class="band dots c-sky" id="perinatal">
+  <div class="w">
+    <div class="shead"><div class="chap"><div><span>parte</span><b>5</b></div></div>
+      <div><h2>Cafeína y salud perinatal</h2>
+      <p class="sub">Lo que puede pasar con el crecimiento del bebé y con el parto, y qué podemos hacer para prevenirlo.</p></div></div>
+
+    <div class="grid2">
+      <div class="card tape">
+        <div class="subhead">Efectos sobre el crecimiento fetal</div>
+        <p>La cafeína <b>contrae los vasos</b> de la placenta y aumenta las catecolaminas del bebé. Eso puede hacer que le lleguen menos oxígeno y nutrientes.</p>
+        <p>En el estudio <b>CARE</b>, con 2 635 embarazadas, el riesgo de que el bebé <span class="k">creciera menos de lo esperado</span> subía junto con la cafeína, incluso por debajo de 200 mg al día <span class="cite">(CARE Study Group, 2008)</span>.</p>
+      </div>
+      <div class="card">
+        <div class="subhead">Riesgo de bajo peso al nacer</div>
+        <p>Por cada <b>100 mg extra al día</b>, el riesgo de que el bebé nazca con bajo peso (menos de 2 500 g) sube cerca de un <b>13 %</b> <span class="cite">(Chen et al., 2014)</span>.</p>
+        <label for="lbwRange" class="hint" style="margin:14px 0 0">mueve el control: <b class="mono" id="lbwMg" style="font-family:var(--f-data);font-size:15px;margin-left:6px">200 mg</b></label>
+        <input type="range" id="lbwRange" min="0" max="400" step="25" value="200">
+        <div class="rr" id="lbwRR">+28 %</div>
+        <div class="rrbar"><i id="lbwBar"></i></div>
+        <p class="note" id="lbwNote"></p>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="subhead">Parto prematuro y otros resultados perinatales</div>
+      <div class="grid3">
+        <details class="flip" open>
+          <summary><span class="ic"><svg viewBox="0 0 26 26" fill="none" stroke="#3A6C9C" stroke-width="2.4" stroke-linecap="round"><circle cx="13" cy="13" r="10"/><path d="M13 7v6l4 3"/></svg></span><span><b>Parto prematuro</b><small>sin relación clara</small></span><span class="plus">+</span></summary>
+          <div class="body"><p>Un metaanálisis no encontró una relación significativa entre la cafeína y el parto antes de las 37 semanas <span class="cite">(Maslova et al., 2010)</span>.</p></div>
+        </details>
+        <details class="flip">
+          <summary><span class="ic"><svg viewBox="0 0 26 26" fill="none" stroke="#3A6C9C" stroke-width="2.4" stroke-linecap="round"><path d="M13 3l10 18H3z"/><path d="M13 10v5M13 18v.5"/></svg></span><span><b>Aborto y muerte fetal</b><small>datos todavía en debate</small></span><span class="plus">+</span></summary>
+          <div class="body"><p>Algunos estudios ven más riesgo con consumos altos. Pero hay un detalle: en los embarazos sanos hay más náuseas, y esas mamás suelen tomar menos café, lo que puede confundir los resultados <span class="cite">(Qian et al., 2020)</span>.</p></div>
+        </details>
+        <details class="flip">
+          <summary><span class="ic"><svg viewBox="0 0 26 26" fill="none" stroke="#3A6C9C" stroke-width="2.4" stroke-linecap="round"><circle cx="13" cy="9" r="5"/><path d="M5 23c1-6 4-8 8-8s7 2 8 8"/></svg></span><span><b>El recién nacido</b><small>la elimina muy lento</small></span><span class="plus">+</span></summary>
+          <div class="body"><p>Si la mamá tomó mucha cafeína al final del embarazo, el bebé puede nacer irritable, con el corazón acelerado o con problemas para dormir, porque tarda días en eliminarla.</p></div>
+        </details>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="subhead">Recomendaciones y prevención</div>
+      <div class="recs">
+        <div class="rec"><div class="ic" style="background:#F8E3DE"><svg viewBox="0 0 40 40" fill="none" stroke="#B45F69" stroke-width="2.8" stroke-linecap="round"><circle cx="20" cy="20" r="15"/><path d="M10 30L30 10"/></svg></div><b>Ponerle un límite</b><p>Menos de 200 mg al día, y entre menos en el tercer trimestre, mejor.</p></div>
+        <div class="rec"><div class="ic" style="background:#FBF0D3"><svg viewBox="0 0 40 40" fill="none" stroke="#94690F" stroke-width="2.8" stroke-linejoin="round"><path d="M6 6h14l14 14-14 14L6 20z"/><circle cx="13" cy="13" r="2.5"/></svg></div><b>Leer las etiquetas</b><p>Refrescos, tés, chocolate, energéticas y analgésicos también cuentan.</p></div>
+        <div class="rec"><div class="ic" style="background:#E3EFE1"><svg viewBox="0 0 40 40" fill="none" stroke="#4C7A55" stroke-width="2.8" stroke-linecap="round"><path d="M8 14h20l-4-5M32 26H12l4 5"/></svg></div><b>Cambiarla por algo más</b><p>Descafeinado (~2 mg), infusiones sin cafeína aprobadas, agua o leche.</p></div>
+        <div class="rec"><div class="ic" style="background:#EFE4F8"><svg viewBox="0 0 40 40" fill="none" stroke="#7256A8" stroke-width="2.8" stroke-linejoin="round"><path d="M22 4L10 22h9l-2 14 12-18h-9z"/></svg></div><b>Nada de energéticas</b><p>Juntan mucha cafeína con azúcar y otros estimulantes.</p></div>
+        <div class="rec"><div class="ic" style="background:#E3EEF8"><svg viewBox="0 0 40 40" fill="none" stroke="#3A6C9C" stroke-width="2.8" stroke-linecap="round"><path d="M8 32C8 16 18 8 34 6c-2 16-10 26-26 26z"/><path d="M8 32L22 18"/></svg></div><b>Comer bien</b><p>Ácido fólico, B12 y B6 suficientes también mantienen baja la homocisteína.</p></div>
+        <div class="rec"><div class="ic" style="background:#F8E3DE"><svg viewBox="0 0 40 40" fill="none" stroke="#B45F69" stroke-width="2.8" stroke-linecap="round"><path d="M10 5v10a7 7 0 0 0 14 0V5"/><path d="M17 22v4a7 7 0 0 0 14 0v-4"/><circle cx="31" cy="19" r="3"/></svg></div><b>Preguntarle al médico</b><p>Con hipertensión, arritmias o un embarazo de riesgo, el consumo se ajusta con su médico.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section class="band dark dots c-rose" id="quiz">
+  <div class="w">
+    <div class="shead"><div class="chap" style="--c:var(--butter)"><div><span>tu turno</span><b>?</b></div></div>
+      <div><h2>¿Mito o realidad?</h2><p class="sub">Preparamos estas cuatro preguntas para ver qué tanto se te quedó.</p></div></div>
+    <div class="quiz">
+      <div class="q" data-a="mito"><p class="st">El café descafeinado no tiene nada de cafeína.</p>
+        <div class="opts"><button type="button" data-v="mito">MITO</button><button type="button" data-v="realidad">REALIDAD</button></div>
+        <p class="ans"><b>¡Es mito!</b> Una taza de 240 mL todavía tiene unos 2 mg. Muy poquito, pero no es cero.</p></div>
+      <div class="q" data-a="realidad"><p class="st">En el tercer trimestre la cafeína tarda mucho más en eliminarse.</p>
+        <div class="opts"><button type="button" data-v="mito">MITO</button><button type="button" data-v="realidad">REALIDAD</button></div>
+        <p class="ans"><b>¡Es realidad!</b> Su vida media llega a unas 15 h, porque las hormonas frenan a la CYP1A2.</p></div>
+      <div class="q" data-a="mito"><p class="st">Tomar café todos los días causa hipertensión crónica.</p>
+        <div class="opts"><button type="button" data-v="mito">MITO</button><button type="button" data-v="realidad">REALIDAD</button></div>
+        <p class="ans"><b>¡Es mito!</b> La presión sube unas horas, pero con un consumo habitual y moderado no se ha visto que se quede alta.</p></div>
+      <div class="q" data-a="realidad"><p class="st">El café puede subir la homocisteína en sangre.</p>
+        <div class="opts"><button type="button" data-v="mito">MITO</button><button type="button" data-v="realidad">REALIDAD</button></div>
+        <p class="ans"><b>¡Es realidad!</b> Tomando mucho café puede subir cerca de un 10 %, por la cafeína y el ácido clorogénico.</p></div>
+    </div>
+    <p class="score" id="score" aria-live="polite">0 de 4 respondidas</p>
+  </div>
+</section>
+
+<!-- ================= CIERRE ================= -->
+<section class="band pink closing">
+  <div class="w">
+    <span class="pill" style="--c:var(--rose)"><b></b>Lo que nos llevamos</span>
+    <h2 style="margin-top:20px">La dosis <em>hace la diferencia</em></h2>
+    <p>Después de leer todos estos estudios, en el equipo coincidimos en algo: una o dos tazas caben perfecto en una vida sana. Pero si hay hipertensión grave o un embarazo de por medio, menos cafeína es la opción más segura.</p>
+  </div>
+</section>
+
+<!-- ================= ELABORADO POR ================= -->
+<section class="band dots c-rose" id="elaborado">
+  <div class="w">
+    <div class="madeby">
+      <div>
+        <h2>Elaborado por</h2>
+        <div class="meta">
+          <div><span>equipo</span><b>Equipo 7</b></div>
+          <div><span>grupo</span><b>5-4</b></div>
+          <div><span>docente</span><b>Jonkani Espinosa López</b></div>
+        </div>
+      </div>
+      <div>
+        <ul class="members">
+          <li><span>AB</span>Barraza López Alexia Sarahi</li>
+          <li><span>AH</span>Herrera Ureña Angela Guadalupe</li>
+          <li><span>HI</span>Iturbide Palacios Heidy Gabriela</li>
+          <li><span>JM</span>Muñoz Zavala Janeth Stefania</li>
+          <li><span>UV</span>Villalobos Zatarain Uriel Antonio</li>
+        </ul>
+        <p class="signoff">— con cariño y mucho café, Equipo 7</p>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="subhead">Cómo la hicimos</div>
+      <div class="process">
+        <div class="pstep"><span class="n">1</span><b>Investigamos</b><p>Buscamos estudios, guías y metaanálisis sobre cada uno de los cinco temas.</p></div>
+        <div class="pstep"><span class="n">2</span><b>Elegimos fuentes</b><p>Nos quedamos con revistas médicas y organismos de salud reconocidos.</p></div>
+        <div class="pstep"><span class="n">3</span><b>Lo explicamos</b><p>Traducimos los datos a palabras sencillas, sin perder lo importante.</p></div>
+        <div class="pstep"><span class="n">4</span><b>Lo revisamos</b><p>Cada sección la revisamos en equipo antes de darla por terminada.</p></div>
+      </div>
+    </div>
+
+    <div class="blk" id="referencias">
+      <div class="subhead">Referencias (APA 7.ª edición)</div>
+      <ol class="refs">
+        <li>American College of Obstetricians and Gynecologists, Committee on Obstetric Practice. (2010). ACOG Committee Opinion No. 462: Moderate caffeine consumption during pregnancy. <i>Obstetrics &amp; Gynecology, 116</i>(2), 467–468. https://doi.org/10.1097/AOG.0b013e3181eeb2a1</li>
+        <li>CARE Study Group. (2008). Maternal caffeine intake during pregnancy and risk of fetal growth restriction: A large prospective observational study. <i>BMJ, 337</i>, a2332. https://doi.org/10.1136/bmj.a2332</li>
+        <li>Chen, L.-W., Wu, Y., Neelakantan, N., Chong, M. F.-F., Pan, A., &amp; van Dam, R. M. (2014). Maternal caffeine intake during pregnancy is associated with risk of low birth weight: A systematic review and dose–response meta-analysis. <i>BMC Medicine, 12</i>, 174. https://doi.org/10.1186/s12916-014-0174-6</li>
+        <li>EFSA Panel on Dietetic Products, Nutrition and Allergies. (2015). Scientific opinion on the safety of caffeine. <i>EFSA Journal, 13</i>(5), 4102. https://doi.org/10.2903/j.efsa.2015.4102</li>
+        <li>Fredholm, B. B., Bättig, K., Holmén, J., Nehlig, A., &amp; Zvartau, E. E. (1999). Actions of caffeine in the brain with special reference to factors that contribute to its widespread use. <i>Pharmacological Reviews, 51</i>(1), 83–133.</li>
+        <li>Grubben, M. J. A. L., Boers, G. H. J., Blom, H. J., Broekhuizen, R., de Jong, R., van Rijt, L., de Ruijter, E., Swinkels, D. W., Nagengast, F. M., &amp; Katan, M. B. (2000). Unfiltered coffee increases plasma homocysteine concentrations in healthy volunteers: A randomized trial. <i>The American Journal of Clinical Nutrition, 71</i>(2), 480–484. https://doi.org/10.1093/ajcn/71.2.480</li>
+        <li>Homocysteine Studies Collaboration. (2002). Homocysteine and risk of ischemic heart disease and stroke: A meta-analysis. <i>JAMA, 288</i>(16), 2015–2022. https://doi.org/10.1001/jama.288.16.2015</li>
+        <li>Maslova, E., Bhattacharya, S., Lin, S.-W., &amp; Michels, K. B. (2010). Caffeine consumption during pregnancy and risk of preterm birth: A meta-analysis. <i>The American Journal of Clinical Nutrition, 92</i>(5), 1120–1132. https://doi.org/10.3945/ajcn.2010.29789</li>
+        <li>Mesas, A. E., Leon-Muñoz, L. M., Rodriguez-Artalejo, F., &amp; Lopez-Garcia, E. (2011). The effect of coffee on blood pressure and cardiovascular disease in hypertensive individuals: A systematic review and meta-analysis. <i>The American Journal of Clinical Nutrition, 94</i>(4), 1113–1126. https://doi.org/10.3945/ajcn.111.016667</li>
+        <li>Nehlig, A. (2018). Interindividual differences in caffeine metabolism and factors driving caffeine consumption. <i>Pharmacological Reviews, 70</i>(2), 384–411. https://doi.org/10.1124/pr.117.014407</li>
+        <li>Nygård, O., Refsum, H., Ueland, P. M., Stensvold, I., Nordrehaug, J. E., Kvåle, G., &amp; Vollset, S. E. (1997). Coffee consumption and plasma total homocysteine: The Hordaland Homocysteine Study. <i>The American Journal of Clinical Nutrition, 65</i>(1), 136–143. https://doi.org/10.1093/ajcn/65.1.136</li>
+        <li>Poole, R., Kennedy, O. J., Roderick, P., Fallowfield, J. A., Hayes, P. C., &amp; Parkes, J. (2017). Coffee consumption and health: Umbrella review of meta-analyses of multiple health outcomes. <i>BMJ, 359</i>, j5024. https://doi.org/10.1136/bmj.j5024</li>
+        <li>Qian, J., Chen, Q., Ward, S. M., Duan, E., &amp; Zhang, Y. (2020). Impacts of caffeine during pregnancy. <i>Trends in Endocrinology &amp; Metabolism, 31</i>(3), 218–227. https://doi.org/10.1016/j.tem.2019.11.004</li>
+        <li>Teramoto, M., Yamagishi, K., Muraki, I., Tamakoshi, A., &amp; Iso, H. (2023). Coffee and green tea consumption and cardiovascular disease mortality among people with and without hypertension. <i>Journal of the American Heart Association, 12</i>(2), e026477. https://doi.org/10.1161/JAHA.122.026477</li>
+        <li>U.S. Food and Drug Administration. (2018, 12 de diciembre). <i>Spilling the beans: How much caffeine is too much?</i> https://www.fda.gov/consumers/consumer-updates/spilling-the-beans-how-much-caffeine-too-much</li>
+        <li>Verhoef, P., Pasman, W. J., van Vliet, T., Urgert, R., &amp; Katan, M. B. (2002). Contribution of caffeine to the homocysteine-raising effect of coffee: A randomized controlled trial in humans. <i>The American Journal of Clinical Nutrition, 76</i>(6), 1244–1248. https://doi.org/10.1093/ajcn/76.6.1244</li>
+        <li>World Health Organization. (2016). <i>WHO recommendations on antenatal care for a positive pregnancy experience</i>. World Health Organization.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+<footer><b>Cafeína bajo la lupa</b>Equipo 7 · Grupo 5-4 · Infografía con fines educativos; no sustituye la consulta médica.</footer>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+  function press(sel,attr,val){ $$(sel).forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute(attr)===String(val))); }); }
+
+  var D=[["Café filtrado","240 mL",95,2],["Bebida energética","250 mL",80,0],["Espresso","30 mL",63,0],["Café instantáneo","240 mL",62,0],
+         ["Té negro","240 mL",47,0],["Refresco de cola","355 mL",34,0],["Té verde","240 mL",28,0],["Chocolate oscuro","28 g",24,0],["Café descafeinado","240 mL",2,0]];
+  var counts=D.map(function(d){return d[3]});
+  $("#calcRows").innerHTML=D.map(function(d,i){
+    return '<div class="crow"><div class="cname">'+d[0]+'<small>'+d[1]+'</small></div><div class="cbar"><i data-w="'+d[2]+'"></i></div><span class="cmg">'+d[2]+' mg</span>'+
+      '<div class="stepper"><button type="button" id="m'+i+'" data-i="'+i+'" data-d="-1" aria-label="Quitar '+d[0]+'">−</button><output id="c'+i+'">'+counts[i]+'</output><button type="button" id="p'+i+'" data-i="'+i+'" data-d="1" aria-label="Agregar '+d[0]+'">+</button></div></div>';
+  }).join("");
+  requestAnimationFrame(function(){ $$("#calcRows .cbar i").forEach(function(b){ b.style.width=b.dataset.w+"%"; }); });
+  $("#calcRows").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; var i=+b.dataset.i;
+    counts[i]=Math.max(0,Math.min(12,counts[i]+(+b.dataset.d))); $("#c"+i).textContent=counts[i]; calc(); });
+  function calc(){
+    var t=counts.reduce(function(s,c,i){return s+c*D[i][2]},0), col, msg;
+    $("#total").textContent=t; $("#gfill").style.width=Math.min(100,t/600*100)+"%";
+    if(t<=200){col="var(--sage)";msg="Vas bien: estás dentro del límite para el embarazo y para un adulto sano.";}
+    else if(t<=400){col="var(--butter)";msg="Ya pasaste lo recomendado en el embarazo, aunque sigue siendo aceptable para un adulto sano sin hipertensión.";}
+    else{col="#F4B3B3";msg="Más de 400 mg: aquí ya aparecen taquicardia, insomnio y presión alta.";}
+    $(".meter").style.setProperty("--mcol",col); $("#verdict").textContent=msg;
+    $("#cups").textContent="Es como tomar "+(t/95).toFixed(1).replace(".0","")+" tazas de café filtrado.";
+  }
+  calc();
+
+  $$(".jbtn").forEach(function(b){ b.addEventListener("click",function(){ press(".jbtn","data-j",b.dataset.j);
+    $$(".jpanel").forEach(function(p){ p.classList.toggle("on",p.dataset.j===b.dataset.j); }); }); });
+
+  $$("button[data-m]").forEach(function(b){ b.addEventListener("click",function(){ var m=b.dataset.m; press("button[data-m]","data-m",m);
+    $("#mech").className="mech s"+m; $$(".mtxt").forEach(function(p){ p.classList.toggle("on",p.dataset.m===m); }); }); });
+
+  var BP=[[120,80,68,"",""],[128,86,74,"+8","+6"]], cur=[128,86,74];
+  function animBP(k){ var to=BP[k],from=cur.slice(),t0=null; press("[data-bp]","data-bp",k); $("#dsys").textContent=to[3]; $("#ddia").textContent=to[4];
+    function step(ts){ if(!t0)t0=ts; var p=Math.min(1,(ts-t0)/700);
+      ["sys","dia","pul"].forEach(function(id,j){ cur[j]=Math.round(from[j]+(to[j]-from[j])*p); $("#"+id).textContent=cur[j]; }); if(p<1) requestAnimationFrame(step); }
+    requestAnimationFrame(step); }
+  $$("[data-bp]").forEach(function(b){ b.addEventListener("click",function(){ animBP(+b.dataset.bp); }); });
+
+  function hot(k){ press(".hot","data-h",k); $$(".htxt").forEach(function(p){ p.classList.toggle("on",p.dataset.h===String(k)); }); }
+  $$(".hot").forEach(function(b){ b.addEventListener("click",function(){ hot(b.dataset.h); }); }); hot(0);
+
+  var segs=[[5,15,0,21.43],[15,30,21.43,42.86],[30,100,42.86,78.57],[100,150,78.57,100]];
+  function hcy(v){ var pos=0; segs.forEach(function(s){ if(v>=s[0]&&v<=s[1]) pos=s[2]+(v-s[0])/(s[1]-s[0])*(s[3]-s[2]); });
+    var pin=$("#hcyPin"); pin.style.left=pos+"%"; pin.textContent=v+" µmol/L";
+    var cat=v<=15?"normal":v<=30?"hiperhomocisteinemia moderada":v<=100?"hiperhomocisteinemia intermedia":"hiperhomocisteinemia grave";
+    $("#hcyOut").textContent="Con "+v+" µmol/L el nivel es "+cat+". Tomar mucho café podría sumarle cerca de 1 µmol/L."; }
+  $("#hcyRange").addEventListener("input",function(e){ hcy(+e.target.value); }); hcy(11);
+
+  var H={
+    met:["Metionina","Un aminoácido esencial que nos llega con las proteínas de la comida. Aquí empieza el ciclo."],
+    sam:["SAM (S-adenosilmetionina)","Es el gran donador de grupos metilo del cuerpo. Cada vez que metila algo (ADN, neurotransmisores o el ácido clorogénico del café) se convierte en SAH."],
+    sah:["SAH (S-adenosilhomocisteína)","Lo que queda después de regalar el metilo. Se separa en homocisteína y adenosina."],
+    hcy:["Homocisteína","Tiene dos caminos: volver a ser metionina (remetilación, con B12 y folato gracias a la MTHFR) o convertirse en cisteína (transulfuración, con B6). Si alguno falla, se acumula en la sangre."],
+    cis:["Cistationina","La forma la enzima cistationina β-sintasa, que necesita vitamina B6. Es la salida definitiva de la homocisteína."],
+    cys:["Cisteína","Con ella el cuerpo fabrica glutatión, uno de sus antioxidantes más importantes. Aquí termina la transulfuración."]
+  };
+  function node(k){ $$(".node").forEach(function(n){ n.classList.toggle("on",n.dataset.k===k); }); $("#hcyDetail").innerHTML="<b>"+H[k][0]+".</b> "+H[k][1]; }
+  $$(".node").forEach(function(n){ n.addEventListener("click",function(){ node(n.dataset.k); });
+    n.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); node(n.dataset.k); } }); });
+  node("hcy");
+  $("#hcyAll").innerHTML=Object.keys(H).filter(function(k){return k!=="hcy"}).map(function(k){ return '<p class="note"><b>'+H[k][0]+".</b> "+H[k][1]+"</p>"; }).join("");
+
+  var svg=$("#pk"),NS="http://www.w3.org/2000/svg",X0=50,X1=600,Y0=205,Y1=18,ka=3,YMAX=1.25;
+  function conc(t,th){ var ke=Math.LN2/th; return (ka/(ka-ke))*(Math.exp(-ke*t)-Math.exp(-ka*t)); }
+  var peak0=0; for(var t=0;t<6;t+=0.01) peak0=Math.max(peak0,conc(t,4));
+  function px(t){return X0+(X1-X0)*t/24} function py(c){return Y0-(Y0-Y1)*(c/peak0)/YMAX}
+  function path(th){ var d=""; for(var t=0;t<=24.001;t+=0.1) d+=(d?"L":"M")+px(t).toFixed(1)+" "+py(conc(t,th)).toFixed(1); return d; }
+  function el(n,a,txt){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); if(txt!=null) e.textContent=txt; svg.appendChild(e); return e; }
+  [0,4,8,12,16,20,24].forEach(function(h){ el("line",{x1:px(h),x2:px(h),y1:Y1,y2:Y0,stroke:"#F1E4EC"}); el("text",{x:px(h),y:Y0+18,"text-anchor":"middle"},h+" h"); });
+  [0,.5,1].forEach(function(r){ el("text",{x:X0-8,y:py(r*peak0)+4,"text-anchor":"end"},Math.round(r*100)+"%"); });
+  el("line",{x1:X0,x2:X1,y1:Y0,y2:Y0,stroke:"#C9B6AE"});
+  el("text",{x:X0,y:Y0+38,"font-size":"11"},"Horas después de tomarla · eje vertical: % del pico sin embarazo");
+  var area=el("path",{fill:"rgba(196,174,230,.28)"});
+  el("path",{d:path(4),fill:"none",stroke:"#C9B6AE","stroke-width":"2","stroke-dasharray":"5 5"});
+  el("text",{x:px(7.5),y:py(conc(7.5,4))+18},"Sin embarazo");
+  var curv=el("path",{fill:"none",stroke:"#7256A8","stroke-width":"4","stroke-linecap":"round"});
+  var dot=el("circle",{r:"6",fill:"#7256A8"});
+  var names={"4":"sin embarazo","5.5":"en el 1.er trimestre","8":"en el 2.º trimestre","15":"en el 3.er trimestre"};
+  function pk(th){ var d=path(th); curv.setAttribute("d",d); area.setAttribute("d",d+"L"+px(24)+" "+Y0+"L"+X0+" "+Y0+"Z");
+    dot.setAttribute("cx",px(24)); dot.setAttribute("cy",py(conc(24,th)));
+    $("#pkread").innerHTML="Vida media "+names[String(th)]+": <b>~"+th+" h</b>. Al día siguiente (24 h) todavía queda en la sangre cerca del <b>"+Math.round(Math.pow(.5,24/th)*100)+" %</b> de esa taza.";
+    press("[data-t]","data-t",th); }
+  $$("[data-t]").forEach(function(b){ b.addEventListener("click",function(){ pk(+b.dataset.t); }); }); pk(15);
+
+  function lbw(mg){ var rr=Math.pow(1.13,mg/100),pct=Math.round((rr-1)*100);
+    $("#lbwMg").textContent=mg+" mg"; $("#lbwRR").textContent=(pct>0?"+":"")+pct+" %";
+    $("#lbwBar").style.width=Math.min(100,pct/60*100)+"%";
+    $("#lbwNote").textContent="Más riesgo que sin cafeína (riesgo relativo estimado "+rr.toFixed(2)+", unas "+(mg/95).toFixed(1)+" tazas de café filtrado al día)."; }
+  $("#lbwRange").addEventListener("input",function(e){ lbw(+e.target.value); }); lbw(200);
+
+  var answered=0;
+  $$(".q").forEach(function(q){ q.addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b||q.classList.contains("done")) return;
+    q.classList.add("done",b.dataset.v===q.dataset.a?"right":"wrong"); answered++;
+    var ok=$$(".q.right").length; $("#score").textContent=answered+" de 4 respondidas · "+ok+" correctas"+(answered===4&&ok===4?" ¡perfecto!":""); }); });
+
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){ var ps=$("#placSvg"); if(ps.pauseAnimations) ps.pauseAnimations(); }
+})();
+</script>
+</body></html>
