@@ -1,0 +1,471 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="Cafeína y salud: infografía del Equipo 7, Grupo 5-4."><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Cafeína y salud · Equipo 7</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* Layout: póster escolar sencillo de una columna, fondo blanco, encabezados con barra de color y recuadros de "dato clave" */
+:root{
+  --bg:#F2F5F8; --paper:#FFFFFF; --ink:#1E2A36; --muted:#5C6B78; --line:#D6DEE6;
+  --azul:#1F4E79; --azul-l:#E4EEF7; --teal:#1F8A7E; --teal-l:#E1F2EF;
+  --coral:#C8553D; --coral-l:#FBE9E4; --ambar:#B7791F; --ambar-l:#FDF2DE;
+  --f-head:"Poppins","Segoe UI",Arial,sans-serif; --f-body:"Open Sans","Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:60px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 var(--f-body);overflow-wrap:break-word;
+  padding-left:max(14px, env(safe-area-inset-left,0px));padding-right:max(14px, env(safe-area-inset-right,0px));padding-block:0 40px}
+h1,h2,h3{font-family:var(--f-head);margin:0;line-height:1.2;text-wrap:balance}
+p{margin:0}
+.sheet{max-width:980px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-top:0}
+.cite{color:var(--muted);font-size:.85em}
+b.c-a{color:var(--azul)} b.c-t{color:var(--teal)} b.c-c{color:var(--coral)}
+:focus-visible{outline:3px solid var(--ambar);outline-offset:2px}
+.print-only{display:none}
+
+/* encabezado */
+header.top{background:var(--azul);color:#fff;padding:34px 28px 28px;text-align:center}
+header.top .kicker{font:600 13px var(--f-head);letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+header.top h1{font-size:clamp(30px,5.4vw,48px);margin:8px 0 6px}
+header.top p{max-width:60ch;margin:0 auto;opacity:.92}
+.team-line{margin-top:14px;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;opacity:.9}
+nav.idx{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:2px solid var(--azul);display:flex;overflow-x:auto;scrollbar-width:none}
+nav.idx a{flex:0 0 auto;padding:11px 14px;font:600 13.5px var(--f-head);color:var(--azul);text-decoration:none;white-space:nowrap}
+nav.idx a:hover{background:var(--azul-l)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+
+/* secciones */
+section{padding:30px 28px;border-top:1px solid var(--line)}
+.sec-title{display:flex;gap:12px;align-items:center;background:var(--c-l);border-left:6px solid var(--c);padding:12px 16px;border-radius:0 8px 8px 0;margin-bottom:20px}
+.sec-title .num{width:36px;height:36px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:700 17px var(--f-head);flex:0 0 auto}
+.sec-title h2{font-size:clamp(21px,3vw,27px);color:var(--c)}
+.s-azul{--c:var(--azul);--c-l:var(--azul-l)} .s-coral{--c:var(--coral);--c-l:var(--coral-l)} .s-teal{--c:var(--teal);--c-l:var(--teal-l)} .s-ambar{--c:var(--ambar);--c-l:var(--ambar-l)}
+h3{font-size:18px;color:var(--c);margin:22px 0 8px}
+h3:first-of-type{margin-top:0}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.cols > *{min-width:0}
+ul{margin:6px 0 0;padding-left:20px} li{margin-bottom:5px}
+.key{background:var(--ambar-l);border:1px solid #EBCF9C;border-radius:8px;padding:12px 14px;margin-top:12px;font-size:15.5px}
+.key strong{color:var(--ambar);font-family:var(--f-head);font-size:13px;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:2px}
+.box{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-top:12px}
+.note{font-size:13.5px;color:var(--muted);margin-top:8px}
+.table-wrap{overflow-x:auto;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--c-l,var(--azul-l));color:var(--c,var(--azul));font-family:var(--f-head);font-weight:600;font-size:14px}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:10px;background:#E8EDF2;border-radius:5px;overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%;background:var(--c)}
+.flow{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;margin-top:10px}
+.flow div{flex:1 1 150px;border:1.5px solid var(--c);border-radius:8px;padding:10px 12px;font-size:14.5px}
+.flow div b{display:block;font-family:var(--f-head);color:var(--c)}
+.flow .ar{flex:0 0 auto;border:0;display:grid;place-items:center;font-weight:700;color:var(--c);padding:0}
+.cols .flow{flex-direction:column;gap:4px}
+.cols .flow div{flex:0 0 auto}
+.cols .flow .ar{transform:rotate(90deg);width:100%;height:18px}
+section > h3{margin-top:26px}
+
+/* controles */
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.btns button,.stepper button,.q button{font:600 14px var(--f-head);border:1.5px solid var(--c);background:#fff;color:var(--c);border-radius:6px;padding:7px 12px;cursor:pointer}
+.btns button[aria-pressed="true"]{background:var(--c);color:#fff}
+.calc{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);gap:18px;align-items:start}
+.stepper{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.stepper button{padding:2px 9px;font-size:16px}
+.stepper output{min-width:18px;text-align:center;font-weight:700}
+.result{border:2px solid var(--c);border-radius:10px;padding:16px;text-align:center}
+.result .tot{font:700 46px/1 var(--f-head);color:var(--rcol,var(--teal))}
+.result .tot small{font-size:16px;color:var(--muted)}
+.result p{margin-top:8px;font-size:15px}
+input[type=range]{width:100%;accent-color:var(--c)}
+details{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-top:10px}
+details summary{cursor:pointer;font:600 15.5px var(--f-head);color:var(--c)}
+details p{margin-top:8px;font-size:15.5px}
+.node{cursor:pointer}
+.node rect{fill:#fff;stroke:var(--teal);stroke-width:2}
+.node text{fill:var(--ink);font:600 14px var(--f-body)}
+.node.on rect{fill:var(--teal)} .node.on text{fill:#fff}
+.cycle-scroll{overflow-x:auto}
+.cycle-scroll svg{min-width:560px;width:100%;height:auto;display:block}
+#pk{width:100%;height:auto;display:block}
+#pk text{fill:var(--muted);font:12px var(--f-body)}
+.quiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.q{border:1px solid var(--line);border-radius:8px;padding:14px}
+.q p.st{font-weight:700;margin-bottom:10px}
+.q .ans{display:none;margin-top:8px;font-size:15px}
+.q.done .ans{display:block} .q.done .opts{display:none}
+.q.right .ans b{color:var(--teal)} .q.wrong .ans b{color:var(--coral)}
+.members{columns:2;margin:8px 0 0;padding-left:20px}
+.refs{padding-left:0;list-style:none;font-size:14px}
+.refs li{padding-left:2em;text-indent:-2em;overflow-wrap:anywhere;margin-bottom:8px}
+footer{text-align:center;font-size:13px;color:var(--muted);padding:18px}
+
+@media (max-width:760px){
+  section{padding:24px 16px} header.top{padding:26px 16px 22px}
+  .cols,.calc,.quiz{grid-template-columns:1fr}
+  .members{columns:1}
+  .flow .ar{transform:rotate(90deg);width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media print{
+  html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  nav.idx,.btns,.stepper button,input[type=range],.q .opts,#score{display:none!important}
+  .q .ans,.print-only{display:block}
+}
+</style>
+
+<div class="sheet">
+<header class="top">
+  <div class="kicker">Infografía · Equipo 7 · Grupo 5-4</div>
+  <h1>Cafeína y salud: presión arterial, homocisteína y embarazo</h1>
+  <p>Investigamos qué hace la cafeína en el cuerpo y en qué casos conviene tener cuidado. Aquí resumimos lo más importante de cada tema.</p>
+  <div class="team-line"><span>Docente: Jonkani Espinosa López</span></div>
+</header>
+<nav class="idx" aria-label="Índice">
+  <a href="#s1">1. Generalidades</a><a href="#s2">2. Hipertensión</a><a href="#s3">3. Homocisteína</a><a href="#s4">4. Embarazo</a><a href="#s5">5. Salud perinatal</a><a href="#quiz">Autoevaluación</a><a href="#elaborado">Elaborado por</a>
+</nav>
+
+<!-- 1 -->
+<section id="s1" class="s-azul">
+  <div class="sec-title"><span class="num">1</span><h2>Generalidades de la cafeína</h2></div>
+  <div class="cols">
+    <div>
+      <h3>¿Qué es la cafeína?</h3>
+      <p>Es un alcaloide del grupo de las <b class="c-a">metilxantinas</b> (1,3,7-trimetilxantina). Se encuentra en el café, el té, el cacao, la nuez de cola y el guaraná. Es un <b class="c-a">estimulante del sistema nervioso central</b>: aumenta la alerta y disminuye la sensación de cansancio <span class="cite">(Fredholm et al., 1999)</span>.</p>
+      <div class="key"><strong>Dato clave</strong>En adultos sanos, hasta 400 mg al día se consideran seguros <span class="cite">(EFSA, 2015)</span>. Son unas 4 tazas de café filtrado.</div>
+    </div>
+    <div>
+      <h3>Mecanismo de acción en el organismo</h3>
+      <p>La cafeína se parece a la <b class="c-a">adenosina</b>, sustancia que se acumula durante el día y provoca sueño. Se une a sus receptores (A1 y A2A) sin activarlos y los bloquea <span class="cite">(Fredholm et al., 1999)</span>.</p>
+      <div class="flow">
+        <div><b>1. Adenosina</b>Se une a su receptor: sueño y vasodilatación.</div>
+        <div class="ar" aria-hidden="true">→</div>
+        <div><b>2. Cafeína</b>Ocupa el receptor y lo bloquea.</div>
+        <div class="ar" aria-hidden="true">→</div>
+        <div><b>3. Efecto</b>↑ dopamina y noradrenalina: alerta y vasoconstricción.</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Fuentes principales de consumo</h3>
+  <p>Selecciona cuántas porciones tomas al día para calcular tu consumo total.</p>
+  <div class="calc">
+    <div class="table-wrap" style="margin-top:0">
+      <table><thead><tr><th>Bebida o alimento</th><th>Porción</th><th>Cafeína (mg)</th><th style="text-align:right">Porciones</th></tr></thead><tbody id="calcRows"></tbody></table>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="note" style="margin:0">Total del día</div>
+      <div class="tot"><span id="total">190</span> <small>mg</small></div>
+      <p id="verdict"></p>
+    </div>
+  </div>
+  <p class="note">Valores aproximados <span class="cite">(FDA, 2018)</span>. Ejemplo cargado: 2 tazas de café filtrado.</p>
+
+  <h3>Absorción, metabolismo y eliminación</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Etapa</th><th>¿Qué pasa?</th></tr></thead>
+      <tbody>
+        <tr><td><b>Absorción</b></td><td>Se absorbe casi el 99 % en estómago e intestino delgado. Llega a su nivel más alto en sangre entre 30 y 120 minutos.</td></tr>
+        <tr><td><b>Distribución</b></td><td>Llega a todos los tejidos. Cruza la barrera hematoencefálica, la placenta y pasa a la leche materna.</td></tr>
+        <tr><td><b>Metabolismo</b></td><td>En el hígado, por la enzima <b>CYP1A2</b> (≈95 %). Se forma paraxantina (84 %), teobromina (12 %) y teofilina (4 %).</td></tr>
+        <tr><td><b>Eliminación</b></td><td>Por la orina; menos del 3 % sale sin cambios. Vida media de 2.5 a 5 horas en adultos.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">El tabaco acelera la eliminación; los anticonceptivos orales y el embarazo la hacen más lenta <span class="cite">(Nehlig, 2018)</span>.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2" class="s-coral">
+  <div class="sec-title"><span class="num">2</span><h2>Cafeína e hipertensión</h2></div>
+  <div class="cols">
+    <div>
+      <h3>Relación entre cafeína y presión arterial</h3>
+      <p>Con <b class="c-c">200–300 mg</b> (2–3 tazas) la presión sube en la primera hora y el efecto dura 3 horas o más <span class="cite">(Mesas et al., 2011)</span>. En quienes toman café todos los días el cuerpo se acostumbra en parte, y con un consumo moderado no se ha visto que la presión se quede alta.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Presión</th><th>Aumento promedio</th><th style="width:40%"></th></tr></thead>
+          <tbody>
+            <tr><td>Sistólica</td><td class="n">+8.1 mmHg</td><td><div class="bar"><i style="width:81%"></i></div></td></tr>
+            <tr><td>Diastólica</td><td class="n">+5.7 mmHg</td><td><div class="bar"><i style="width:57%"></i></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h3>Efectos sobre el sistema cardiovascular</h3>
+      <ul>
+        <li><b>Vasos:</b> vasoconstricción y mayor resistencia vascular periférica.</li>
+        <li><b>Corazón:</b> libera adrenalina y noradrenalina; en dosis altas puede dar taquicardia y palpitaciones.</li>
+        <li><b>Arterias:</b> aumenta por unas horas la rigidez arterial.</li>
+        <li><b>A largo plazo:</b> 3–4 tazas al día se asocian con menor mortalidad cardiovascular en la población general <span class="cite">(Poole et al., 2017)</span>.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Riesgos en personas hipertensas</h3>
+  <div class="box" style="border-color:var(--coral);background:var(--coral-l)">
+    <p>En un estudio japonés de casi 19 años, las personas con <b class="c-c">hipertensión grave (≥160/100 mmHg)</b> que tomaban <b class="c-c">2 o más tazas de café al día</b> tuvieron cerca del <b class="c-c">doble</b> de mortalidad cardiovascular. En personas sin hipertensión o con hipertensión leve no se observó, ni tampoco con té verde <span class="cite">(Teramoto et al., 2023)</span>.</p>
+  </div>
+  <ul style="margin-top:10px">
+    <li>Con presión no controlada: máximo 1 taza al día y evitar bebidas energéticas.</li>
+    <li>No tomar cafeína 30 minutos antes de medir la presión.</li>
+    <li>Las personas que metabolizan lento la cafeína (variante de CYP1A2) son más sensibles.</li>
+  </ul>
+</section>
+
+<!-- 3 -->
+<section id="s3" class="s-teal">
+  <div class="sec-title"><span class="num">3</span><h2>Cafeína y homocisteína</h2></div>
+  <div class="cols">
+    <div>
+      <h3>¿Qué es la homocisteína?</h3>
+      <p>Es un <b class="c-t">aminoácido azufrado</b> que no forma parte de las proteínas. Se produce a partir de la metionina de la dieta (carne, huevo, lácteos). Lo normal en sangre es <b>5–15 µmol/L</b>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nivel (µmol/L)</th><th>Clasificación</th></tr></thead>
+          <tbody>
+            <tr><td>5–15</td><td>Normal</td></tr>
+            <tr><td>15–30</td><td>Hiperhomocisteinemia moderada</td></tr>
+            <tr><td>30–100</td><td>Hiperhomocisteinemia intermedia</td></tr>
+            <tr><td>&gt;100</td><td>Hiperhomocisteinemia grave</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h3>Relación entre consumo de café y niveles de homocisteína</h3>
+      <ul>
+        <li>En el <b>Hordaland Homocysteine Study</b>, a más tazas de café, mayor homocisteína <span class="cite">(Nygård et al., 1997)</span>.</li>
+        <li>1 litro de café sin filtrar al día por 2 semanas la subió cerca de un <b class="c-t">10 %</b> <span class="cite">(Grubben et al., 2000)</span>.</li>
+        <li>La cafeína explica casi la mitad del aumento; el resto, el ácido clorogénico del café <span class="cite">(Verhoef et al., 2002)</span>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Metabolismo de la homocisteína</h3>
+  <p>Da clic en cada paso del ciclo para ver su explicación.</p>
+  <div class="cycle-scroll">
+    <svg viewBox="0 0 720 320" role="img" aria-label="Ciclo de la metionina con remetilación y transulfuración">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1F8A7E"/></marker></defs>
+      <g fill="none" stroke="#1F8A7E" stroke-width="2.2" marker-end="url(#ah)">
+        <path d="M322 60 L392 92"/><path d="M430 124 L430 184"/><path d="M392 222 L322 256"/>
+        <path d="M195 262 C110 240 110 80 196 58"/><path d="M327 278 L416 288"/><path d="M546 292 L584 292"/>
+      </g>
+      <g font-family="Open Sans,Arial,sans-serif" font-size="13">
+        <text x="10" y="150" font-weight="700" fill="#1E2A36">Remetilación</text>
+        <text x="10" y="168" fill="#5C6B78">B12 + folato</text>
+        <text x="10" y="186" fill="#5C6B78">(MTHFR)</text>
+        <text x="330" y="266" font-size="12" fill="#5C6B78">Transulfuración · B6</text>
+        <text x="500" y="150" font-weight="700" fill="#C8553D">Café: ácido clorogénico</text>
+        <text x="500" y="168" fill="#C8553D">consume grupos metilo</text>
+      </g>
+      <g class="node" data-k="met" tabindex="0" role="button"><rect x="200" y="28" width="120" height="36" rx="6"/><text x="260" y="51" text-anchor="middle">Metionina</text></g>
+      <g class="node" data-k="sam" tabindex="0" role="button"><rect x="370" y="88" width="120" height="36" rx="6"/><text x="430" y="111" text-anchor="middle">SAM</text></g>
+      <g class="node" data-k="sah" tabindex="0" role="button"><rect x="370" y="188" width="120" height="36" rx="6"/><text x="430" y="211" text-anchor="middle">SAH</text></g>
+      <g class="node on" data-k="hcy" tabindex="0" role="button"><rect x="190" y="252" width="138" height="36" rx="6"/><text x="259" y="275" text-anchor="middle">Homocisteína</text></g>
+      <g class="node" data-k="cis" tabindex="0" role="button"><rect x="420" y="274" width="126" height="36" rx="6"/><text x="483" y="297" text-anchor="middle">Cistationina</text></g>
+      <g class="node" data-k="cys" tabindex="0" role="button"><rect x="588" y="274" width="110" height="36" rx="6"/><text x="643" y="297" text-anchor="middle">Cisteína</text></g>
+    </svg>
+  </div>
+  <div class="box" id="hcyDetail" aria-live="polite" style="background:var(--teal-l);border-color:#BFE0DA"></div>
+  <div class="print-only" id="hcyAll"></div>
+
+  <h3>Importancia clínica y riesgo cardiovascular</h3>
+  <p>La homocisteína elevada daña el endotelio, aumenta el estrés oxidativo y favorece la trombosis y la aterosclerosis. Una reducción del <b class="c-t">25 %</b> (≈3 µmol/L) se asocia con <b class="c-t">11 % menos</b> cardiopatía isquémica y <b class="c-t">19 % menos</b> evento vascular cerebral <span class="cite">(Homocysteine Studies Collaboration, 2002)</span>.</p>
+  <div class="key"><strong>Importancia clínica</strong>El café la sube poco (≈1 µmol/L). Importa más si hay déficit de folato, B12 o B6, o la variante genética MTHFR C677T. Se considera sobre todo un marcador de riesgo.</div>
+</section>
+
+<!-- 4 -->
+<section id="s4" class="s-azul">
+  <div class="sec-title"><span class="num">4</span><h2>Café y cafeína durante el embarazo</h2></div>
+  <div class="cols">
+    <div>
+      <h3>Consumo de cafeína durante el embarazo</h3>
+      <p>La mayoría de las embarazadas consume cafeína a diario (café, té, refrescos, chocolate). A veces no se toman en cuenta fuentes como bebidas energéticas o analgésicos con cafeína <span class="cite">(Qian et al., 2020)</span>.</p>
+      <h3>Metabolismo de la cafeína en la gestación</h3>
+      <p>Los estrógenos y la progesterona inhiben la <b class="c-a">CYP1A2</b>. La vida media pasa de 2.5–4.5 h a cerca de <b class="c-a">15 h en el tercer trimestre</b> y se normaliza semanas después del parto <span class="cite">(Nehlig, 2018; Qian et al., 2020)</span>.</p>
+    </div>
+    <div>
+      <h3>Paso de la cafeína a través de la placenta</h3>
+      <p>La cafeína cruza la placenta por <b>difusión pasiva</b> y el feto alcanza niveles parecidos a los de la madre. Como el feto <b class="c-a">no tiene CYP1A2 funcional</b>, no puede eliminarla. En el recién nacido la vida media puede superar las 80 horas <span class="cite">(Qian et al., 2020)</span>.</p>
+      <div class="flow">
+        <div><b>Madre</b>t½ hasta ~15 h</div><div class="ar" aria-hidden="true">→</div>
+        <div><b>Placenta</b>sin barrera</div><div class="ar" aria-hidden="true">→</div>
+        <div><b>Feto</b>sin CYP1A2</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Cafeína en sangre después de una taza (~100 mg)</h3>
+  <div class="btns" role="group" aria-label="Etapa">
+    <button type="button" data-t="4" aria-pressed="false">Sin embarazo</button>
+    <button type="button" data-t="5.5" aria-pressed="false">1.er trimestre</button>
+    <button type="button" data-t="8" aria-pressed="false">2.º trimestre</button>
+    <button type="button" data-t="15" aria-pressed="true">3.er trimestre</button>
+  </div>
+  <svg id="pk" viewBox="0 0 620 250" role="img" aria-label="Curva de cafeína en sangre en 24 horas"></svg>
+  <p id="pkread" style="margin-top:6px"></p>
+  <p class="note">Gráfica ilustrativa con las vidas medias aproximadas de cada etapa.</p>
+
+  <h3>Recomendaciones de consumo</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Organismo</th><th>Recomendación en el embarazo</th></tr></thead>
+      <tbody>
+        <tr><td>ACOG (2010)</td><td>Menos de 200 mg al día</td></tr>
+        <tr><td>EFSA (2015)</td><td>Hasta 200 mg al día no representa riesgo para el feto</td></tr>
+        <tr><td>OMS (2016)</td><td>Si el consumo es mayor a 300 mg al día, reducirlo</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">200 mg equivalen a unas 2 tazas de café filtrado de 240 mL.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5" class="s-teal">
+  <div class="sec-title"><span class="num">5</span><h2>Cafeína y salud perinatal</h2></div>
+  <div class="cols">
+    <div>
+      <h3>Efectos sobre el crecimiento fetal</h3>
+      <p>La cafeína produce vasoconstricción en la placenta y aumenta las catecolaminas del feto, lo que puede reducir el aporte de oxígeno y nutrientes. En el estudio <b>CARE</b> (2 635 embarazadas), el riesgo de <b class="c-t">restricción del crecimiento fetal</b> aumentó con la dosis, incluso por debajo de 200 mg al día <span class="cite">(CARE Study Group, 2008)</span>.</p>
+    </div>
+    <div>
+      <h3>Riesgo de bajo peso al nacer</h3>
+      <p>Cada <b class="c-t">100 mg al día</b> adicionales se asociaron con <b class="c-t">13 % más</b> riesgo de bajo peso al nacer (&lt;2 500 g) <span class="cite">(Chen et al., 2014)</span>.</p>
+      <label for="lbwRange" class="note" style="display:block;margin-top:10px">Mueve la barra: <b id="lbwMg">200 mg</b> al día</label>
+      <input type="range" id="lbwRange" min="0" max="400" step="25" value="200">
+      <p><b class="c-t" id="lbwRR" style="font-size:24px;font-family:var(--f-head)">+28 %</b> <span id="lbwNote" class="note"></span></p>
+    </div>
+  </div>
+  <h3>Parto prematuro y otros resultados perinatales</h3>
+  <details open><summary>Parto prematuro</summary><p>Un metaanálisis no encontró relación significativa entre la cafeína y el parto prematuro <span class="cite">(Maslova et al., 2010)</span>.</p></details>
+  <details><summary>Aborto espontáneo y muerte fetal</summary><p>Algunos estudios observan más riesgo con consumos altos, pero pueden estar sesgados: en embarazos sanos hay más náuseas y esas mujeres suelen tomar menos café <span class="cite">(Qian et al., 2020)</span>.</p></details>
+  <details><summary>Efectos en el recién nacido</summary><p>Con exposición alta al final del embarazo puede haber irritabilidad, taquicardia y alteraciones del sueño, porque el neonato tarda días en eliminarla.</p></details>
+
+  <h3>Recomendaciones y prevención</h3>
+  <ul>
+    <li>Consumir <b>menos de 200 mg</b> de cafeína al día durante el embarazo.</li>
+    <li>Revisar etiquetas: refrescos, tés, chocolate, bebidas energéticas y analgésicos también cuentan.</li>
+    <li>Sustituir por descafeinado (~2 mg), infusiones sin cafeína aprobadas, agua o leche.</li>
+    <li>Evitar bebidas energéticas.</li>
+    <li>Asegurar ácido fólico, B12 y B6 suficientes.</li>
+    <li>Con hipertensión, arritmias o embarazo de alto riesgo, ajustar el consumo con el médico.</li>
+  </ul>
+</section>
+
+<!-- Quiz -->
+<section id="quiz" class="s-ambar">
+  <div class="sec-title"><span class="num">?</span><h2>Autoevaluación: ¿mito o realidad?</h2></div>
+  <div class="quiz">
+    <div class="q" data-a="mito"><p class="st">El café descafeinado no tiene nada de cafeína.</p><div class="opts btns"><button type="button" data-v="mito">Mito</button><button type="button" data-v="realidad">Realidad</button></div><p class="ans"><b>Mito.</b> Una taza todavía tiene unos 2 mg.</p></div>
+    <div class="q" data-a="realidad"><p class="st">En el tercer trimestre la cafeína tarda más en eliminarse.</p><div class="opts btns"><button type="button" data-v="mito">Mito</button><button type="button" data-v="realidad">Realidad</button></div><p class="ans"><b>Realidad.</b> Su vida media llega a unas 15 horas.</p></div>
+    <div class="q" data-a="mito"><p class="st">Tomar café todos los días causa hipertensión crónica.</p><div class="opts btns"><button type="button" data-v="mito">Mito</button><button type="button" data-v="realidad">Realidad</button></div><p class="ans"><b>Mito.</b> Sube la presión por unas horas, pero el consumo moderado habitual no la mantiene alta.</p></div>
+    <div class="q" data-a="realidad"><p class="st">El café puede elevar la homocisteína.</p><div class="opts btns"><button type="button" data-v="mito">Mito</button><button type="button" data-v="realidad">Realidad</button></div><p class="ans"><b>Realidad.</b> Un consumo alto la sube cerca de 10 %.</p></div>
+  </div>
+  <p id="score" class="note">0 de 4 respondidas</p>
+  <div class="key" style="margin-top:16px"><strong>Conclusión del equipo</strong>La dosis hace la diferencia. Una o dos tazas al día son compatibles con una vida sana, pero con hipertensión grave o durante el embarazo es mejor reducir la cafeína.</div>
+</section>
+
+<!-- Elaborado por -->
+<section id="elaborado" class="s-azul">
+  <div class="sec-title"><span class="num">✓</span><h2>Elaborado por</h2></div>
+  <div class="cols">
+    <div>
+      <p><b>Equipo 7 · Grupo 5-4</b></p>
+      <ol class="members">
+        <li>Barraza López Alexia Sarahi</li>
+        <li>Herrera Ureña Angela Guadalupe</li>
+        <li>Iturbide Palacios Heidy Gabriela</li>
+        <li>Muñoz Zavala Janeth Stefania</li>
+        <li>Villalobos Zatarain Uriel Antonio</li>
+      </ol>
+    </div>
+    <div>
+      <p><b>Docente:</b> Jonkani Espinosa López</p>
+      <p class="note" style="margin-top:10px">La información fue investigada, seleccionada y revisada por los integrantes del equipo a partir de artículos científicos y guías de organismos de salud.</p>
+    </div>
+  </div>
+
+  <h3>Referencias</h3>
+  <ol class="refs">
+    <li>American College of Obstetricians and Gynecologists, Committee on Obstetric Practice. (2010). ACOG Committee Opinion No. 462: Moderate caffeine consumption during pregnancy. <i>Obstetrics &amp; Gynecology, 116</i>(2), 467–468. https://doi.org/10.1097/AOG.0b013e3181eeb2a1</li>
+    <li>CARE Study Group. (2008). Maternal caffeine intake during pregnancy and risk of fetal growth restriction: A large prospective observational study. <i>BMJ, 337</i>, a2332. https://doi.org/10.1136/bmj.a2332</li>
+    <li>Chen, L.-W., Wu, Y., Neelakantan, N., Chong, M. F.-F., Pan, A., &amp; van Dam, R. M. (2014). Maternal caffeine intake during pregnancy is associated with risk of low birth weight: A systematic review and dose–response meta-analysis. <i>BMC Medicine, 12</i>, 174. https://doi.org/10.1186/s12916-014-0174-6</li>
+    <li>EFSA Panel on Dietetic Products, Nutrition and Allergies. (2015). Scientific opinion on the safety of caffeine. <i>EFSA Journal, 13</i>(5), 4102. https://doi.org/10.2903/j.efsa.2015.4102</li>
+    <li>Fredholm, B. B., Bättig, K., Holmén, J., Nehlig, A., &amp; Zvartau, E. E. (1999). Actions of caffeine in the brain with special reference to factors that contribute to its widespread use. <i>Pharmacological Reviews, 51</i>(1), 83–133.</li>
+    <li>Grubben, M. J. A. L., Boers, G. H. J., Blom, H. J., Broekhuizen, R., de Jong, R., van Rijt, L., de Ruijter, E., Swinkels, D. W., Nagengast, F. M., &amp; Katan, M. B. (2000). Unfiltered coffee increases plasma homocysteine concentrations in healthy volunteers: A randomized trial. <i>The American Journal of Clinical Nutrition, 71</i>(2), 480–484. https://doi.org/10.1093/ajcn/71.2.480</li>
+    <li>Homocysteine Studies Collaboration. (2002). Homocysteine and risk of ischemic heart disease and stroke: A meta-analysis. <i>JAMA, 288</i>(16), 2015–2022. https://doi.org/10.1001/jama.288.16.2015</li>
+    <li>Maslova, E., Bhattacharya, S., Lin, S.-W., &amp; Michels, K. B. (2010). Caffeine consumption during pregnancy and risk of preterm birth: A meta-analysis. <i>The American Journal of Clinical Nutrition, 92</i>(5), 1120–1132. https://doi.org/10.3945/ajcn.2010.29789</li>
+    <li>Mesas, A. E., Leon-Muñoz, L. M., Rodriguez-Artalejo, F., &amp; Lopez-Garcia, E. (2011). The effect of coffee on blood pressure and cardiovascular disease in hypertensive individuals: A systematic review and meta-analysis. <i>The American Journal of Clinical Nutrition, 94</i>(4), 1113–1126. https://doi.org/10.3945/ajcn.111.016667</li>
+    <li>Nehlig, A. (2018). Interindividual differences in caffeine metabolism and factors driving caffeine consumption. <i>Pharmacological Reviews, 70</i>(2), 384–411. https://doi.org/10.1124/pr.117.014407</li>
+    <li>Nygård, O., Refsum, H., Ueland, P. M., Stensvold, I., Nordrehaug, J. E., Kvåle, G., &amp; Vollset, S. E. (1997). Coffee consumption and plasma total homocysteine: The Hordaland Homocysteine Study. <i>The American Journal of Clinical Nutrition, 65</i>(1), 136–143. https://doi.org/10.1093/ajcn/65.1.136</li>
+    <li>Poole, R., Kennedy, O. J., Roderick, P., Fallowfield, J. A., Hayes, P. C., &amp; Parkes, J. (2017). Coffee consumption and health: Umbrella review of meta-analyses of multiple health outcomes. <i>BMJ, 359</i>, j5024. https://doi.org/10.1136/bmj.j5024</li>
+    <li>Qian, J., Chen, Q., Ward, S. M., Duan, E., &amp; Zhang, Y. (2020). Impacts of caffeine during pregnancy. <i>Trends in Endocrinology &amp; Metabolism, 31</i>(3), 218–227. https://doi.org/10.1016/j.tem.2019.11.004</li>
+    <li>Teramoto, M., Yamagishi, K., Muraki, I., Tamakoshi, A., &amp; Iso, H. (2023). Coffee and green tea consumption and cardiovascular disease mortality among people with and without hypertension. <i>Journal of the American Heart Association, 12</i>(2), e026477. https://doi.org/10.1161/JAHA.122.026477</li>
+    <li>U.S. Food and Drug Administration. (2018, 12 de diciembre). <i>Spilling the beans: How much caffeine is too much?</i> https://www.fda.gov/consumers/consumer-updates/spilling-the-beans-how-much-caffeine-too-much</li>
+    <li>Verhoef, P., Pasman, W. J., van Vliet, T., Urgert, R., &amp; Katan, M. B. (2002). Contribution of caffeine to the homocysteine-raising effect of coffee: A randomized controlled trial in humans. <i>The American Journal of Clinical Nutrition, 76</i>(6), 1244–1248. https://doi.org/10.1093/ajcn/76.6.1244</li>
+    <li>World Health Organization. (2016). <i>WHO recommendations on antenatal care for a positive pregnancy experience</i>. World Health Organization.</li>
+  </ol>
+</section>
+<footer>Equipo 7 · Grupo 5-4 · Infografía con fines educativos.</footer>
+</div>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+  var D=[["Café filtrado","240 mL",95,2],["Bebida energética","250 mL",80,0],["Espresso","30 mL",63,0],["Café instantáneo","240 mL",62,0],["Té negro","240 mL",47,0],
+         ["Refresco de cola","355 mL",34,0],["Té verde","240 mL",28,0],["Chocolate oscuro","28 g",24,0],["Café descafeinado","240 mL",2,0]];
+  var counts=D.map(function(d){return d[3]});
+  $("#calcRows").innerHTML=D.map(function(d,i){ return '<tr><td>'+d[0]+'</td><td>'+d[1]+'</td><td class="n">'+d[2]+'</td><td><div class="stepper"><button type="button" id="m'+i+'" data-i="'+i+'" data-d="-1" aria-label="Quitar '+d[0]+'">−</button><output id="c'+i+'">'+counts[i]+'</output><button type="button" id="p'+i+'" data-i="'+i+'" data-d="1" aria-label="Agregar '+d[0]+'">+</button></div></td></tr>'; }).join("");
+  $("#calcRows").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; var i=+b.dataset.i; counts[i]=Math.max(0,Math.min(12,counts[i]+(+b.dataset.d))); $("#c"+i).textContent=counts[i]; calc(); });
+  function calc(){ var t=counts.reduce(function(s,c,i){return s+c*D[i][2]},0), col, msg;
+    if(t<=200){col="var(--teal)";msg="Dentro del límite para el embarazo y para adultos sanos.";}
+    else if(t<=400){col="var(--ambar)";msg="Supera lo recomendado en el embarazo; aceptable en adultos sanos sin hipertensión.";}
+    else{col="var(--coral)";msg="Más de 400 mg: riesgo de taquicardia, insomnio y presión alta.";}
+    $("#total").textContent=t; $(".result").style.setProperty("--rcol",col); $("#verdict").textContent=msg+" Equivale a "+(t/95).toFixed(1).replace(".0","")+" tazas de café filtrado."; }
+  calc();
+
+  var H={met:["Metionina","Aminoácido esencial que obtenemos de las proteínas de la dieta. Es el inicio del ciclo."],
+    sam:["SAM (S-adenosilmetionina)","Principal donador de grupos metilo. Al ceder su metilo (por ejemplo, al ácido clorogénico del café) se convierte en SAH."],
+    sah:["SAH (S-adenosilhomocisteína)","Se hidroliza y libera homocisteína y adenosina."],
+    hcy:["Homocisteína","Puede regresar a metionina (remetilación: B12 y folato, enzima MTHFR) o convertirse en cisteína (transulfuración: B6). Si alguna vía falla, se acumula en sangre."],
+    cis:["Cistationina","Se forma por la cistationina β-sintasa, que depende de vitamina B6."],
+    cys:["Cisteína","Sirve para formar glutatión, un antioxidante. Aquí termina la transulfuración."]};
+  function node(k){ $$(".node").forEach(function(n){ n.classList.toggle("on",n.dataset.k===k); }); $("#hcyDetail").innerHTML="<b>"+H[k][0]+":</b> "+H[k][1]; }
+  $$(".node").forEach(function(n){ n.addEventListener("click",function(){ node(n.dataset.k); }); n.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); node(n.dataset.k); } }); });
+  node("hcy");
+  $("#hcyAll").innerHTML=Object.keys(H).filter(function(k){return k!=="hcy"}).map(function(k){ return '<p class="note"><b>'+H[k][0]+':</b> '+H[k][1]+'</p>'; }).join("");
+
+  var svg=$("#pk"),NS="http://www.w3.org/2000/svg",X0=50,X1=600,Y0=205,Y1=18,ka=3,YMAX=1.25;
+  function conc(t,th){ var ke=Math.LN2/th; return (ka/(ka-ke))*(Math.exp(-ke*t)-Math.exp(-ka*t)); }
+  var peak0=0; for(var t=0;t<6;t+=0.01) peak0=Math.max(peak0,conc(t,4));
+  function px(t){return X0+(X1-X0)*t/24} function py(c){return Y0-(Y0-Y1)*(c/peak0)/YMAX}
+  function path(th){ var d=""; for(var t=0;t<=24.001;t+=0.1) d+=(d?"L":"M")+px(t).toFixed(1)+" "+py(conc(t,th)).toFixed(1); return d; }
+  function el(n,a,txt){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); if(txt!=null) e.textContent=txt; svg.appendChild(e); return e; }
+  [0,4,8,12,16,20,24].forEach(function(h){ el("line",{x1:px(h),x2:px(h),y1:Y1,y2:Y0,stroke:"#E8EDF2"}); el("text",{x:px(h),y:Y0+18,"text-anchor":"middle"},h+" h"); });
+  [0,.5,1].forEach(function(r){ el("text",{x:X0-8,y:py(r*peak0)+4,"text-anchor":"end"},Math.round(r*100)+"%"); });
+  el("line",{x1:X0,x2:X1,y1:Y0,y2:Y0,stroke:"#5C6B78"});
+  el("text",{x:X0,y:Y0+38,"font-size":"11"},"Horas después de tomarla · eje vertical: % del pico sin embarazo");
+  el("path",{d:path(4),fill:"none",stroke:"#9AA7B3","stroke-width":"2","stroke-dasharray":"5 5"});
+  el("text",{x:px(7.5),y:py(conc(7.5,4))+18},"Sin embarazo");
+  var curv=el("path",{fill:"none",stroke:"#1F4E79","stroke-width":"3.5"}); var dot=el("circle",{r:"5",fill:"#1F4E79"});
+  var names={"4":"sin embarazo","5.5":"en el 1.er trimestre","8":"en el 2.º trimestre","15":"en el 3.er trimestre"};
+  function pk(th){ curv.setAttribute("d",path(th)); dot.setAttribute("cx",px(24)); dot.setAttribute("cy",py(conc(24,th)));
+    $("#pkread").innerHTML="Vida media "+names[String(th)]+": <b>~"+th+" h</b>. A las 24 h todavía queda cerca del <b>"+Math.round(Math.pow(.5,24/th)*100)+" %</b> de la dosis.";
+    $$("[data-t]").forEach(function(b){ b.setAttribute("aria-pressed",String(+b.dataset.t===th)); }); }
+  $$("[data-t]").forEach(function(b){ b.addEventListener("click",function(){ pk(+b.dataset.t); }); }); pk(15);
+
+  function lbw(mg){ var rr=Math.pow(1.13,mg/100),pct=Math.round((rr-1)*100);
+    $("#lbwMg").textContent=mg+" mg"; $("#lbwRR").textContent=(pct>0?"+":"")+pct+" %";
+    $("#lbwNote").textContent="de riesgo frente a no consumir cafeína (RR "+rr.toFixed(2)+")."; }
+  $("#lbwRange").addEventListener("input",function(e){ lbw(+e.target.value); }); lbw(200);
+
+  var answered=0;
+  $$(".q").forEach(function(q){ q.addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b||q.classList.contains("done")) return;
+    q.classList.add("done",b.dataset.v===q.dataset.a?"right":"wrong"); answered++;
+    $("#score").textContent=answered+" de 4 respondidas · "+$$(".q.right").length+" correctas"; }); });
+})();
+</script>
+</body></html>
