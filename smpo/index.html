@@ -316,6 +316,118 @@ footer{background:#1A1030;color:#B7ACC9;text-align:center;font-size:13.5px;paddi
   .fstep,.ovtxt,.q .ans{display:block!important}
   .tpanel{display:grid!important;margin-bottom:14px}
 }
+
+/* ---------- versión más visual ---------- */
+.comp.vis{text-align:center;padding:20px 18px 22px}
+.comp .art{width:100%;max-width:200px;height:auto;display:block;margin:0 auto 12px}
+.comp.vis p{font-size:15.5px;font-weight:600}
+.comp.vis p .mut{display:block;font-weight:500;font-size:14px;margin-top:4px}
+.name span{font-weight:700;color:var(--fg)}
+.alert .usg{width:110px;height:auto}
+/* fisiopatología: íconos */
+.badge circle:first-child{fill:var(--rose);stroke:#1A1030;stroke-width:4}
+.badge path,.badge ellipse,.badge rect,.badge polygon,.badge g circle{fill:none;stroke:#1A1030;stroke-linecap:round;stroke-linejoin:round}
+.badge .dot{fill:#1A1030!important;stroke:none!important}
+.badge .bt{font:800 12px var(--f-display);fill:#1A1030}
+.twocell{width:100%;height:auto;display:block}
+.twocell .tc-t{font:800 15px var(--f-body);letter-spacing:.14em}
+.twocell .tc-h{font:800 30px var(--f-display);fill:#F4EEF8}
+.twocell .tc-s{font:600 14px var(--f-body);fill:#B7ACC9}
+.twocell .tc-b{font:800 17px var(--f-body)}
+.lhfsh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-top:14px;border:2px solid var(--c);border-radius:20px;padding:16px 18px}
+.lhfsh > b{font:800 clamp(24px,3.4vw,34px)/1 var(--f-display);color:var(--c)}
+.lhfsh p{font-size:15px}
+/* signos: figura */
+.bodymap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:26px;align-items:center}
+.figure{position:relative;max-width:330px;margin:0 auto;width:100%}
+.figure svg{width:100%;height:auto;display:block}
+.bhot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:3px solid #fff;color:#1A1030;font:800 14px var(--f-display);cursor:pointer;box-shadow:0 3px 10px rgba(26,16,48,.25);animation:pulse3 2.2s infinite;padding:0}
+.bhot.g-ha{background:#8F7BF0}.bhot.g-me{background:#F4A940}.bhot.g-mn{background:#27B5A5}.bhot.g-re{background:#F06A9B}
+.bhot[aria-pressed="true"]{transform:scale(1.2);border-color:#1A1030}
+@keyframes pulse3{50%{box-shadow:0 0 0 9px rgba(143,123,240,.22)}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:12px;font-size:13.5px;font-weight:700}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.bpan{display:none;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:18px 20px}
+.bpan.on{display:grid;animation:pop .3s ease}
+.bico{width:58px;height:58px;border-radius:18px;background:var(--bc);color:#1A1030;display:grid;place-items:center;font:800 24px var(--f-display)}
+.bpan p b{font:inherit;font-weight:800}
+.bpan > div > b{display:block;font:700 18px/1.2 var(--f-display);margin-bottom:6px}
+.bpan p{font-size:15px}
+.weight{grid-template-columns:auto minmax(0,1fr)!important;padding:14px 18px!important}
+.weight svg{width:48px;height:48px}
+.weight p{font-size:15px}
+.weight p b{font:inherit;font-weight:800;color:var(--ct)}
+.chips3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.chips3 div{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;text-align:center}
+.chips3 b{display:block;font:800 clamp(20px,2.6vw,26px)/1.1 var(--f-display);color:var(--ct)}
+.chips3 span{display:block;font-size:13.5px;color:var(--mut);margin-top:6px}
+/* diagnóstico: Venn */
+.venn{width:100%;max-width:300px;height:auto;display:block;margin:0 auto 6px}
+.vc{fill:rgba(255,255,255,.04);stroke:#5A4A7E;stroke-width:2.5;transition:fill .3s,stroke .3s,opacity .3s}
+.vha.on{fill:rgba(143,123,240,.34);stroke:#8F7BF0}
+.vdo.on{fill:rgba(39,181,165,.32);stroke:#27B5A5}
+.vmop.on{fill:rgba(244,169,64,.32);stroke:#F4A940}
+.vmop.off{opacity:.25;stroke-dasharray:6 6}
+.vl{font:800 15px var(--f-display);fill:#DDD3EA}
+.vp{font:800 22px var(--f-display);fill:#6B5A8E;transition:fill .3s,font-size .3s}
+.vp.on{fill:#FFFFFF;font-size:34px}
+.result .msg{margin-top:6px}
+.route{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch}
+.rstep{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:18px;text-align:center}
+.rstep svg{width:58px;height:58px;display:block;margin:0 auto 8px}
+.rstep b{display:block;font:700 15.5px/1.25 var(--f-display);margin-bottom:6px}
+.rstep p{font-size:14.5px;color:var(--mut)}
+.rstep p b{display:inline;font:inherit;font-weight:800;color:var(--fg)}
+.rarrow{align-self:center;font:800 30px var(--f-display);color:var(--c)}
+.dxs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dx{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px 12px;text-align:center;display:grid;gap:6px;justify-items:center}
+.dx svg{width:56px;height:56px}
+.dx span{font-size:13px;color:var(--mut);line-height:1.3}
+.dx b{font:700 14px var(--f-data);color:var(--c)}
+.teen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tchk{display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px;background:var(--card);border-radius:14px;padding:10px 12px}
+.tchk .ok,.tchk .x{width:28px;height:28px;flex:0 0 28px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#1A1030}
+.tchk .ok{background:var(--teal)}.tchk .x{background:var(--coral)}
+.screen4{margin-top:14px;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px}
+.screen4 .lab{font:800 11.5px var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin-bottom:10px}
+.screen4 div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.screen4 span{display:block;text-align:center;font-size:12.5px;color:var(--mut);background:var(--soft);border-radius:12px;padding:10px 4px}
+.screen4 span b{display:block;font:800 16px var(--f-display);color:var(--fg);margin-bottom:2px}
+/* tratamiento */
+.base{grid-template-columns:auto minmax(0,1fr)!important}
+.habits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.habits div{background:#2D2050;border-radius:16px;padding:12px 8px;text-align:center}
+.habits svg{width:44px;height:44px;display:block;margin:0 auto 6px}
+.habits span{font:700 13px var(--f-body);color:#F4EEF8}
+.bnote{grid-column:1/-1;color:#DDD3EA;font-size:15px}
+.goal{text-align:center;justify-items:center}
+.goal .gi{font-size:32px;line-height:1}
+.rx{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.rx .rxi{width:64px;height:64px;border-radius:18px;background:color-mix(in srgb,var(--rxc) 16%,transparent);display:grid;place-items:center}
+.rx .rxi svg{width:42px;height:42px}
+.endo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.endo div{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px;text-align:center}
+.endo div.bad{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 12%,var(--card))}
+.endo b{display:block;font:700 16px/1.2 var(--f-display)}
+.endo span{display:block;font-size:13.5px;color:var(--mut);margin-top:4px}
+.earr{font:800 28px var(--f-display);color:var(--c)}
+@media (max-width:860px){
+  .bodymap{grid-template-columns:minmax(0,1fr)}
+  .figure{max-width:240px}
+  .route,.endo{grid-template-columns:minmax(0,1fr)}
+  .rarrow,.earr{transform:rotate(90deg);justify-self:center}
+  .habits{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .chips3,.dxs{grid-template-columns:minmax(0,1fr)}
+  .dx{grid-template-columns:auto minmax(0,1fr) auto;text-align:left;justify-items:start;align-items:center}
+  .dx svg{width:40px;height:40px}
+  .screen4 div{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .teen{grid-template-columns:minmax(0,1fr)}
+  .rx{grid-template-columns:minmax(0,1fr)}
+  .base{grid-template-columns:minmax(0,1fr)!important}
+  .lhfsh{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
@@ -378,49 +490,52 @@ footer{background:#1A1030;color:#B7ACC9;text-align:center;font-size:13.5px;paddi
   <div class="w">
     <div class="shead"><span class="bignum" aria-hidden="true">01</span>
       <div><span class="pill">Definición</span><h2>¿Qué es el SMPO?</h2>
-      <p class="sub">Un trastorno endocrino-metabólico y reproductivo frecuente, heterogéneo y multifactorial de la mujer en edad reproductiva.</p></div></div>
+      <p class="sub">Un trastorno endocrino-metabólico y reproductivo, frecuente y multifactorial <span class="cite">(Teede et al., 2023b)</span>.</p></div></div>
 
-    <p class="lead">Se caracteriza por una combinación variable de <span class="k">hiperandrogenismo</span>, <span class="k">disfunción ovulatoria</span> y, en algunas pacientes, <span class="k">morfología ovárica poliquística</span> en el ultrasonido. También se asocia con resistencia a la insulina y con mayor riesgo de intolerancia a la glucosa y diabetes tipo 2 <span class="cite">(Teede et al., 2023b; World Health Organization [WHO], 2026)</span>.</p>
-
-    <div class="blk">
-      <div class="subhead">Tres dimensiones de un mismo síndrome</div>
-      <div class="trio">
-        <div class="comp"><div class="ico" style="background:#EEE9FF"><svg viewBox="0 0 32 32" fill="none" stroke="#5B45C4" stroke-width="2.4" stroke-linejoin="round"><polygon points="16,3 27,9.5 27,22.5 16,29 5,22.5 5,9.5"/><path d="M11 16h10M16 11v10"/></svg></div>
-          <h3>Endocrino</h3><p>Exceso de andrógenos (clínico o en sangre) y cambios en la señal neuroendocrina.</p><p class="mut">Se nota como hirsutismo, acné o alopecia de patrón femenino.</p></div>
-        <div class="comp"><div class="ico" style="background:#FDE7EF"><svg viewBox="0 0 32 32" fill="none" stroke="#B8336A" stroke-width="2.4"><ellipse cx="16" cy="17" rx="11" ry="8"/><circle cx="11" cy="15" r="2.2"/><circle cx="17" cy="13" r="2.2"/><circle cx="21" cy="18" r="2.2"/><circle cx="14" cy="20" r="2.2"/></svg></div>
-          <h3>Reproductivo</h3><p>Ovulación infrecuente (oligoovulación) o ausente (anovulación).</p><p class="mut">Da ciclos irregulares y puede dificultar el embarazo.</p></div>
-        <div class="comp"><div class="ico" style="background:#DDF5F1"><svg viewBox="0 0 32 32" fill="none" stroke="#0D7A6E" stroke-width="2.4" stroke-linecap="round"><path d="M16 4c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z"/><path d="M12 20a4 4 0 0 0 4 4"/></svg></div>
-          <h3>Metabólico</h3><p>En un subgrupo importante: resistencia a la insulina, hiperinsulinemia, dislipidemia y alteraciones de la glucosa.</p><p class="mut">Obliga a valorar el riesgo cardiometabólico de por vida.</p></div>
-      </div>
+    <div class="trio">
+      <div class="comp vis"><svg class="art" viewBox="0 0 200 120" aria-hidden="true">
+          <polygon points="100,14 140,37 140,83 100,106 60,83 60,37" fill="#EEE9FF" stroke="#5B45C4" stroke-width="5"/>
+          <text x="100" y="72" text-anchor="middle" font-family="Unbounded,Arial Black,sans-serif" font-weight="800" font-size="30" fill="#5B45C4">T</text>
+          <path d="M150 40l14-10M152 60h18M150 80l14 10M50 40l-14-10M48 60H30M50 80l-14 10" stroke="#8F7BF0" stroke-width="5" stroke-linecap="round"/></svg>
+        <h3>Endocrino</h3><p>Exceso de andrógenos <span class="mut">→ hirsutismo, acné, alopecia</span></p></div>
+      <div class="comp vis"><svg class="art" viewBox="0 0 200 120" aria-hidden="true">
+          <ellipse cx="100" cy="62" rx="70" ry="44" fill="#FDE7EF" stroke="#B8336A" stroke-width="5"/>
+          <g fill="#fff" stroke="#B8336A" stroke-width="4"><circle cx="62" cy="52" r="10"/><circle cx="84" cy="36" r="9"/><circle cx="112" cy="34" r="10"/><circle cx="138" cy="46" r="9"/><circle cx="146" cy="72" r="10"/><circle cx="124" cy="90" r="9"/><circle cx="94" cy="92" r="10"/><circle cx="66" cy="80" r="9"/></g></svg>
+        <h3>Reproductivo</h3><p>Ovula poco o nada <span class="mut">→ ciclos irregulares</span></p></div>
+      <div class="comp vis"><svg class="art" viewBox="0 0 200 120" aria-hidden="true">
+          <path d="M100 10c22 30 36 48 36 66a36 36 0 0 1-72 0c0-18 14-36 36-66z" fill="#DDF5F1" stroke="#0D7A6E" stroke-width="5"/>
+          <path d="M84 80a16 16 0 0 0 16 16" fill="none" stroke="#0D7A6E" stroke-width="5" stroke-linecap="round"/>
+          <path d="M150 96V60M164 96V44M178 96V72" stroke="#27B5A5" stroke-width="9" stroke-linecap="round"/></svg>
+        <h3>Metabólico</h3><p>Resistencia a la insulina <span class="mut">→ glucosa y lípidos</span></p></div>
     </div>
 
     <div class="blk grid2">
       <div>
-        <div class="subhead">Sus características principales</div>
+        <div class="subhead">Tres rasgos que se combinan</div>
         <div style="display:grid;gap:12px">
-          <details class="flip" open><summary><span class="ic">HA</span><span><b>Hiperandrogenismo</b><small>Exceso de andrógenos o de su acción</small></span><span class="plus">+</span></summary>
-            <div class="body"><p><b>Clínico:</b> hirsutismo, acné o alopecia de patrón femenino. <b>Bioquímico:</b> testosterona total o libre elevada en sangre.</p><p>No todas las pacientes tienen manifestaciones en la piel.</p></div></details>
-          <details class="flip"><summary><span class="ic">DO</span><span><b>Disfunción ovulatoria</b><small>Oligoovulación o anovulación</small></span><span class="plus">+</span></summary>
-            <div class="body"><p>Se expresa con ciclos irregulares, espaciados o ausentes. Explica parte de la dificultad para embarazarse, pero <b>no significa infertilidad permanente</b>.</p></div></details>
-          <details class="flip"><summary><span class="ic">MOP</span><span><b>Morfología ovárica poliquística</b><small>Hallazgo del ultrasonido</small></span><span class="plus">+</span></summary>
-            <div class="body"><p>Muchos folículos pequeños o un ovario de mayor volumen. Los «quistes» en realidad son <b>folículos detenidos</b>, no quistes que necesiten cirugía.</p><p>Puede faltar en pacientes con el síndrome y aparecer en mujeres sin él.</p></div></details>
+          <details class="flip" open><summary><span class="ic">HA</span><span><b>Hiperandrogenismo</b><small>clínico o en sangre</small></span><span class="plus">+</span></summary>
+            <div class="body"><p>Hirsutismo, acné, alopecia o testosterona elevada. No todas tienen signos en la piel.</p></div></details>
+          <details class="flip"><summary><span class="ic">DO</span><span><b>Disfunción ovulatoria</b><small>oligo o anovulación</small></span><span class="plus">+</span></summary>
+            <div class="body"><p>Ciclos irregulares o ausentes. Dificulta el embarazo, pero <b>no es infertilidad permanente</b>.</p></div></details>
+          <details class="flip"><summary><span class="ic">MOP</span><span><b>Morfología poliquística</b><small>en el ultrasonido</small></span><span class="plus">+</span></summary>
+            <div class="body"><p>Muchos folículos pequeños: no son quistes, son <b>folículos detenidos</b>. Puede faltar.</p></div></details>
         </div>
       </div>
       <div>
-        <div class="subhead">¿Por qué el nombre nuevo?</div>
+        <div class="subhead">El nombre nuevo, letra por letra</div>
         <div class="name">
-          <div><b>S</b><span>Síndrome: conjunto variable de signos</span></div>
-          <div><b>M</b><span>Metabólico: insulina, glucosa y lípidos</span></div>
-          <div><b>P</b><span>Poliendocrino: varias glándulas y hormonas</span></div>
-          <div><b>O</b><span>Ovárico: el ovario sigue en el centro</span></div>
+          <div><b>S</b><span>Síndrome</span></div>
+          <div><b>M</b><span>Metabólico</span></div>
+          <div><b>P</b><span>Poliendocrino</span></div>
+          <div><b>O</b><span>Ovárico</span></div>
         </div>
-        <p class="note">Un consenso global publicado en 2026 adoptó el nombre porque «poliquístico» confundía: no hay quistes verdaderos y el término ocultaba el componente metabólico y endocrino <span class="cite">(Teede et al., 2026)</span>.</p>
+        <p class="note">Adoptado en 2026: «poliquístico» confundía y ocultaba lo metabólico <span class="cite">(Teede et al., 2026)</span>.</p>
       </div>
     </div>
 
     <div class="blk alert c-violet">
-      <span class="big" aria-hidden="true">≠</span>
-      <p>Ver ovarios «poliquísticos» en un ultrasonido, <b>por sí solo, no establece el diagnóstico</b>. El SMPO es un diagnóstico clínico y hormonal, no solo de imagen <span class="cite">(Teede et al., 2023b)</span>.</p>
+      <svg class="usg" viewBox="0 0 120 90" aria-hidden="true"><path d="M10 80 L60 10 L110 80 Z" fill="#1A1030"/><g fill="none" stroke="#B7ACC9" stroke-width="3"><circle cx="48" cy="58" r="6"/><circle cx="62" cy="50" r="5"/><circle cx="74" cy="60" r="6"/><circle cx="58" cy="68" r="5"/></g><path d="M20 20 L100 74" stroke="#FF7A5C" stroke-width="7" stroke-linecap="round"/></svg>
+      <p>El ultrasonido <b>solo, no diagnostica</b>: el SMPO es clínico y hormonal <span class="cite">(Teede et al., 2023b)</span>.</p>
     </div>
   </div>
 </section>
@@ -430,13 +545,13 @@ footer{background:#1A1030;color:#B7ACC9;text-align:center;font-size:13.5px;paddi
   <div class="w">
     <div class="shead"><span class="bignum" aria-hidden="true">02</span>
       <div><span class="pill">Fisiopatología</span><h2>Un círculo vicioso</h2>
-      <p class="sub">El cerebro, el ovario y el metabolismo se alteran entre sí. No hay una causa única.</p></div></div>
+      <p class="sub">Cerebro, ovario y metabolismo se alteran entre sí.</p></div></div>
 
     <div class="cycle">
-      <p class="hint">Avanza paso a paso o toca un recuadro del esquema</p>
+      <p class="hint">Avanza paso a paso o toca un recuadro</p>
       <div class="seg" id="fseg">
         <button type="button" data-s="0" aria-pressed="true">Todo</button>
-        <button type="button" data-s="1" aria-pressed="false">1 · Eje neuroendocrino</button>
+        <button type="button" data-s="1" aria-pressed="false">1 · Cerebro</button>
         <button type="button" data-s="2" aria-pressed="false">2 · Teca</button>
         <button type="button" data-s="3" aria-pressed="false">3 · Insulina</button>
         <button type="button" data-s="4" aria-pressed="false">4 · Hígado</button>
@@ -444,7 +559,7 @@ footer{background:#1A1030;color:#B7ACC9;text-align:center;font-size:13.5px;paddi
         <button type="button" data-s="6" aria-pressed="false">6 · Se refuerza</button>
       </div>
       <div class="scroll">
-        <svg id="fsvg" viewBox="0 0 900 590" role="img" aria-label="Esquema de la fisiopatología del SMPO: eje neuroendocrino, células de la teca, resistencia a la insulina, hígado y folículo">
+        <svg id="fsvg" viewBox="0 0 900 590" role="img" aria-label="Esquema de la fisiopatología del SMPO">
           <defs>
             <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6B5A8E"/></marker>
             <marker id="ahon" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F06A9B"/></marker>
@@ -470,61 +585,70 @@ footer{background:#1A1030;color:#B7ACC9;text-align:center;font-size:13.5px;paddi
           <g class="node" data-n="1" tabindex="0" role="button" aria-label="Eje neuroendocrino">
             <rect x="30" y="30" width="250" height="94" rx="18"/>
             <text x="50" y="62">Hipotálamo · hipófisis</text>
-            <text class="s" x="50" y="86">↑ frecuencia de pulsos de GnRH</text>
-            <text class="s" x="50" y="106">↑ LH · FSH relativamente baja</text></g>
-          <g class="node" data-n="3" tabindex="0" role="button" aria-label="Páncreas y resistencia a la insulina">
+            <text class="s" x="50" y="86">↑ pulsos de GnRH</text>
+            <text class="s" x="50" y="106">↑ LH · FSH insuficiente</text></g>
+          <g class="node" data-n="3" tabindex="0" role="button" aria-label="Resistencia a la insulina">
             <rect x="620" y="30" width="250" height="94" rx="18"/>
             <text x="640" y="62">Resistencia a la insulina</text>
-            <text class="s" x="640" y="86">El páncreas compensa:</text>
+            <text class="s" x="640" y="86">el páncreas compensa:</text>
             <text class="s" x="640" y="106">hiperinsulinemia</text></g>
           <g class="node" data-n="2" tabindex="0" role="button" aria-label="Ovario, células de la teca">
             <rect x="325" y="190" width="250" height="102" rx="18"/>
-            <text x="345" y="222">Ovario · células de la teca</text>
-            <text class="s" x="345" y="246">LH + insulina en sinergia</text>
-            <text class="s" x="345" y="266">activan StAR y CYP17</text>
+            <text x="345" y="222">Ovario · teca</text>
+            <text class="s" x="345" y="246">LH + insulina</text>
+            <text class="s" x="345" y="266">StAR y CYP17</text>
             <text class="s" x="345" y="284">→ más andrógenos</text></g>
           <g class="node" data-n="4" tabindex="0" role="button" aria-label="Hígado y SHBG">
             <rect x="620" y="200" width="230" height="82" rx="18"/>
             <text x="640" y="232">Hígado</text>
-            <text class="s" x="640" y="256">↓ síntesis de SHBG</text></g>
+            <text class="s" x="640" y="256">↓ SHBG</text></g>
           <g class="node" data-n="5" tabindex="0" role="button" aria-label="Andrógenos libres elevados">
             <rect x="325" y="360" width="250" height="88" rx="18"/>
             <text x="345" y="392">↑ Andrógenos libres</text>
-            <text class="s" x="345" y="416">se producen más y se unen</text>
-            <text class="s" x="345" y="434">menos a la SHBG</text></g>
-          <g class="node" data-n="6" tabindex="0" role="button" aria-label="Detención del folículo">
+            <text class="s" x="345" y="416">más producción,</text>
+            <text class="s" x="345" y="434">menos unión a SHBG</text></g>
+          <g class="node" data-n="6" tabindex="0" role="button" aria-label="Folículo detenido">
             <rect x="30" y="360" width="250" height="88" rx="18"/>
             <text x="50" y="392">Folículo detenido</text>
-            <text class="s" x="50" y="416">muchos folículos antrales</text>
-            <text class="s" x="50" y="434">pequeños, ninguno domina</text></g>
+            <text class="s" x="50" y="416">muchos pequeños,</text>
+            <text class="s" x="50" y="434">ninguno domina</text></g>
           <g class="node" data-n="7" tabindex="0" role="button" aria-label="Oligoovulación o anovulación">
             <rect x="30" y="500" width="250" height="70" rx="18"/>
             <text x="50" y="530">Oligo / anovulación</text>
             <text class="s" x="50" y="552">ciclos irregulares</text></g>
+
+          <!-- íconos de cada órgano -->
+          <g class="badge" transform="translate(248 100)"><circle r="26"/><path d="M-14 4h6l4-12 6 20 4-10h8" stroke-width="3.4"/></g>
+          <g class="badge" transform="translate(840 100)"><circle r="26"/><path d="M0-15c8 11 12 17 12 22a12 12 0 0 1-24 0c0-5 4-11 12-22z" stroke-width="3.4"/></g>
+          <g class="badge" transform="translate(533 248)"><circle r="26"/><ellipse rx="15" ry="10" stroke-width="3.2"/><circle cx="-6" cy="-2" r="3" class="dot"/><circle cx="4" cy="-4" r="3" class="dot"/><circle cx="6" cy="4" r="3" class="dot"/></g>
+          <g class="badge" transform="translate(808 241)"><circle r="26"/><path d="M-15 0c0-8 9-11 21-8 8 2 8 8 2 12-7 5-17 8-21 4-2-2-2-5-2-8z" stroke-width="3.2"/></g>
+          <g class="badge" transform="translate(533 404)"><circle r="26"/><polygon points="0,-14 12,-7 12,7 0,14 -12,7 -12,-7" stroke-width="3.2"/><text y="5" text-anchor="middle" class="bt">T</text></g>
+          <g class="badge" transform="translate(238 404)"><circle r="26"/><g stroke-width="2.6"><circle cx="-8" cy="-6" r="5"/><circle cx="6" cy="-8" r="4.5"/><circle cx="9" cy="5" r="5"/><circle cx="-5" cy="8" r="4.5"/></g></g>
+          <g class="badge" transform="translate(238 535)"><circle r="22"/><rect x="-11" y="-10" width="22" height="20" rx="3" stroke-width="3"/><path d="M-5-4l10 10M5-4l-10 10" stroke-width="3"/></g>
         </svg>
       </div>
 
       <div class="fpanel" aria-live="polite">
-        <div class="fstep on" data-f="0"><h3>La visión completa</h3><p>Más LH, más insulina y menos SHBG convergen en un exceso de andrógenos libres. Ese exceso detiene el folículo y, a su vez, alimenta al eje neuroendocrino y a la resistencia a la insulina <span class="cite">(Rosenfield &amp; Ehrmann, 2016; Teede et al., 2026)</span>.</p></div>
-        <div class="fstep" data-f="1"><h3>1 · Eje neuroendocrino</h3><p>Los pulsos de GnRH se vuelven más frecuentes. La hipófisis libera más LH y la FSH queda relativamente insuficiente para madurar al folículo <span class="cite">(Rosenfield &amp; Ehrmann, 2016)</span>.</p></div>
-        <div class="fstep" data-f="2"><h3>2 · Células de la teca</h3><p>La LH estimula a la teca: aumentan la proteína StAR y la enzima CYP17 (17α-hidroxilasa / 17,20-liasa), que convierten el colesterol en androstenediona y testosterona. Es la principal fuente del exceso de andrógenos <span class="cite">(Wang et al., 2023)</span>.</p>
+        <div class="fstep on" data-f="0"><h3>La visión completa</h3><p>Más LH + más insulina + menos SHBG = <b>exceso de andrógenos libres</b>, que detiene al folículo y vuelve a alimentar el ciclo <span class="cite">(Rosenfield &amp; Ehrmann, 2016)</span>.</p></div>
+        <div class="fstep" data-f="1"><h3>1 · Cerebro</h3><p>Pulsos de GnRH más rápidos → <b>más LH</b>; la FSH no alcanza para madurar al folículo <span class="cite">(Rosenfield &amp; Ehrmann, 2016)</span>.</p></div>
+        <div class="fstep" data-f="2"><h3>2 · Células de la teca</h3><p>La LH activa StAR y CYP17: el colesterol se vuelve andrógeno <span class="cite">(Wang et al., 2023)</span>.</p>
           <div class="steroid"><span>Colesterol</span><i>StAR →</i><span>Pregnenolona</span><i>CYP17 →</i><span>DHEA</span><i>3β-HSD →</i><span>Androstenediona</span><i>17β-HSD →</i><span>Testosterona</span></div></div>
-        <div class="fstep" data-f="3"><h3>3 · Resistencia a la insulina</h3><p>Los tejidos responden menos a la insulina y el páncreas compensa con <b>hiperinsulinemia</b>. La insulina actúa en sinergia con la LH sobre la teca. Es frecuente, también sin obesidad, pero no aparece en todas las pacientes <span class="cite">(Rosenfield &amp; Ehrmann, 2016)</span>.</p></div>
-        <div class="fstep" data-f="4"><h3>4 · Hígado y SHBG</h3><p>La hiperinsulinemia reduce la síntesis hepática de <b>SHBG</b>, la proteína que transporta a los andrógenos. Con menos SHBG, crece la <b>fracción libre</b>, que es la biológicamente activa <span class="cite">(Wang et al., 2023)</span>.</p></div>
-        <div class="fstep" data-f="5"><h3>5 · Detención folicular</h3><p>Con exceso de andrógenos y FSH insuficiente crecen muchos folículos pequeños, la granulosa se luteiniza antes de tiempo y <b>ninguno llega a ser dominante</b>. Resultado: oligoovulación o anovulación. Los «quistes» son esos folículos antrales detenidos <span class="cite">(Rosenfield &amp; Ehrmann, 2016)</span>.</p></div>
-        <div class="fstep" data-f="6"><h3>6 · El ciclo se refuerza</h3><p>Los andrógenos reducen el freno que la progesterona ejerce sobre el hipotálamo, lo que mantiene los pulsos rápidos de GnRH y la LH alta. Además favorecen la grasa visceral, que agrava la resistencia a la insulina <span class="cite">(Rosenfield &amp; Ehrmann, 2016)</span>.</p></div>
+        <div class="fstep" data-f="3"><h3>3 · Insulina</h3><p>Resistencia a la insulina → <b>hiperinsulinemia</b>, que potencia a la LH en la teca. También ocurre sin obesidad <span class="cite">(Rosenfield &amp; Ehrmann, 2016)</span>.</p></div>
+        <div class="fstep" data-f="4"><h3>4 · Hígado</h3><p>La insulina baja la <b>SHBG</b> → sube la fracción libre, la activa <span class="cite">(Wang et al., 2023)</span>.</p></div>
+        <div class="fstep" data-f="5"><h3>5 · Folículo</h3><p>Muchos folículos pequeños, <b>ninguno dominante</b> → oligo o anovulación. Los «quistes» son estos folículos <span class="cite">(Rosenfield &amp; Ehrmann, 2016)</span>.</p></div>
+        <div class="fstep" data-f="6"><h3>6 · Se refuerza</h3><p>Los andrógenos quitan el freno de la progesterona (más LH) y suman grasa visceral (más resistencia a la insulina) <span class="cite">(Rosenfield &amp; Ehrmann, 2016)</span>.</p></div>
       </div>
     </div>
 
     <div class="blk grid2">
       <div>
-        <div class="subhead">El ovario: ciclo normal frente a SMPO</div>
+        <div class="subhead">Ovario: normal frente a SMPO</div>
         <div class="seg" id="ovseg">
           <button type="button" data-o="0" aria-pressed="true">Ciclo ovulatorio</button>
           <button type="button" data-o="1" aria-pressed="false">En el SMPO</button>
         </div>
         <div class="ovwrap">
-          <svg class="ov" id="ovsvg" viewBox="0 0 420 260" role="img" aria-label="Comparación de un ovario con folículo dominante y un ovario con muchos folículos pequeños detenidos">
+          <svg class="ov" id="ovsvg" viewBox="0 0 420 260" role="img" aria-label="Ovario con folículo dominante comparado con ovario con muchos folículos pequeños">
             <ellipse cx="210" cy="130" rx="190" ry="112" fill="#3A2A5C"/>
             <ellipse cx="210" cy="130" rx="170" ry="96" fill="#4A3570"/>
             <g class="stage normal">
@@ -546,18 +670,28 @@ footer{background:#1A1030;color:#B7ACC9;text-align:center;font-size:13.5px;paddi
             </g>
           </svg>
         </div>
-        <p class="ovtxt on" data-o="0">Normalmente la FSH elige un <b>folículo dominante</b> que madura, ovula y forma el cuerpo lúteo, que produce progesterona.</p>
-        <p class="ovtxt" data-o="1">En el SMPO muchos folículos pequeños se detienen en la periferia y ninguno domina: no hay ovulación regular ni progesterona cíclica.</p>
+        <p class="ovtxt on" data-o="0">La FSH elige <b>un folículo dominante</b> que ovula.</p>
+        <p class="ovtxt" data-o="1">Muchos folículos se detienen y <b>ninguno ovula</b>.</p>
       </div>
       <div>
-        <div class="subhead">Ojo con la relación LH/FSH</div>
-        <div class="card" style="border-color:var(--c)">
-          <p style="font:800 clamp(38px,6vw,58px)/1 var(--f-display);color:var(--c)">LH/FSH</p>
-          <p style="margin-top:12px">Una relación elevada puede verse en algunas pacientes, pero <b>no es necesaria ni suficiente</b> para diagnosticar el síndrome, y no forma parte de los criterios <span class="cite">(Teede et al., 2023c)</span>.</p>
-        </div>
-        <div class="card" style="margin-top:14px">
-          <h3>Teoría de las dos células</h3>
-          <p>La <b>teca</b>, bajo la LH, produce andrógenos; la <b>granulosa</b>, bajo la FSH, los convierte en estrógenos con la aromatasa. Si la FSH no alcanza, sobran andrógenos dentro del folículo.</p>
+        <div class="subhead">Dos células, un folículo</div>
+        <svg class="twocell" viewBox="0 0 440 250" role="img" aria-label="Teoría de las dos células: la teca produce andrógenos con la LH y la granulosa los convierte en estrógenos con la FSH">
+          <rect x="10" y="40" width="190" height="150" rx="22" fill="#2D2050" stroke="#F4A940" stroke-width="3"/>
+          <rect x="240" y="40" width="190" height="150" rx="22" fill="#2D2050" stroke="#27B5A5" stroke-width="3"/>
+          <text x="105" y="28" text-anchor="middle" class="tc-t" fill="#F4A940">TECA</text>
+          <text x="335" y="28" text-anchor="middle" class="tc-t" fill="#27B5A5">GRANULOSA</text>
+          <text x="105" y="88" text-anchor="middle" class="tc-h">LH</text>
+          <text x="105" y="118" text-anchor="middle" class="tc-s">colesterol</text>
+          <text x="105" y="150" text-anchor="middle" class="tc-b" fill="#F4A940">andrógenos</text>
+          <text x="335" y="88" text-anchor="middle" class="tc-h">FSH</text>
+          <text x="335" y="118" text-anchor="middle" class="tc-s">aromatasa</text>
+          <text x="335" y="150" text-anchor="middle" class="tc-b" fill="#27B5A5">estrógenos</text>
+          <path d="M175 145 H262" stroke="#F06A9B" stroke-width="5" marker-end="url(#ahon)"/>
+          <text x="220" y="232" text-anchor="middle" class="tc-s" fill="#F06A9B">si la FSH no alcanza, sobran andrógenos</text>
+        </svg>
+        <div class="lhfsh">
+          <b>LH/FSH ↑</b>
+          <p>Puede verse, pero <b>no es necesaria ni suficiente</b> para el diagnóstico <span class="cite">(Teede et al., 2023c)</span>.</p>
         </div>
       </div>
     </div>
@@ -568,49 +702,74 @@ footer{background:#1A1030;color:#B7ACC9;text-align:center;font-size:13.5px;paddi
 <section class="band c-teal" id="signos">
   <div class="w">
     <div class="shead"><span class="bignum" aria-hidden="true">03</span>
-      <div><span class="pill">Signos y síntomas</span><h2>Cuatro grupos de manifestaciones</h2>
-      <p class="sub">No todas aparecen en todas las pacientes: la expresión clínica varía mucho de una mujer a otra.</p></div></div>
+      <div><span class="pill">Signos y síntomas</span><h2>¿Dónde se nota?</h2>
+      <p class="sub">No todas las manifestaciones aparecen en todas las pacientes.</p></div></div>
 
-    <p class="hint">Toca cada grupo para ver sus manifestaciones</p>
-    <div class="tabs" id="tabs">
-      <button type="button" class="tab" data-t="0" aria-pressed="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="7" width="22" height="20" rx="4"/><path d="M5 13h22M11 4v6M21 4v6"/><circle cx="16" cy="20" r="2.5" fill="currentColor"/></svg><b>Menstruales y ovulatorias</b></button>
-      <button type="button" class="tab" data-t="1" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 26c0-8 2-14 6-20 4 6 6 12 6 20"/><path d="M13 14l-4-3M19 14l4-3M14 20l-5-1M18 20l5-1"/></svg><b>Hiperandrogenismo</b></button>
-      <button type="button" class="tab" data-t="2" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="4"/><path d="M16 2v4M16 26v4M2 16h4M26 16h4"/></svg><b>Reproductivas</b></button>
-      <button type="button" class="tab" data-t="3" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M16 4c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z"/><path d="M12 20a4 4 0 0 0 4 4"/></svg><b>Metabólicas</b></button>
-    </div>
-
-    <div class="tpanel grid2 on" data-t="0">
-      <div class="mini"><b>Oligomenorrea</b><p>Menstruaciones espaciadas: más de 35 días entre un ciclo y otro.</p></div>
-      <div class="mini"><b>Amenorrea</b><p>Secundaria: 3 meses sin menstruar si los ciclos eran regulares, o 6 si eran irregulares. Primaria: sin menarquia a los 15 años.</p></div>
-      <div class="mini"><b>Ciclos irregulares</b><p>Menos de 21 o más de 35 días, o menos de 8 ciclos al año, a partir de 3 años después de la menarquia <span class="cite">(Teede et al., 2023c)</span>.</p></div>
-      <div class="mini"><b>Ovulación infrecuente</b><p>Puede existir aun con ciclos regulares; la progesterona sérica ayuda a confirmar si hubo ovulación.</p></div>
-    </div>
-    <div class="tpanel grid3" data-t="1">
-      <div class="mini"><b>Hirsutismo</b><p>Vello terminal con distribución masculina (labio superior, mentón, tórax, abdomen). Escala de Ferriman-Gallwey modificada: positiva desde 4 a 6 puntos, según el origen étnico <span class="cite">(Teede et al., 2023c)</span>.</p></div>
-      <div class="mini"><b>Acné</b><p>Los andrógenos estimulan la glándula sebácea. Sin hirsutismo, predice poco un exceso de andrógenos en sangre.</p></div>
-      <div class="mini"><b>Alopecia de patrón femenino</b><p>Pérdida difusa en la coronilla, con la línea frontal casi siempre conservada. Se valora con las escalas de Ludwig u Olsen.</p></div>
-    </div>
-    <div class="tpanel grid2" data-t="2">
-      <div class="mini"><b>Dificultad para lograr el embarazo</b><p>Sin ovulación regular hay menos oportunidades de fecundación y es difícil prever los días fértiles. Es una causa frecuente de infertilidad de origen ovulatorio <span class="cite">(WHO, 2026)</span>.</p></div>
-      <div class="mini"><b>No es esterilidad</b><p>Puede haber ovulaciones espontáneas y existen tratamientos eficaces para inducirlas. Muchas pacientes logran embarazarse.</p></div>
-    </div>
-    <div class="tpanel grid2" data-t="3">
-      <div class="mini"><b>Resistencia a la insulina</b><p>La hiperinsulinemia compensatoria eleva los andrógenos y baja la SHBG. También se presenta en pacientes sin obesidad.</p></div>
-      <div class="mini"><b>Acantosis nigricans</b><p>Placas oscuras y aterciopeladas en cuello, axilas e ingles: marcador cutáneo de resistencia a la insulina.</p></div>
-      <div class="mini"><b>Dislipidemia</b><p>Suele haber triglicéridos altos y HDL bajo. Se pide perfil de lípidos al diagnóstico, sin importar la edad ni el IMC <span class="cite">(Teede et al., 2023c)</span>.</p></div>
-      <div class="mini"><b>Alteraciones de la glucosa</b><p>Glucosa en ayuno alterada, intolerancia y diabetes tipo 2 a cualquier edad o IMC. La prueba más precisa es la curva de tolerancia oral con 75 g <span class="cite">(Teede et al., 2023c)</span>.</p></div>
+    <div class="bodymap">
+      <div class="figure">
+        <svg viewBox="0 0 300 520" role="img" aria-label="Figura de una mujer con puntos que señalan las manifestaciones del SMPO">
+          <path d="M98 154 C78 172 70 232 64 300" stroke="#F2C9B0" stroke-width="22" stroke-linecap="round" fill="none"/>
+          <path d="M202 154 C222 172 230 232 236 300" stroke="#F2C9B0" stroke-width="22" stroke-linecap="round" fill="none"/>
+          <path d="M104 338 L196 338 L206 502 L162 502 L150 392 L138 502 L94 502 Z" fill="#4A3570"/>
+          <path d="M96 150 C120 138 180 138 204 150 L214 262 C208 300 200 322 196 342 L104 342 C100 322 92 300 86 262 Z" fill="#8F7BF0"/>
+          <rect x="137" y="122" width="26" height="30" rx="8" fill="#F2C9B0"/>
+          <ellipse cx="150" cy="86" rx="36" ry="44" fill="#F2C9B0"/>
+          <path d="M112 84 C108 36 192 36 188 84 C196 70 196 40 176 30 C160 20 132 22 120 32 C104 44 104 70 112 84Z" fill="#3A2A5C"/>
+          <ellipse cx="150" cy="40" rx="14" ry="7" fill="#F2C9B0" opacity=".9"/>
+          <circle cx="136" cy="86" r="3.5" fill="#1A1030"/><circle cx="164" cy="86" r="3.5" fill="#1A1030"/>
+          <path d="M140 108 Q150 114 160 108" stroke="#B8336A" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <g fill="#C2452A" opacity=".7"><circle cx="126" cy="98" r="2.6"/><circle cx="131" cy="104" r="2.2"/><circle cx="122" cy="104" r="2"/></g>
+          <g stroke="#3A2A5C" stroke-width="1.6" stroke-linecap="round"><path d="M144 118v5M150 119v5M156 118v5M147 126v4M153 126v4"/></g>
+          <path d="M126 150 Q150 160 174 150" stroke="#5D4590" stroke-width="5" fill="none" opacity=".6"/>
+          <g stroke="#FFFFFF" stroke-width="3.2" fill="none" stroke-linecap="round">
+            <path d="M136 290 C136 312 144 326 150 330 C156 326 164 312 164 290 C156 284 144 284 136 290Z"/>
+            <path d="M136 292 C126 286 120 290 116 296M164 292 C174 286 180 290 184 296"/>
+          </g>
+          <ellipse cx="112" cy="300" rx="8" ry="6" fill="#FFD3E3"/><ellipse cx="188" cy="300" rx="8" ry="6" fill="#FFD3E3"/>
+        </svg>
+        <button type="button" class="bhot g-ha" data-b="1" style="left:50%;top:7.5%" aria-label="Coronilla: alopecia">1</button>
+        <button type="button" class="bhot g-ha" data-b="2" style="left:38%;top:19%" aria-label="Cara: acné">2</button>
+        <button type="button" class="bhot g-ha" data-b="3" style="left:60%;top:24%" aria-label="Mentón y labio: hirsutismo">3</button>
+        <button type="button" class="bhot g-me" data-b="4" style="left:70%;top:31%" aria-label="Cuello y axilas: acantosis nigricans">4</button>
+        <button type="button" class="bhot g-me" data-b="5" style="left:50%;top:49%" aria-label="Abdomen: alteraciones metabólicas">5</button>
+        <button type="button" class="bhot g-mn" data-b="6" style="left:31%;top:57.5%" aria-label="Ovario: ciclos irregulares">6</button>
+        <button type="button" class="bhot g-re" data-b="7" style="left:61%;top:64%" aria-label="Útero: dificultad para embarazarse">7</button>
+      </div>
+      <div>
+        <div class="legend">
+          <span><i style="background:#8F7BF0"></i>Hiperandrogenismo</span>
+          <span><i style="background:#F4A940"></i>Metabólicas</span>
+          <span><i style="background:#27B5A5"></i>Menstruales</span>
+          <span><i style="background:#F06A9B"></i>Reproductivas</span>
+        </div>
+        <p class="hint">Toca un número de la figura</p>
+        <div class="bpanels" aria-live="polite">
+          <div class="bpan on" data-b="0"><span class="bico" style="--bc:#27B5A5">?</span><div><b>Elige un punto</b><p>Cada número muestra una manifestación.</p></div></div>
+          <div class="bpan" data-b="1"><span class="bico" style="--bc:#8F7BF0">1</span><div><b>Alopecia de patrón femenino</b><p>Pérdida difusa en la coronilla; la línea frontal se conserva (escalas de Ludwig u Olsen).</p></div></div>
+          <div class="bpan" data-b="2"><span class="bico" style="--bc:#8F7BF0">2</span><div><b>Acné</b><p>Los andrógenos estimulan la glándula sebácea. Solo, predice poco el exceso en sangre.</p></div></div>
+          <div class="bpan" data-b="3"><span class="bico" style="--bc:#8F7BF0">3</span><div><b>Hirsutismo</b><p>Vello terminal en labio, mentón, tórax y abdomen. Ferriman-Gallwey ≥4–6 según el origen étnico <span class="cite">(Teede et al., 2023c)</span>.</p></div></div>
+          <div class="bpan" data-b="4"><span class="bico" style="--bc:#F4A940">4</span><div><b>Acantosis nigricans</b><p>Placas oscuras y aterciopeladas en cuello, axilas e ingles: marcador de resistencia a la insulina.</p></div></div>
+          <div class="bpan" data-b="5"><span class="bico" style="--bc:#F4A940">5</span><div><b>Metabólicas</b><p>Resistencia a la insulina (también sin obesidad), triglicéridos altos, HDL bajo y más riesgo de diabetes tipo 2 <span class="cite">(Teede et al., 2023c)</span>.</p></div></div>
+          <div class="bpan" data-b="6"><span class="bico" style="--bc:#27B5A5">6</span><div><b>Menstruales y ovulatorias</b><p>Oligomenorrea, amenorrea o ciclos irregulares; puede haber ovulación infrecuente aun con ciclos regulares.</p></div></div>
+          <div class="bpan" data-b="7"><span class="bico" style="--bc:#F06A9B">7</span><div><b>Reproductivas</b><p>Dificultad para embarazarse por anovulación. <b>No es esterilidad</b>: hay tratamientos para ovular <span class="cite">(WHO, 2026)</span>.</p></div></div>
+        </div>
+        <div class="weight">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><rect x="6" y="14" width="48" height="40" rx="10" fill="none" stroke="#0D7A6E" stroke-width="4"/><path d="M20 30a10 10 0 0 1 20 0" fill="none" stroke="#0D7A6E" stroke-width="4"/><path d="M30 30l6-6" stroke="#FF7A5C" stroke-width="4" stroke-linecap="round"/></svg>
+          <p><b>Sobrepeso:</b> puede coexistir, pero <b>no es requisito</b>. Con peso normal también se evalúa el riesgo metabólico.</p>
+        </div>
+      </div>
     </div>
 
     <div class="blk">
       <div class="subhead">¿Es irregular este ciclo?</div>
       <div class="card calc">
         <div>
-          <label for="cyc" style="font-weight:700">Días entre una menstruación y la siguiente</label>
+          <label for="cyc" style="font-weight:700">Días entre una menstruación y otra</label>
           <input type="range" id="cyc" min="15" max="120" value="28">
           <div class="cbar" aria-hidden="true"><span class="mk" id="cycMk"></span>
             <span class="lb" style="left:5.7%">21</span><span class="lb" style="left:19%">35</span><span class="lb" style="left:71.4%">90</span></div>
           <div class="seg" id="menseg" style="margin:0">
-            <button type="button" data-m="0" aria-pressed="false">Menos de 1 año de menarquia</button>
+            <button type="button" data-m="0" aria-pressed="false">&lt;1 año de menarquia</button>
             <button type="button" data-m="1" aria-pressed="false">1 a 3 años</button>
             <button type="button" data-m="2" aria-pressed="true">Más de 3 años</button>
           </div>
@@ -618,14 +777,14 @@ footer{background:#1A1030;color:#B7ACC9;text-align:center;font-size:13.5px;paddi
         <div>
           <p class="days"><span id="cycOut">28</span><small>días</small></p>
           <p class="verdict ok" id="cycV" aria-live="polite">Dentro de lo esperado.</p>
-          <p class="note">Basado en las definiciones de la guía internacional <span class="cite">(Teede et al., 2023c)</span>. Es una herramienta de estudio, no un diagnóstico.</p>
+          <p class="note">Definiciones de la guía internacional <span class="cite">(Teede et al., 2023c)</span>.</p>
         </div>
       </div>
-    </div>
-
-    <div class="weight">
-      <b>Sobrepeso<br>y obesidad</b>
-      <p>Pueden coexistir con el síndrome y agravar la resistencia a la insulina, pero <b>no son indispensables para el diagnóstico</b>. Hay pacientes con peso normal y su riesgo metabólico se evalúa igual.</p>
+      <div class="chips3">
+        <div><b>&gt;35 d</b><span>oligomenorrea</span></div>
+        <div><b>3 o 6 meses</b><span>sin regla: amenorrea secundaria</span></div>
+        <div><b>15 años</b><span>sin menarquia: amenorrea primaria</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -635,67 +794,73 @@ footer{background:#1A1030;color:#B7ACC9;text-align:center;font-size:13.5px;paddi
   <div class="w">
     <div class="shead"><span class="bignum" aria-hidden="true">04</span>
       <div><span class="pill">Diagnóstico</span><h2>Criterios de Rotterdam</h2>
-      <p class="sub">En adultas: al menos 2 de 3 criterios, después de excluir otras causas <span class="cite">(Teede et al., 2023c)</span>.</p></div></div>
+      <p class="sub">En adultas: 2 de 3, tras excluir otras causas <span class="cite">(Teede et al., 2023c)</span>.</p></div></div>
 
-    <p class="hint">Marca los criterios de una paciente y mira el resultado</p>
+    <p class="hint">Marca los criterios y mira el diagrama</p>
     <div class="seg" id="ageseg">
       <button type="button" data-g="adulta" aria-pressed="true">Adulta</button>
       <button type="button" data-g="adol" aria-pressed="false">Adolescente</button>
     </div>
     <div class="rott">
       <div class="crit">
-        <button type="button" class="cbtn" data-c="ha" aria-pressed="false"><span class="box">✓</span><span><b>Hiperandrogenismo</b><small>Clínico (hirsutismo, acné, alopecia) o bioquímico (testosterona total o libre)</small></span></button>
-        <button type="button" class="cbtn" data-c="do" aria-pressed="false"><span class="box">✓</span><span><b>Disfunción ovulatoria</b><small>Ciclos irregulares, prolongados o ausentes</small></span></button>
-        <button type="button" class="cbtn" data-c="mop" aria-pressed="false"><span class="box">✓</span><span><b>Morfología ovárica poliquística</b><small id="mopSmall">Ultrasonido o, en adultas, hormona antimülleriana (AMH)</small></span></button>
-        <button type="button" class="cbtn ex" data-c="ex" aria-pressed="false"><span class="box">✓</span><span><b>Se descartaron otras causas</b><small>TSH, prolactina y 17-hidroxiprogesterona normales</small></span></button>
+        <button type="button" class="cbtn" data-c="ha" aria-pressed="false"><span class="box">✓</span><span><b>Hiperandrogenismo</b><small>clínico o bioquímico</small></span></button>
+        <button type="button" class="cbtn" data-c="do" aria-pressed="false"><span class="box">✓</span><span><b>Disfunción ovulatoria</b><small>ciclos irregulares o ausentes</small></span></button>
+        <button type="button" class="cbtn" data-c="mop" aria-pressed="false"><span class="box">✓</span><span><b>Morfología poliquística</b><small id="mopSmall">ultrasonido o AMH (solo adultas)</small></span></button>
+        <button type="button" class="cbtn ex" data-c="ex" aria-pressed="false"><span class="box">✓</span><span><b>Otras causas descartadas</b><small>TSH, prolactina, 17-OH progesterona</small></span></button>
       </div>
       <div class="result" id="result" aria-live="polite">
-        <p class="lab">Criterios presentes</p>
-        <p class="score"><span id="rN">0</span><small>/ 3</small></p>
-        <div class="dots"><i></i><i></i><i></i></div>
+        <svg class="venn" id="venn" viewBox="0 0 300 270" role="img" aria-label="Diagrama de Venn de los tres criterios de Rotterdam y sus fenotipos A, B, C y D">
+          <circle class="vc vha" cx="112" cy="100" r="74"/>
+          <circle class="vc vdo" cx="188" cy="100" r="74"/>
+          <circle class="vc vmop" cx="150" cy="166" r="74"/>
+          <text class="vl" x="48" y="34">HA</text><text class="vl" x="232" y="34">DO</text><text class="vl" x="150" y="262" text-anchor="middle">MOP</text>
+          <text class="vp" data-p="B" x="150" y="62" text-anchor="middle">B</text>
+          <text class="vp" data-p="A" x="150" y="132" text-anchor="middle">A</text>
+          <text class="vp" data-p="C" x="104" y="172" text-anchor="middle">C</text>
+          <text class="vp" data-p="D" x="196" y="172" text-anchor="middle">D</text>
+        </svg>
         <p class="msg" id="rMsg">Marca los criterios.</p>
         <p class="ph" id="rPh"></p>
       </div>
     </div>
 
     <div class="blk">
-      <div class="subhead">Cómo se llega al diagnóstico</div>
-      <div class="steps">
-        <div class="step"><b>Ciclos irregulares + hiperandrogenismo clínico</b><p>Ya cumple 2 criterios: tras excluir otras causas, <b>no necesita ultrasonido ni AMH</b>.</p></div>
-        <div class="step"><b>Sin signos clínicos</b><p>Se busca hiperandrogenismo bioquímico: testosterona total y libre. Si salen normales, androstenediona y DHEAS.</p></div>
-        <div class="step"><b>Solo un criterio</b><p>Ultrasonido transvaginal (≥20 folículos por ovario o volumen ≥10 mL) o AMH, <b>solo en adultas</b>.</p></div>
+      <div class="subhead">Ruta para llegar al diagnóstico</div>
+      <div class="route">
+        <div class="rstep"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="44" rx="8" fill="none" stroke="#F4A940" stroke-width="4"/><path d="M8 24h48M20 6v12M44 6v12" stroke="#F4A940" stroke-width="4" stroke-linecap="round"/><path d="M22 36l20 12M42 36L22 48" stroke="#FF7A5C" stroke-width="4" stroke-linecap="round"/></svg>
+          <b>Ciclos irregulares + signos de andrógenos</b><p>Ya son 2: <b>no necesita ultrasonido ni AMH</b>.</p></div>
+        <span class="rarrow" aria-hidden="true">→</span>
+        <div class="rstep"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 6h16M28 6v34a4 4 0 0 0 8 0V6" fill="none" stroke="#F4A940" stroke-width="4" stroke-linecap="round"/><path d="M28 28h8v12a4 4 0 0 1-8 0z" fill="#F06A9B"/><path d="M14 58h36" stroke="#F4A940" stroke-width="4" stroke-linecap="round"/></svg>
+          <b>Sin signos clínicos</b><p>Testosterona total y libre; si son normales, androstenediona y DHEAS.</p></div>
+        <span class="rarrow" aria-hidden="true">→</span>
+        <div class="rstep"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 54 L32 10 L56 54 Z" fill="none" stroke="#F4A940" stroke-width="4" stroke-linejoin="round"/><g fill="none" stroke="#F06A9B" stroke-width="3"><circle cx="26" cy="40" r="4"/><circle cx="36" cy="36" r="4"/><circle cx="34" cy="46" r="4"/></g></svg>
+          <b>Solo un criterio</b><p>Ultrasonido (≥20 folículos o ≥10 mL) o AMH, <b>solo en adultas</b>.</p></div>
       </div>
-      <p class="note">Criterios de laboratorio y ultrasonido según la guía internacional de 2023 <span class="cite">(Teede et al., 2023c)</span>.</p>
+      <p class="note">Según la guía internacional de 2023 <span class="cite">(Teede et al., 2023c)</span>.</p>
     </div>
 
     <div class="blk grid2">
       <div>
-        <div class="subhead">Diagnósticos diferenciales</div>
-        <table class="ddx">
-          <thead><tr><th>Descartar</th><th>Estudio</th></tr></thead>
-          <tbody>
-            <tr><td>Enfermedad tiroidea</td><td class="mono">TSH</td></tr>
-            <tr><td>Hiperprolactinemia</td><td class="mono">Prolactina</td></tr>
-            <tr><td>Hiperplasia suprarrenal congénita no clásica</td><td class="mono">17-OH progesterona</td></tr>
-            <tr><td>Según el cuadro: hipogonadismo hipogonadotrópico, síndrome de Cushing, tumor secretor de andrógenos (virilización rápida)</td><td>Otros estudios dirigidos</td></tr>
-          </tbody>
-        </table>
-        <p class="note">Las pruebas extra se piden según los síntomas y el contexto clínico <span class="cite">(Teede et al., 2023c)</span>.</p>
+        <div class="subhead">Descartar antes</div>
+        <div class="dxs">
+          <div class="dx"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 22c-6-12-24-12-24 6 0 14 14 20 22 14M32 22c6-12 24-12 24 6 0 14-14 20-22 14" fill="#F06A9B" opacity=".85"/><rect x="29" y="18" width="6" height="30" rx="3" fill="#F4EEF8"/></svg><span>Tiroides</span><b>TSH</b></div>
+          <div class="dx"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 30c0-14 10-22 18-22s18 8 18 22c0 6-4 10-10 10H24c-6 0-10-4-10-10z" fill="#8F7BF0" opacity=".8"/><path d="M32 40v8" stroke="#F4EEF8" stroke-width="4"/><circle cx="32" cy="52" r="6" fill="#F4A940"/></svg><span>Hipófisis</span><b>Prolactina</b></div>
+          <div class="dx"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 26 L32 12 L44 26 Z" fill="#F4A940"/><path d="M22 30c-8 4-10 16-6 22 4 6 14 6 18 0 4-6 2-16-4-20" fill="#27B5A5" opacity=".85" transform="translate(6 0)"/></svg><span>Suprarrenal (HSC no clásica)</span><b>17-OH progesterona</b></div>
+        </div>
+        <p class="note">Otros estudios según el cuadro: Cushing, hipogonadismo o tumor si hay virilización rápida <span class="cite">(Teede et al., 2023c)</span>.</p>
       </div>
       <div>
-        <div class="subhead">En adolescentes, con cautela</div>
+        <div class="subhead">En adolescentes</div>
         <div class="teen">
-          <ul>
-            <li><span class="yes">Se requiere</span> hiperandrogenismo.</li>
-            <li><span class="yes">Se requiere</span> disfunción ovulatoria persistente.</li>
-            <li><span class="no">No</span> se usa el ultrasonido para buscar morfología poliquística.</li>
-            <li><span class="no">No</span> se usa la AMH para el diagnóstico.</li>
-          </ul>
-          <p class="note" style="color:var(--fg);opacity:.8">En esta etapa los ovarios multifoliculares son normales. Si los rasgos no alcanzan, se considera «en riesgo» y se revalora más adelante <span class="cite">(Teede et al., 2023c)</span>.</p>
+          <div class="tchk"><span class="ok">✓</span>Hiperandrogenismo</div>
+          <div class="tchk"><span class="ok">✓</span>Disfunción ovulatoria persistente</div>
+          <div class="tchk"><span class="x">✕</span>Ultrasonido</div>
+          <div class="tchk"><span class="x">✕</span>AMH</div>
+          <p class="note" style="color:var(--fg);opacity:.8;grid-column:1/-1">Si no alcanza, «en riesgo» y se revalora <span class="cite">(Teede et al., 2023c)</span>.</p>
         </div>
-        <div class="card" style="margin-top:14px">
-          <h3>Al diagnosticar, evaluar también</h3>
-          <p>Curva de tolerancia oral a la glucosa (75 g), perfil de lípidos, presión arterial, peso y bienestar emocional.</p>
+        <div class="screen4">
+          <p class="lab">Al diagnóstico, evaluar también</p>
+          <div><span><b>75 g</b>curva de glucosa</span><span><b>Lípidos</b>perfil</span><span><b>PA</b>presión</span><span><b>Ánimo</b>bienestar</span></div>
         </div>
       </div>
     </div>
@@ -707,30 +872,39 @@ footer{background:#1A1030;color:#B7ACC9;text-align:center;font-size:13.5px;paddi
   <div class="w">
     <div class="shead"><span class="bignum" aria-hidden="true">05</span>
       <div><span class="pill">Tratamiento</span><h2>Un plan para cada paciente</h2>
-      <p class="sub">Se individualiza según las manifestaciones, el riesgo metabólico, las comorbilidades, las preferencias y el deseo de embarazo <span class="cite">(Teede et al., 2023a)</span>.</p></div></div>
+      <p class="sub">Según síntomas, riesgo metabólico, preferencias y deseo de embarazo <span class="cite">(Teede et al., 2023a)</span>.</p></div></div>
 
     <div class="base">
       <div class="ring">BASE<br>PARA<br>TODAS</div>
-      <div>
-        <p><b style="color:#F4EEF8;font-family:var(--f-display)">Estilo de vida saludable</b>: se indica sin importar el peso y da beneficios metabólicos, cardiovasculares y psicológicos <b>incluso sin bajar de peso</b>. Debe ser sostenible, sin dietas demasiado restrictivas <span class="cite">(Teede et al., 2023a)</span>.</p>
-        <ul><li>Alimentación equilibrada</li><li>Actividad física regular</li><li>Apoyo conductual</li><li>Bienestar emocional</li></ul>
+      <div class="habits">
+        <div><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="16" fill="none" stroke="#27B5A5" stroke-width="3.5"/><path d="M16 26a8 8 0 0 0 16 0" fill="#27B5A5"/><path d="M6 8v12M10 8v12M8 20v20M42 8c-4 2-4 10 0 12v20" stroke="#F4EEF8" stroke-width="3" stroke-linecap="round" fill="none"/></svg><span>Comer equilibrado</span></div>
+        <div><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="30" cy="8" r="5" fill="#F4A940"/><path d="M28 16l-8 10 8 6-4 12M20 26l-10 2M28 22l8 6 6-2" stroke="#F4EEF8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>Moverse</span></div>
+        <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h32v20H22l-8 8v-8H8z" fill="none" stroke="#8F7BF0" stroke-width="3.5" stroke-linejoin="round"/><path d="M16 20h16" stroke="#F4EEF8" stroke-width="3.5" stroke-linecap="round"/></svg><span>Apoyo conductual</span></div>
+        <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40C6 28 6 12 16 10c4-1 7 1 8 4 1-3 4-5 8-4 10 2 10 18-8 30z" fill="#F06A9B"/></svg><span>Bienestar emocional</span></div>
       </div>
+      <p class="bnote">Sirve <b>aunque no se baje de peso</b>; sostenible, sin dietas extremas <span class="cite">(Teede et al., 2023a)</span>.</p>
     </div>
 
     <div class="blk">
-      <div class="subhead">Arma el plan: elige los objetivos de la paciente</div>
+      <div class="subhead">Arma el plan: elige los objetivos</div>
       <div class="goals" id="goals">
-        <button type="button" class="goal" data-g="ciclo" aria-pressed="true"><b>Ciclos irregulares</b><small>regular el sangrado y proteger el endometrio</small></button>
-        <button type="button" class="goal" data-g="piel" aria-pressed="false"><b>Hirsutismo o acné</b><small>manifestaciones de andrógenos</small></button>
-        <button type="button" class="goal" data-g="meta" aria-pressed="false"><b>Riesgo metabólico</b><small>IMC ≥25, glucosa o lípidos alterados</small></button>
-        <button type="button" class="goal" data-g="emb" aria-pressed="false"><b>Busca embarazo</b><small>infertilidad por anovulación</small></button>
+        <button type="button" class="goal" data-g="ciclo" aria-pressed="true"><span class="gi">📅</span><b>Ciclos irregulares</b></button>
+        <button type="button" class="goal" data-g="piel" aria-pressed="false"><span class="gi">🪞</span><b>Hirsutismo o acné</b></button>
+        <button type="button" class="goal" data-g="meta" aria-pressed="false"><span class="gi">🩸</span><b>Riesgo metabólico</b></button>
+        <button type="button" class="goal" data-g="emb" aria-pressed="false"><span class="gi">👶</span><b>Busca embarazo</b></button>
       </div>
       <div class="plan" id="plan" aria-live="polite"></div>
     </div>
 
-    <div class="blk grid2">
-      <div class="card"><h3>¿Por qué cuidar el endometrio?</h3><p>Sin ovulación, el endometrio recibe estrógenos sin la acción cíclica de la progesterona: aumenta el <b>riesgo de hiperplasia endometrial</b>. Por eso se busca regular los sangrados.</p></div>
-      <div class="card"><h3>Lo que no hay que olvidar</h3><p>Ningún fármaco sustituye al estilo de vida. Cada opción se elige revisando contraindicaciones y se da seguimiento.</p></div>
+    <div class="blk">
+      <div class="subhead">¿Por qué regular los sangrados?</div>
+      <div class="endo">
+        <div><b>Sin ovulación</b><span>no hay progesterona</span></div>
+        <span class="earr" aria-hidden="true">→</span>
+        <div><b>Estrógeno sin freno</b><span>sobre el endometrio</span></div>
+        <span class="earr" aria-hidden="true">→</span>
+        <div class="bad"><b>Hiperplasia endometrial</b><span>riesgo que se previene</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -838,27 +1012,27 @@ footer{background:#1A1030;color:#B7ACC9;text-align:center;font-size:13.5px;paddi
   });
   fshow(0);
 
-  // ovario
   $("#ovseg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var o=+b.dataset.o;
     press("#ovseg button",b);$("#ovsvg").classList.toggle("s1",o===1);
     $$(".ovtxt").forEach(function(p){p.classList.toggle("on",+p.dataset.o===o)})});
 
-  // ---- 03 signos ----
-  $("#tabs").addEventListener("click",function(e){var b=e.target.closest(".tab");if(!b)return;press("#tabs .tab",b);
-    $$(".tpanel").forEach(function(p){p.classList.toggle("on",p.dataset.t===b.dataset.t)})});
+  // ---- 03 figura ----
+  $$(".bhot").forEach(function(b){b.setAttribute("aria-pressed","false");b.addEventListener("click",function(){
+    press(".bhot",b);$$(".bpan").forEach(function(t){t.classList.toggle("on",t.dataset.b===b.dataset.b)});
+  })});
 
   var men=2;
   function cyc(){
     var d=+$("#cyc").value, v=$("#cycV"), t, c;
     $("#cycOut").textContent=d;
     $("#cycMk").style.left=((d-15)/(120-15)*100)+"%";
-    if(men===0){t="Durante el primer año tras la menarquia los ciclos irregulares son parte normal de la transición puberal.";c="neu";}
-    else if(d>90){t="Más de 90 días: se considera irregular a cualquier edad después del primer año.";c="bad";}
-    else if(men===1){ if(d<21||d>45){t="Irregular: entre 1 y 3 años de la menarquia, el límite es menos de 21 o más de 45 días.";c="bad";}
-                      else {t="Dentro de lo esperado para 1 a 3 años después de la menarquia (21 a 45 días).";c="ok";} }
-    else { if(d<21){t="Irregular: ciclos de menos de 21 días.";c="bad";}
-           else if(d>35){t="Irregular (oligomenorrea): más de 35 días entre ciclos.";c="bad";}
-           else {t="Dentro de lo esperado: entre 21 y 35 días.";c="ok";} }
+    if(men===0){t="El primer año tras la menarquia, la irregularidad es normal.";c="neu";}
+    else if(d>90){t="Más de 90 días: irregular a cualquier edad tras el primer año.";c="bad";}
+    else if(men===1){ if(d<21||d>45){t="Irregular: entre 1 y 3 años, el rango es de 21 a 45 días.";c="bad";}
+                      else {t="Normal para 1 a 3 años de menarquia (21 a 45 días).";c="ok";} }
+    else { if(d<21){t="Irregular: menos de 21 días.";c="bad";}
+           else if(d>35){t="Irregular: más de 35 días (oligomenorrea).";c="bad";}
+           else {t="Normal: entre 21 y 35 días.";c="ok";} }
     v.textContent=t; v.className="verdict "+c;
   }
   $("#cyc").addEventListener("input",cyc);
@@ -869,26 +1043,24 @@ footer{background:#1A1030;color:#B7ACC9;text-align:center;font-size:13.5px;paddi
   var st={ha:false,do:false,mop:false,ex:false}, grp="adulta";
   function diag(){
     var teen=grp==="adol", mopB=$('.cbtn[data-c="mop"]');
-    if(teen){st.mop=false;mopB.setAttribute("aria-disabled","true");$("#mopSmall").textContent="No se usa en adolescentes: ni ultrasonido ni AMH";}
-    else{mopB.removeAttribute("aria-disabled");$("#mopSmall").textContent="Ultrasonido o, en adultas, hormona antimülleriana (AMH)";}
+    if(teen){st.mop=false;mopB.setAttribute("aria-disabled","true");$("#mopSmall").textContent="no se usa en adolescentes";}
+    else{mopB.removeAttribute("aria-disabled");$("#mopSmall").textContent="ultrasonido o AMH (solo adultas)";}
     $$(".cbtn").forEach(function(b){b.setAttribute("aria-pressed",String(st[b.dataset.c]))});
-    var n=(st.ha?1:0)+(st.do?1:0)+(st.mop?1:0), col, msg, ph="";
-    $("#rN").textContent=n;
+    $(".vha").classList.toggle("on",st.ha);$(".vdo").classList.toggle("on",st.do);$(".vmop").classList.toggle("on",st.mop);$(".vmop").classList.toggle("off",teen);
+    var n=(st.ha?1:0)+(st.do?1:0)+(st.mop?1:0), col, msg, ph="", key=(st.ha?"H":"")+(st.do?"D":"")+(st.mop?"M":"");
+    var P={HDM:"A",HD:"B",HM:"C",DM:"D"}[key]||"";
+    $$(".vp").forEach(function(t){t.classList.toggle("on",!teen&&t.dataset.p===P)});
     if(teen){
-      if(st.ha&&st.do){ if(st.ex){col="#27B5A5";msg="Cumple criterios en adolescente: hiperandrogenismo + disfunción ovulatoria persistente.";}
-                        else{col="#F4A940";msg="Faltan por excluir otras causas antes de confirmar.";} }
-      else if(n===1){col="#F4A940";msg="Un solo rasgo: se considera «en riesgo» y se revalora más adelante.";}
-      else{col="#B7ACC9";msg="En adolescentes se requieren los dos: hiperandrogenismo y disfunción ovulatoria.";}
+      if(st.ha&&st.do){ if(st.ex){col="#27B5A5";msg="✓ Cumple criterios en adolescente.";}else{col="#F4A940";msg="Falta excluir otras causas.";} }
+      else if(n===1){col="#F4A940";msg="Un solo rasgo: «en riesgo», revalorar después.";}
+      else{col="#B7ACC9";msg="Se requieren hiperandrogenismo y disfunción ovulatoria.";}
     } else {
-      if(n>=2){ if(st.ex){col="#27B5A5";msg="Cumple criterios de Rotterdam: diagnóstico de SMPO.";}
-                else{col="#F4A940";msg="Cumple 2 o más criterios, pero falta excluir otras causas.";}
-        var key=(st.ha?"H":"")+(st.do?"D":"")+(st.mop?"M":"");
-        ph={HDM:"Fenotipo A: los tres criterios.",HD:"Fenotipo B: hiperandrogenismo + disfunción ovulatoria (no necesita ultrasonido ni AMH).",HM:"Fenotipo C: hiperandrogenismo + morfología poliquística (ovulatorio).",DM:"Fenotipo D: disfunción ovulatoria + morfología poliquística (sin hiperandrogenismo)."}[key]||"";
-      } else if(n===1){col="#F06A9B";msg="Solo 1 criterio: no alcanza para el diagnóstico.";}
+      if(n>=2){ if(st.ex){col="#27B5A5";msg="✓ Cumple Rotterdam: SMPO.";}else{col="#F4A940";msg="2 o más criterios: falta excluir otras causas.";}
+        ph={A:"Fenotipo A: los tres criterios.",B:"Fenotipo B: HA + DO.",C:"Fenotipo C: HA + MOP.",D:"Fenotipo D: DO + MOP."}[P]||"";
+      } else if(n===1){col="#F06A9B";msg="1 criterio: no alcanza.";}
       else{col="#B7ACC9";msg="Marca los criterios.";}
     }
-    var r=$("#result");r.style.setProperty("--rcol",col);
-    $$("#result .dots i").forEach(function(d,i){d.classList.toggle("on",i<n)});
+    $("#result").style.setProperty("--rcol",col);
     $("#rMsg").textContent=msg;$("#rPh").textContent=ph;
   }
   $$(".cbtn").forEach(function(b){b.addEventListener("click",function(){if(b.getAttribute("aria-disabled")==="true")return;st[b.dataset.c]=!st[b.dataset.c];diag()})});
@@ -897,24 +1069,23 @@ footer{background:#1A1030;color:#B7ACC9;text-align:center;font-size:13.5px;paddi
 
   // ---- 05 tratamiento ----
   var goals={ciclo:true,piel:false,meta:false,emb:false};
-  function rx(tag,title,body,warn,c,t){return '<div class="rx" style="--rxc:'+c+';--rxt:'+t+'"><span class="tag">'+tag+'</span><b>'+title+'</b>'+body+(warn?'<p class="warn">'+warn+'</p>':'')+'</div>'}
-  var C={coral:["#FF7A5C","#C2452A"],violet:["#8F7BF0","#5B45C4"],teal:["#27B5A5","#0D7A6E"],rose:["#F06A9B","#B8336A"],amber:["#F4A940","#9A600A"]};
+  var I={
+    aco:'<svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="32" rx="8" fill="none" stroke="currentColor" stroke-width="3"/><g fill="currentColor"><circle cx="16" cy="18" r="3.5"/><circle cx="24" cy="18" r="3.5"/><circle cx="32" cy="18" r="3.5"/><circle cx="16" cy="30" r="3.5"/><circle cx="24" cy="30" r="3.5"/><circle cx="32" cy="30" r="3.5" opacity=".35"/></g></svg>',
+    anti:'<svg viewBox="0 0 48 48"><polygon points="24,6 39,15 39,33 24,42 9,33 9,15" fill="none" stroke="currentColor" stroke-width="3"/><text x="24" y="30" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="15" fill="currentColor">T</text><path d="M10 40L38 8" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>',
+    met:'<svg viewBox="0 0 48 48"><rect x="8" y="16" width="32" height="16" rx="8" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(-35 24 24)"/><path d="M18 30l12-12" stroke="currentColor" stroke-width="3"/></svg>',
+    let:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="24" r="8" fill="currentColor" opacity=".35"/><circle cx="24" cy="24" r="3" fill="currentColor"/></svg>',
+    pause:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="3"/><path d="M19 16v16M29 16v16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>'};
+  function rx(tag,title,body,warn,c,t,ic){return '<div class="rx" style="--rxc:'+c+';--rxt:'+t+'"><span class="rxi" style="color:'+t+'">'+I[ic]+'</span><div><span class="tag">'+tag+'</span><b>'+title+'</b>'+body+(warn?'<p class="warn">'+warn+'</p>':'')+'</div></div>'}
   function plan(){
     var h="", e=goals.emb;
-    if(goals.ciclo && !e){
-      h+=rx("Ciclos y endometrio","Anticonceptivos hormonales combinados","<p>Primera opción si no busca embarazo y no hay contraindicaciones: regulan el sangrado, bajan los andrógenos ováricos y suben la SHBG.</p><p>Alternativas: progestágeno cíclico o DIU con levonorgestrel, que protegen el endometrio.</p>","",C.coral[0],C.coral[1]);
-    }
-    if(goals.piel && !e){
-      h+=rx("Hirsutismo y acné","Anticonceptivos combinados y, si hace falta, antiandrógeno","<p>Los combinados mejoran el hirsutismo y el acné en varios meses. Si tras unos 6 meses la mejoría no es suficiente, se agrega un antiandrógeno en casos seleccionados.</p>","El antiandrógeno exige anticoncepción eficaz: algunos pueden afectar el desarrollo sexual del feto.",C.violet[0],C.violet[1]);
-    }
-    if(goals.meta){
-      h+=rx("Objetivo metabólico","Metformina","<p>Principalmente para objetivos metabólicos (por ejemplo, IMC ≥25 o alteraciones de la glucosa). En algunas pacientes ayuda a regular el ciclo.</p><p>Antes: perfil clínico, contraindicaciones y función renal. Al inicio son comunes los efectos gastrointestinales; la dosis se sube poco a poco.</p>","No es universal ni reemplaza el estilo de vida.",C.teal[0],C.teal[1]);
-    }
+    if(goals.ciclo && !e) h+=rx("Ciclos y endometrio","Anticonceptivos combinados","<p>Regulan el sangrado y bajan los andrógenos. Alternativas: progestágeno cíclico o DIU con levonorgestrel.</p>","","#FF7A5C","#C2452A","aco");
+    if(goals.piel && !e) h+=rx("Hirsutismo y acné","Combinados → antiandrógeno","<p>Primero anticonceptivos (varios meses). Si a los ~6 meses no basta, se agrega un antiandrógeno.</p>","Antiandrógeno solo con anticoncepción eficaz.","#8F7BF0","#5B45C4","anti");
+    if(goals.meta) h+=rx("Metabólico","Metformina","<p>Para objetivos metabólicos (IMC ≥25, glucosa alterada). Se sube la dosis poco a poco por efectos digestivos.</p>","No reemplaza el estilo de vida.","#27B5A5","#0D7A6E","met");
     if(e){
-      h+=rx("Infertilidad por anovulación","Letrozol, primera línea","<p>Favorece la maduración folicular y la ovulación, si no hay otras causas de infertilidad que cambien el plan. Requiere valoración y seguimiento.</p><p>Si no funciona o no es apropiado: un equipo especializado valora gonadotropinas o reproducción asistida.</p>","",C.rose[0],C.rose[1]);
-      if(goals.ciclo||goals.piel) h+=rx("Mientras busca embarazo","Se suspenden anticonceptivos y antiandrógenos","<p>El objetivo principal pasa a ser ovular. El hirsutismo y el acné pueden manejarse con medidas locales y se retoma su tratamiento después.</p>","",C.amber[0],C.amber[1]);
+      h+=rx("Busca embarazo","Letrozol: primera línea","<p>Induce la ovulación. Si no funciona: gonadotropinas o reproducción asistida con un equipo especializado.</p>","","#F06A9B","#B8336A","let");
+      if(goals.ciclo||goals.piel) h+=rx("Mientras busca embarazo","Se pausan anticonceptivos y antiandrógenos","<p>El objetivo pasa a ser ovular.</p>","","#F4A940","#9A600A","pause");
     }
-    if(!h) h='<p class="empty">Elige al menos un objetivo para ver las opciones que se agregan al estilo de vida.</p>';
+    if(!h) h='<p class="empty">Elige al menos un objetivo.</p>';
     $("#plan").innerHTML=h;
   }
   $("#goals").addEventListener("click",function(e){var b=e.target.closest(".goal");if(!b)return;var g=b.dataset.g;goals[g]=!goals[g];b.setAttribute("aria-pressed",String(goals[g]));plan()});
