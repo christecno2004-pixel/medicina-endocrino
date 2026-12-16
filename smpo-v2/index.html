@@ -1,0 +1,1269 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Infografía interactiva sobre el síndrome metabólico poliendocrino ovárico (SMPO, antes SOP): definición, fisiopatología, signos y síntomas, diagnóstico y tratamiento. Equipo 7, Grupo 5-4.">
+<title>SMPO · Apuntes del Equipo 7 · versión 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito:wght@400;500;600;700;800&family=Caveat:wght@500;600;700&display=swap">
+<style>
+:root{
+  --ink:#1A1030; --paper:#F8F3F7;
+  --rose:#F06A9B; --teal:#27B5A5; --amber:#F4A940; --violet:#8F7BF0; --coral:#FF7A5C;
+  --f-display:"Unbounded","Arial Black",Impact,sans-serif;
+  --f-body:"Manrope","Segoe UI",system-ui,sans-serif;
+  --f-data:"JetBrains Mono",Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--f-body);overflow-wrap:break-word;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.08;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+[hidden]{display:none!important}
+.mono{font-family:var(--f-data);font-variant-numeric:tabular-nums}
+.cite{opacity:.72;font-size:.82em;white-space:nowrap}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+
+/* bandas */
+.band{--bg:var(--paper);--fg:#1A1030;--mut:#625A72;--line:#E4DAE6;--card:#FFFFFF;--soft:#EFE6F0;
+  background:var(--bg);color:var(--fg);padding-block:80px;
+  padding-left:max(18px, env(safe-area-inset-left,0px));padding-right:max(18px, env(safe-area-inset-right,0px));position:relative}
+.band.dark{--bg:#1A1030;--fg:#F4EEF8;--mut:#B7ACC9;--line:#382B52;--card:#231841;--soft:#2D2050}
+.w{max-width:1100px;margin:0 auto;position:relative}
+.c-violet{--c:var(--violet);--ct:#5B45C4}
+.c-rose{--c:var(--rose);--ct:#B8336A}
+.c-teal{--c:var(--teal);--ct:#0D7A6E}
+.c-amber{--c:var(--amber);--ct:#9A600A}
+.c-coral{--c:var(--coral);--ct:#C2452A}
+.dark.c-rose,.dark.c-amber,.dark.c-violet{--ct:var(--c)}
+.mut{color:var(--mut)}
+.k{color:var(--ct);font-weight:700}
+
+/* navegación */
+nav.top{position:sticky;top:0;z-index:9;background:var(--ink);display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;
+  padding-block:10px;padding-left:max(14px, env(safe-area-inset-left,0px));padding-right:max(14px, env(safe-area-inset-right,0px))}
+nav.top::-webkit-scrollbar{display:none}
+nav.top a{color:#F4EEF8;text-decoration:none;font:700 12.5px var(--f-body);letter-spacing:.04em;padding:7px 14px;border-radius:99px;white-space:nowrap;transition:background .2s,color .2s}
+nav.top a b{color:var(--rose);margin-right:4px;font-family:var(--f-data)}
+nav.top a:hover{background:var(--rose);color:var(--ink)}
+nav.top a:hover b{color:var(--ink)}
+
+/* portada */
+.hero{padding-block:72px 56px;background:
+  radial-gradient(circle at 86% 20%, rgba(240,106,155,.34) 0, transparent 42%),
+  radial-gradient(circle at 6% 100%, rgba(39,181,165,.20) 0, transparent 40%), #1A1030}
+.hero .w{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center}
+.pill{display:inline-flex;gap:8px;align-items:center;font:800 11.5px var(--f-body);letter-spacing:.16em;text-transform:uppercase;background:var(--c,var(--rose));color:#1A1030;padding:6px 14px;border-radius:99px}
+.hero h1{font-size:clamp(56px,11vw,124px);font-weight:800;margin-top:18px;color:#F4EEF8;letter-spacing:-.03em}
+.hero .full{font:700 clamp(18px,2.4vw,25px)/1.25 var(--f-display);color:var(--rose);margin-top:8px;max-width:24ch}
+.hero .was{display:inline-block;margin-top:14px;font:700 13px var(--f-data);color:#B7ACC9;border:1.5px dashed #4A3B66;border-radius:10px;padding:5px 10px}
+.hero .lede{font-size:clamp(17px,2vw,20px);max-width:38ch;color:#DDD3EA;margin-top:18px}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:var(--rose);color:#1A1030;text-decoration:none;font:800 13.5px var(--f-body);letter-spacing:.08em;padding:15px 26px;border-radius:99px;transition:transform .2s, box-shadow .2s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 8px 0 -2px #9C2F5B}
+.ovary{width:100%;max-width:360px;justify-self:center}
+.floaty{animation:floaty 5s ease-in-out infinite}
+.floaty.d2{animation-delay:1.4s}.floaty.d3{animation-delay:2.6s}
+@keyframes floaty{50%{transform:translateY(-10px)}}
+.fol{animation:breathe 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes breathe{50%{transform:scale(1.12)}}
+.hstats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:48px}
+.hstat{border:1.5px solid #382B52;border-radius:18px;padding:16px 18px;background:rgba(255,255,255,.03)}
+.hstat b{display:block;font:800 clamp(22px,3vw,30px)/1.05 var(--f-display);color:var(--rose)}
+.hstat span{display:block;font-size:13.5px;color:#B7ACC9;margin-top:6px;line-height:1.4}
+
+/* encabezados */
+.shead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:end;margin-bottom:34px}
+.bignum{font:800 clamp(80px,14vw,160px)/.8 var(--f-display);color:transparent;-webkit-text-stroke:2.5px var(--c);letter-spacing:-.04em}
+.shead h2{font-size:clamp(28px,4.6vw,50px);margin-top:12px}
+.shead .sub{font-size:clamp(16px,1.8vw,19px);color:var(--mut);margin-top:10px;max-width:56ch}
+.subhead{font:800 13px var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ct);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.subhead::after{content:"";flex:1;height:1.5px;background:var(--line)}
+.blk{margin-top:44px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:22px;min-width:0}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p + p,.card p + ul,.card ul + p{margin-top:10px}
+.card ul{margin:0;padding-left:20px}
+.card li{margin-bottom:6px}
+.note{font-size:13.5px;color:var(--mut);margin-top:10px}
+.lead{font-size:clamp(17px,1.9vw,19.5px);max-width:70ch}
+.tag{display:inline-block;font:800 11px var(--f-body);letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--ct);margin-bottom:10px}
+
+/* aviso destacado */
+.alert{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:var(--c);color:#1A1030;border-radius:26px;padding:24px 28px}
+.alert .big{font:800 clamp(46px,7vw,76px)/.9 var(--f-display)}
+.alert p{font-size:17px;font-weight:600}
+.alert .cite{opacity:.8}
+
+/* desplegables */
+details.flip{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:20px 22px;transition:border-color .2s, box-shadow .2s}
+details.flip[open]{border-color:var(--c);box-shadow:6px 6px 0 var(--c)}
+details.flip summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+details.flip summary::-webkit-details-marker{display:none}
+details.flip summary .ic{width:46px;height:46px;border-radius:14px;background:color-mix(in srgb,var(--c) 18%,transparent);display:grid;place-items:center;font:800 15px var(--f-display);color:var(--ct)}
+details.flip summary b{font:700 16.5px/1.25 var(--f-display)}
+details.flip summary small{display:block;font:500 13px var(--f-body);color:var(--mut);margin-top:3px}
+details.flip summary .plus{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--c);display:grid;place-items:center;color:var(--c);font-weight:800;transition:transform .25s}
+details.flip[open] summary .plus{transform:rotate(45deg);background:var(--c);color:var(--bg)}
+details.flip .body{margin-top:14px;font-size:15.5px}
+details.flip .body p + p{margin-top:8px}
+
+/* botones */
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.seg button{font:700 13.5px var(--f-body);letter-spacing:.03em;padding:10px 18px;border-radius:99px;border:1.5px solid var(--c);background:transparent;color:var(--fg);cursor:pointer;transition:background .2s,color .2s}
+.seg button[aria-pressed="true"]{background:var(--c);color:#1A1030}
+.seg button:hover{border-width:2.5px}
+.seg button:disabled{opacity:.35;cursor:not-allowed;border-style:dashed}
+.hint{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center;margin-bottom:12px}
+.hint::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);animation:pulse 1.6s infinite;flex:0 0 8px}
+@keyframes pulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 30%,transparent)}}
+
+/* 01 componentes */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.comp{border-radius:24px;padding:22px;background:var(--card);border:1.5px solid var(--line);position:relative;overflow:hidden}
+.comp .ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;margin-bottom:14px}
+.comp .ico svg{width:30px;height:30px}
+.comp h3{font-size:20px;margin-bottom:8px}
+.comp p{font-size:15.5px}
+.comp p.mut{font-size:14px;margin-top:10px}
+.name{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.name div{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;text-align:center}
+.name b{display:block;font:800 clamp(26px,4vw,40px)/1 var(--f-display);color:var(--ct)}
+.name span{display:block;font-size:13.5px;color:var(--mut);margin-top:8px;line-height:1.35}
+
+/* 02 fisiopatología */
+.cycle .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cycle svg{width:100%;height:auto;display:block;min-width:640px}
+.node{cursor:pointer}
+.node rect{fill:var(--card);stroke:var(--line);stroke-width:2;transition:fill .25s,stroke .25s}
+.node text{fill:var(--fg);font:800 14.5px var(--f-body)}
+.node text.s{font:500 12.5px var(--f-body);fill:var(--mut)}
+.node.on rect{fill:color-mix(in srgb,var(--c) 22%,var(--card));stroke:var(--c);stroke-width:3}
+.node.on text.s{fill:var(--fg)}
+.node:hover rect{stroke:var(--c)}
+.arr{fill:none;stroke:#4A3B66;stroke-width:2.6;transition:stroke .25s,opacity .25s}
+.arr.dash{stroke-dasharray:7 6}
+.arr.on{stroke:var(--c);stroke-width:3.4}
+.alab{fill:var(--mut);font:700 12px var(--f-data);transition:fill .25s}
+.alab.on{fill:var(--c)}
+.fpanel{margin-top:16px;padding:18px 20px;border-radius:18px;background:color-mix(in srgb,var(--c) 12%,var(--card));border-left:5px solid var(--c);min-height:6.5em}
+.fpanel h3{font-size:18px;color:var(--c);margin-bottom:6px}
+.fstep{display:none}
+.fstep.on{display:block}
+.steroid{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.steroid span{font:700 13px var(--f-data);padding:8px 12px;border-radius:12px;background:var(--soft);border:1.5px solid var(--line)}
+.steroid i{font-style:normal;font:700 11.5px var(--f-data);color:var(--c)}
+.ovwrap svg{width:100%;height:auto;display:block;max-width:420px;margin:0 auto}
+.ovtxt{display:none}
+.ovtxt.on{display:block}
+.ov .stage{transition:opacity .5s}
+.ov .smpo{opacity:0}
+.ov.s1 .normal{opacity:0}
+.ov.s1 .smpo{opacity:1}
+
+/* 03 signos */
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.tab{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:8px;transition:transform .2s,border-color .2s,background .2s}
+.tab:hover{transform:translateY(-3px)}
+.tab[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#1A1030}
+.tab svg{width:32px;height:32px}
+.tab b{font:700 15px/1.2 var(--f-display)}
+.tpanel{display:none}
+.tpanel.on{display:grid}
+.mini{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:18px}
+.mini b{display:block;font:700 16px var(--f-display);margin-bottom:6px;color:var(--ct)}
+.mini p{font-size:15px}
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;align-items:center}
+input[type=range]{width:100%;accent-color:var(--c);margin-top:8px}
+.days{font:800 clamp(54px,8vw,84px)/1 var(--f-display);color:var(--ct)}
+.days small{font:700 17px var(--f-body);color:var(--mut);margin-left:6px}
+.verdict{font-weight:700;font-size:16px;margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--soft)}
+.verdict.bad{background:color-mix(in srgb,var(--coral) 22%,var(--card));color:#8E2A14}
+.verdict.ok{background:color-mix(in srgb,var(--teal) 20%,var(--card));color:#0B5E55}
+.verdict.neu{background:color-mix(in srgb,var(--amber) 22%,var(--card));color:#6E4508}
+.cbar{position:relative;height:16px;border-radius:99px;background:linear-gradient(90deg,var(--coral) 0 5.7%,var(--teal) 5.7% 19%,var(--coral) 19% 100%);margin:26px 0 30px}
+.cbar .mk{position:absolute;top:-8px;width:4px;height:32px;margin-left:-2px;border-radius:2px;background:var(--fg);transition:left .2s}
+.cbar .lb{position:absolute;top:24px;transform:translateX(-50%);font:600 11px var(--f-data);color:var(--mut);white-space:nowrap}
+.weight{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;border:2px dashed var(--c);border-radius:22px;padding:20px 22px;margin-top:18px}
+.weight b{font:800 18px var(--f-display);color:var(--ct)}
+
+/* 04 diagnóstico */
+.rott{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px;align-items:start}
+.crit{display:grid;gap:12px}
+.cbtn{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px 18px;transition:border-color .2s,background .2s}
+.cbtn .box{width:30px;height:30px;border-radius:9px;border:2px solid var(--c);display:grid;place-items:center;font:800 16px var(--f-body);color:transparent;transition:background .2s,color .2s}
+.cbtn[aria-pressed="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--card))}
+.cbtn[aria-pressed="true"] .box{background:var(--c);color:#1A1030}
+.cbtn b{font:700 16px/1.25 var(--f-display);display:block}
+.cbtn small{display:block;font-size:13.5px;color:var(--mut);margin-top:3px;line-height:1.4}
+.cbtn[aria-disabled="true"]{opacity:.38;cursor:not-allowed}
+.cbtn.ex .box{border-color:var(--teal)}
+.cbtn.ex[aria-pressed="true"] .box{background:var(--teal)}
+.result{position:sticky;top:76px;background:#120A24;border:1.5px solid #382B52;border-radius:26px;padding:24px;color:#F4EEF8}
+.result .lab{font:800 11.5px var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:#B7ACC9}
+.result .score{font:800 64px/1 var(--f-display);margin-top:8px;color:var(--rcol,#B7ACC9);transition:color .3s}
+.result .score small{font:700 18px var(--f-body);color:#B7ACC9;margin-left:4px}
+.dots{display:flex;gap:8px;margin:16px 0}
+.dots i{flex:1;height:10px;border-radius:99px;background:#382B52;transition:background .3s}
+.dots i.on{background:var(--rcol,#B7ACC9)}
+.result .msg{font-weight:700;font-size:16px;color:var(--rcol,#F4EEF8)}
+.result .ph{margin-top:10px;font-size:14.5px;color:#DDD3EA}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:st}
+.step{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:20px;position:relative}
+.step::before{counter-increment:st;content:counter(st);position:absolute;top:-14px;left:18px;width:32px;height:32px;border-radius:50%;background:var(--c);color:#1A1030;font:800 15px var(--f-display);display:grid;place-items:center}
+.step > b{display:block;font:700 16px var(--f-display);margin:8px 0 6px}
+.step p{font-size:15px}
+.ddx{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;background:var(--card);border:1.5px solid var(--line);border-radius:20px;overflow:hidden}
+.ddx th,.ddx td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.ddx th{font:800 12px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--c);background:var(--soft)}
+.ddx tr:last-child td{border-bottom:0}
+.ddx td:first-child{font-weight:700}
+.ddx .mono{color:var(--c);font-weight:700}
+.teen{border:2px solid var(--c);border-radius:24px;padding:22px;background:color-mix(in srgb,var(--c) 8%,var(--card))}
+.teen ul{margin:8px 0 0;padding-left:20px}
+.teen li{margin-bottom:6px}
+.no{color:var(--coral);font-weight:800}
+.yes{color:var(--teal);font-weight:800}
+
+/* 05 tratamiento */
+.goals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.goal{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:6px;transition:transform .2s,border-color .2s,background .2s}
+.goal:hover{transform:translateY(-3px)}
+.goal[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#1A1030}
+.goal[aria-pressed="true"] small{color:#3A2410}
+.goal b{font:700 15px/1.2 var(--f-display)}
+.goal small{font-size:13px;color:var(--mut);line-height:1.35}
+.base{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;background:#1A1030;color:#F4EEF8;border-radius:26px;padding:24px 26px}
+.base .ring{width:92px;height:92px;border-radius:50%;border:6px solid var(--teal);display:grid;place-items:center;font:800 13px/1.15 var(--f-display);text-align:center;color:var(--teal)}
+.base ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.base li{font:700 13px var(--f-body);padding:6px 12px;border-radius:99px;background:#2D2050}
+.base p{color:#DDD3EA;font-size:15.5px}
+.plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.rx{background:var(--card);border:1.5px solid var(--line);border-left:6px solid var(--rxc,var(--c));border-radius:20px;padding:20px;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.rx .tag{background:color-mix(in srgb,var(--rxc,var(--c)) 18%,transparent);color:var(--rxt,var(--ct))}
+.rx b{display:block;font:700 17px/1.25 var(--f-display);margin-bottom:6px}
+.rx p{font-size:15px}
+.rx p + p{margin-top:8px}
+.rx .warn{font-size:14px;color:#8E2A14;background:color-mix(in srgb,var(--coral) 14%,transparent);border-radius:12px;padding:8px 12px;margin-top:10px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:20px;padding:26px}
+
+/* quiz */
+.quiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.q{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:22px}
+.q p.st{font:700 17.5px/1.35 var(--f-display);margin-bottom:14px}
+.q .opts{display:flex;gap:8px}
+.q button{font:800 13px var(--f-body);letter-spacing:.06em;padding:10px 18px;border-radius:99px;border:1.5px solid var(--c);background:transparent;color:var(--fg);cursor:pointer}
+.q button:hover{background:var(--c);color:#1A1030}
+.q .ans{display:none;margin-top:14px;font-size:15px}
+.q.done .ans{display:block}
+.q.done .opts{display:none}
+.q .ans b{font-family:var(--f-display);font-size:15px}
+.q.right .ans b{color:var(--teal)} .q.wrong .ans b{color:var(--coral)}
+.qscore{font:700 14px var(--f-data);color:var(--violet);margin-top:16px}
+
+/* cierre y créditos */
+.closing{text-align:center;padding-block:90px}
+.closing h2{font-size:clamp(34px,7vw,84px);font-weight:800;color:#F4EEF8}
+.closing h2 em{font-style:normal;color:var(--rose)}
+.closing p{max-width:600px;margin:18px auto 0;font-size:18px;color:#DDD3EA}
+.credits{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:30px}
+.credits dt{font:800 11.5px var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--ct)}
+.credits dd{margin:4px 0 18px;font:700 clamp(20px,2.6vw,26px)/1.2 var(--f-display)}
+.members{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.members li{display:flex;gap:14px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 16px;font-weight:700}
+.members li span{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:var(--violet);color:#1A1030;display:grid;place-items:center;font:800 12px var(--f-body)}
+.refs{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;font-size:14.5px}
+.refs li{padding-left:2em;text-indent:-2em;overflow-wrap:anywhere}
+footer{background:#1A1030;color:#B7ACC9;text-align:center;font-size:13.5px;padding-block:28px;
+  padding-left:max(18px, env(safe-area-inset-left,0px));padding-right:max(18px, env(safe-area-inset-right,0px))}
+
+/* responsivo */
+@media (max-width:860px){
+  .hero .w,.grid2,.calc,.rott,.credits{grid-template-columns:minmax(0,1fr)}
+  .ovary{max-width:250px}
+  .hstats,.name{grid-template-columns:repeat(2,1fr)}
+  .grid3,.trio,.steps,.quiz,.plan{grid-template-columns:minmax(0,1fr)}
+  .tabs,.goals{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .shead{grid-template-columns:1fr;gap:6px}
+  .result{position:static}
+  .band{padding-block:60px}
+}
+@media (max-width:560px){
+  .alert,.base,.weight{grid-template-columns:minmax(0,1fr)}
+  .cite{white-space:normal}
+  details.flip{padding:18px 16px}
+  details.flip summary{gap:10px}
+  details.flip summary b{font-size:15px;hyphens:auto}
+  .tab b,.goal b,.cbtn b{hyphens:auto}
+  .ddx th,.ddx td{padding:10px 12px;font-size:14px}
+}
+@media (max-width:440px){
+  .tabs{grid-template-columns:minmax(0,1fr)}
+  .tab{grid-template-columns:auto minmax(0,1fr);align-items:center;padding:12px 14px}
+  .shead h2{font-size:25px}
+  .bignum{font-size:72px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  nav.top,.seg,.cta,.hint,input[type=range],.q .opts,.qscore{display:none!important}
+  .fstep,.ovtxt,.q .ans{display:block!important}
+  .tpanel{display:grid!important;margin-bottom:14px}
+}
+
+/* ---------- versión más visual ---------- */
+.comp.vis{text-align:center;padding:20px 18px 22px}
+.comp .art{width:100%;max-width:200px;height:auto;display:block;margin:0 auto 12px}
+.comp.vis p{font-size:15.5px;font-weight:600}
+.comp.vis p .mut{display:block;font-weight:500;font-size:14px;margin-top:4px}
+.name span{font-weight:700;color:var(--fg)}
+.alert .usg{width:110px;height:auto}
+/* fisiopatología: íconos */
+.badge circle:first-child{fill:var(--rose);stroke:#1A1030;stroke-width:4}
+.badge path,.badge ellipse,.badge rect,.badge polygon,.badge g circle{fill:none;stroke:#1A1030;stroke-linecap:round;stroke-linejoin:round}
+.badge .dot{fill:#1A1030!important;stroke:none!important}
+.badge .bt{font:800 12px var(--f-display);fill:#1A1030}
+.twocell{width:100%;height:auto;display:block}
+.twocell .tc-t{font:800 15px var(--f-body);letter-spacing:.14em}
+.twocell .tc-h{font:800 30px var(--f-display);fill:#F4EEF8}
+.twocell .tc-s{font:600 14px var(--f-body);fill:#B7ACC9}
+.twocell .tc-b{font:800 17px var(--f-body)}
+.lhfsh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-top:14px;border:2px solid var(--c);border-radius:20px;padding:16px 18px}
+.lhfsh > b{font:800 clamp(24px,3.4vw,34px)/1 var(--f-display);color:var(--c)}
+.lhfsh p{font-size:15px}
+/* signos: figura */
+.bodymap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:26px;align-items:center}
+.figure{position:relative;max-width:330px;margin:0 auto;width:100%}
+.figure svg{width:100%;height:auto;display:block}
+.bhot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:3px solid #fff;color:#1A1030;font:800 14px var(--f-display);cursor:pointer;box-shadow:0 3px 10px rgba(26,16,48,.25);animation:pulse3 2.2s infinite;padding:0}
+.bhot.g-ha{background:#8F7BF0}.bhot.g-me{background:#F4A940}.bhot.g-mn{background:#27B5A5}.bhot.g-re{background:#F06A9B}
+.bhot[aria-pressed="true"]{transform:scale(1.2);border-color:#1A1030}
+@keyframes pulse3{50%{box-shadow:0 0 0 9px rgba(143,123,240,.22)}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:12px;font-size:13.5px;font-weight:700}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.bpan{display:none;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:18px 20px}
+.bpan.on{display:grid;animation:pop .3s ease}
+.bico{width:58px;height:58px;border-radius:18px;background:var(--bc);color:#1A1030;display:grid;place-items:center;font:800 24px var(--f-display)}
+.bpan p b{font:inherit;font-weight:800}
+.bpan > div > b{display:block;font:700 18px/1.2 var(--f-display);margin-bottom:6px}
+.bpan p{font-size:15px}
+.weight{grid-template-columns:auto minmax(0,1fr)!important;padding:14px 18px!important}
+.weight svg{width:48px;height:48px}
+.weight p{font-size:15px}
+.weight p b{font:inherit;font-weight:800;color:var(--ct)}
+.chips3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.chips3 div{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;text-align:center}
+.chips3 b{display:block;font:800 clamp(20px,2.6vw,26px)/1.1 var(--f-display);color:var(--ct)}
+.chips3 span{display:block;font-size:13.5px;color:var(--mut);margin-top:6px}
+/* diagnóstico: Venn */
+.venn{width:100%;max-width:300px;height:auto;display:block;margin:0 auto 6px}
+.vc{fill:rgba(255,255,255,.04);stroke:#5A4A7E;stroke-width:2.5;transition:fill .3s,stroke .3s,opacity .3s}
+.vha.on{fill:rgba(143,123,240,.34);stroke:#8F7BF0}
+.vdo.on{fill:rgba(39,181,165,.32);stroke:#27B5A5}
+.vmop.on{fill:rgba(244,169,64,.32);stroke:#F4A940}
+.vmop.off{opacity:.25;stroke-dasharray:6 6}
+.vl{font:800 15px var(--f-display);fill:#DDD3EA}
+.vp{font:800 22px var(--f-display);fill:#6B5A8E;transition:fill .3s,font-size .3s}
+.vp.on{fill:#FFFFFF;font-size:34px}
+.result .msg{margin-top:6px}
+.route{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch}
+.rstep{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:18px;text-align:center}
+.rstep svg{width:58px;height:58px;display:block;margin:0 auto 8px}
+.rstep b{display:block;font:700 15.5px/1.25 var(--f-display);margin-bottom:6px}
+.rstep p{font-size:14.5px;color:var(--mut)}
+.rstep p b{display:inline;font:inherit;font-weight:800;color:var(--fg)}
+.rarrow{align-self:center;font:800 30px var(--f-display);color:var(--c)}
+.dxs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dx{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px 12px;text-align:center;display:grid;gap:6px;justify-items:center}
+.dx svg{width:56px;height:56px}
+.dx span{font-size:13px;color:var(--mut);line-height:1.3}
+.dx b{font:700 14px var(--f-data);color:var(--c)}
+.teen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tchk{display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px;background:var(--card);border-radius:14px;padding:10px 12px}
+.tchk .ok,.tchk .x{width:28px;height:28px;flex:0 0 28px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#1A1030}
+.tchk .ok{background:var(--teal)}.tchk .x{background:var(--coral)}
+.screen4{margin-top:14px;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px}
+.screen4 .lab{font:800 11.5px var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin-bottom:10px}
+.screen4 div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.screen4 span{display:block;text-align:center;font-size:12.5px;color:var(--mut);background:var(--soft);border-radius:12px;padding:10px 4px}
+.screen4 span b{display:block;font:800 16px var(--f-display);color:var(--fg);margin-bottom:2px}
+/* tratamiento */
+.base{grid-template-columns:auto minmax(0,1fr)!important}
+.habits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.habits div{background:#2D2050;border-radius:16px;padding:12px 8px;text-align:center}
+.habits svg{width:44px;height:44px;display:block;margin:0 auto 6px}
+.habits span{font:700 13px var(--f-body);color:#F4EEF8}
+.bnote{grid-column:1/-1;color:#DDD3EA;font-size:15px}
+.goal{text-align:center;justify-items:center}
+.goal .gi{font-size:32px;line-height:1}
+.rx{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.rx .rxi{width:64px;height:64px;border-radius:18px;background:color-mix(in srgb,var(--rxc) 16%,transparent);display:grid;place-items:center}
+.rx .rxi svg{width:42px;height:42px}
+.endo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.endo div{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px;text-align:center}
+.endo div.bad{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 12%,var(--card))}
+.endo b{display:block;font:700 16px/1.2 var(--f-display)}
+.endo span{display:block;font-size:13.5px;color:var(--mut);margin-top:4px}
+.earr{font:800 28px var(--f-display);color:var(--c)}
+@media (max-width:860px){
+  .bodymap{grid-template-columns:minmax(0,1fr)}
+  .figure{max-width:240px}
+  .route,.endo{grid-template-columns:minmax(0,1fr)}
+  .rarrow,.earr{transform:rotate(90deg);justify-self:center}
+  .habits{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .chips3,.dxs{grid-template-columns:minmax(0,1fr)}
+  .dx{grid-template-columns:auto minmax(0,1fr) auto;text-align:left;justify-items:start;align-items:center}
+  .dx svg{width:40px;height:40px}
+  .screen4 div{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .teen{grid-template-columns:minmax(0,1fr)}
+  .rx{grid-template-columns:minmax(0,1fr)}
+  .base{grid-template-columns:minmax(0,1fr)!important}
+  .lhfsh{grid-template-columns:minmax(0,1fr)}
+}
+
+/* =========================================================
+   VERSIÓN 2 · cuaderno de apuntes
+   ========================================================= */
+:root{
+  --ink:#2B2340; --paper:#FFFCF6;
+  --rose:#EC7FA9; --teal:#5DBFAE; --amber:#F2B65A; --violet:#A48BEB; --coral:#F28B74;
+  --f-display:"DM Serif Display",Georgia,serif;
+  --f-body:"Nunito","Segoe UI",system-ui,sans-serif;
+  --f-hand:"Caveat","Segoe Print","Comic Sans MS",cursive;
+  --grid:rgba(120,150,200,.13);
+}
+body{font-family:var(--f-body);color:var(--ink)}
+h1,h2,h3{letter-spacing:0;font-weight:400}
+.band{--line:#EADFD6;--card:#FFFFFF;--soft:#F6EEE6;--mut:#6E6479;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px}
+.band:not(.dark)::before{content:"";position:absolute;top:0;bottom:0;left:max(10px,calc(50% - 600px));width:2px;background:rgba(236,127,169,.35)}
+.band.dark{--bg:#2B2340;--fg:#FBF6FF;--mut:#C9BFD8;--line:#463B60;--card:#352B4E;--soft:#3E3459;
+  background-color:#2B2340;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px)}
+.c-violet{--ct:#6A50C9}.c-rose{--ct:#B9406F}.c-teal{--ct:#21806F}.c-amber{--ct:#9A630C}.c-coral{--ct:#BC4A30}
+
+/* navegación tipo separadores */
+nav.top{background:#FFF7EF;border-bottom:2px dashed #E7D6CA;gap:6px}
+nav.top a{color:var(--ink);font:800 13px var(--f-body);letter-spacing:0;border-radius:10px 10px 4px 4px;background:#fff;border:1.5px solid #EADFD6}
+nav.top a b{color:var(--rose);font-family:var(--f-hand);font-size:17px}
+nav.top a:hover{background:var(--rose);color:#fff}
+nav.top a:hover b{color:#fff}
+
+/* portada */
+.hero{background-color:#FFF4F0;
+  background-image:radial-gradient(circle at 88% 18%, rgba(236,127,169,.22) 0, transparent 40%),radial-gradient(circle at 4% 96%, rgba(93,191,174,.18) 0, transparent 38%),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:auto,auto,26px 26px,26px 26px}
+.hero .pill{background:rgba(236,127,169,.55)}
+.hero h1{color:var(--ink);font-family:var(--f-display);font-weight:400;letter-spacing:.01em;position:relative;display:inline-block}
+.hero h1::after{content:"";position:absolute;left:2%;right:4%;bottom:-6px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 16' preserveAspectRatio='none'%3E%3Cpath d='M3 10 C60 2 110 14 160 7 S250 3 297 9' fill='none' stroke='%23EC7FA9' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.hero .full{font:700 clamp(28px,3.6vw,40px)/1.05 var(--f-hand);color:var(--ct,#B9406F);color:#B9406F;max-width:20ch;margin-top:18px}
+.hero .was{color:#6E6479;border-color:#D9C9D3;background:#fff;font-family:var(--f-body);font-weight:700}
+.hero .lede{color:#4A4060}
+.hero .hand{font:600 22px/1.2 var(--f-hand);color:#6A50C9;margin-top:14px;transform:rotate(-1.5deg);display:inline-block}
+.hstat{background:#FFF7B8;border:0;border-radius:4px;box-shadow:0 8px 14px -8px rgba(43,35,64,.35);transform:rotate(-1.4deg);position:relative}
+.hstat:nth-child(2){background:#FFDDE8;transform:rotate(1.2deg)}
+.hstat:nth-child(3){background:#D9F3EC;transform:rotate(.8deg)}
+.hstat:nth-child(4){background:#E7E0FF;transform:rotate(-1deg)}
+.hstat::before{content:"";position:absolute;top:-9px;left:50%;width:62px;height:18px;margin-left:-31px;background:rgba(255,255,255,.65);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.hstat b{color:var(--ink);font-family:var(--f-display);font-weight:400}
+.hstat span{color:#4A4060}
+.ovary .bg{fill:#FFE3EC}
+
+/* encabezados de sección */
+.bignum{font:700 clamp(64px,9vw,104px)/1 var(--f-hand);color:var(--ct);-webkit-text-stroke:0;
+  width:1.55em;height:1.35em;display:grid;place-items:center;border:3px solid var(--c);
+  border-radius:58% 42% 55% 45% / 52% 60% 40% 48%;transform:rotate(-5deg)}
+.dark .bignum{color:var(--c)}
+.pill{background:color-mix(in srgb,var(--c,var(--rose)) 50%,transparent);color:var(--ink);border-radius:2px;
+  font:700 21px/1 var(--f-hand);letter-spacing:0;text-transform:none;padding:6px 16px 7px;transform:rotate(-2deg);
+  -webkit-mask:linear-gradient(90deg,transparent 0,#000 6px,#000 calc(100% - 6px),transparent 100%)}
+.dark .pill{color:#fff}
+.shead h2{font-size:clamp(32px,5vw,54px);display:inline;
+  background:linear-gradient(transparent 60%,color-mix(in srgb,var(--c) 42%,transparent) 60%,color-mix(in srgb,var(--c) 42%,transparent) 92%,transparent 92%);
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 6px}
+.shead h2 + .sub{margin-top:14px}
+.shead .sub{font-size:clamp(16px,1.8vw,18.5px)}
+.subhead{font:700 26px/1.1 var(--f-hand);letter-spacing:0;text-transform:none}
+.subhead::before{content:"✿";font-size:17px;color:var(--c)}
+.subhead::after{height:0;border-top:2px dashed var(--line);background:none}
+.hint{font:600 20px/1.1 var(--f-hand);color:var(--ct)}
+.hint::before{content:"☞";width:auto;height:auto;background:none;animation:none;flex:0 0 auto;font-family:var(--f-body);font-size:18px}
+.note{font-size:14px}
+.cite{font-family:var(--f-body)}
+
+/* tarjetas con cinta */
+.card,.comp,.mini,.rstep,.dx,.q,.bpan,.chips3 div,.rx,details.flip,.cbtn,.goal,.name div,.members li,.endo div,.screen4,.tchk{
+  border-radius:16px 20px 14px 22px}
+.comp,.rstep,.q,.chips3 div,.card{overflow:visible;position:relative;box-shadow:3px 4px 0 color-mix(in srgb,var(--c) 22%,transparent)}
+.comp::before,.rstep::before,.q::before{content:"";position:absolute;top:-11px;left:50%;width:84px;height:22px;margin-left:-42px;
+  background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--c) 55%,transparent) 0 6px,color-mix(in srgb,var(--c) 30%,transparent) 6px 12px);
+  transform:rotate(-3deg);opacity:.9}
+.trio .comp:nth-child(1){transform:rotate(-1deg)}
+.trio .comp:nth-child(3){transform:rotate(1deg)}
+.q:nth-child(odd)::before{transform:rotate(3deg)}
+.comp h3,.card h3,.bpan > div > b,.rx b,.rstep b,.endo b{font-family:var(--f-display);font-weight:400;font-size:1.22em}
+.comp.vis h3{font-size:24px}
+.name div:nth-child(odd){transform:rotate(-2deg)}
+.name div:nth-child(even){transform:rotate(1.5deg)}
+.name b{font-family:var(--f-display);font-weight:400}
+details.flip summary b,.cbtn b,.goal b,.q p.st,.lhfsh > b,.chips3 b,.days,.tc-h,.credits dd,.closing h2{font-family:var(--f-display)!important;font-weight:400!important}
+details.flip summary .ic,.bico{font-family:var(--f-hand);font-size:22px;font-weight:700}
+details.flip[open]{box-shadow:4px 5px 0 color-mix(in srgb,var(--c) 45%,transparent)}
+.steroid span{font-family:var(--f-body)}
+
+/* aviso como nota adhesiva */
+.alert{background:#FFF3A6;border-radius:3px;transform:rotate(-.8deg);box-shadow:0 14px 18px -12px rgba(43,35,64,.45);position:relative}
+.alert::before{content:"";position:absolute;top:-10px;left:28px;width:90px;height:20px;background:rgba(236,127,169,.55);transform:rotate(-4deg)}
+.alert p{font-family:var(--f-body)}
+.lhfsh{border-style:dashed;border-radius:6px 18px 6px 18px}
+.weight{border-radius:6px 18px}
+
+/* notas a mano del equipo */
+.memo{font:600 22px/1.2 var(--f-hand);color:#6A50C9;margin-top:18px;display:flex;gap:10px;align-items:flex-start;max-width:46ch}
+.memo::before{content:"";flex:0 0 34px;height:28px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cpath d='M3 22 C10 8 22 4 34 9 M34 9 l-7 -5 M34 9 l-6 6' fill='none' stroke='%23A48BEB' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/contain;transform:scaleY(-1)}
+.dark .memo{color:#F8C7DA}
+.dark .memo::before{filter:brightness(1.6)}
+.memo.r{margin-left:auto;transform:rotate(-1deg)}
+
+/* botones */
+.seg button{border-radius:12px;font-family:var(--f-body);font-weight:800;border-width:2px}
+.seg button[aria-pressed="true"]{color:var(--ink);box-shadow:2px 3px 0 color-mix(in srgb,var(--c) 45%,#000 10%)}
+.goal[aria-pressed="true"],.tab[aria-pressed="true"]{color:var(--ink);box-shadow:3px 4px 0 color-mix(in srgb,var(--c) 60%,#000 10%)}
+.cbtn .box{border-radius:5px 8px 6px 7px}
+.result{background:#221B35;border:2px dashed #554973}
+.bhot{border-color:#fff;font-family:var(--f-hand);font-size:20px;font-weight:700}
+.figure{background:#fff;padding:14px 14px 40px;box-shadow:0 12px 24px -14px rgba(43,35,64,.45);transform:rotate(-1.5deg);border-radius:3px}
+.figure::after{content:"nuestra paciente modelo";position:absolute;left:0;right:0;bottom:8px;text-align:center;font:600 21px var(--f-hand);color:#6E6479}
+.figure .bhot{margin:-17px 0 0 -17px}
+.base{background:#352B4E;border-radius:18px 24px 16px 26px}
+.base .ring{font-family:var(--f-hand);font-size:19px;line-height:.95;border-style:dashed}
+.habits div{background:#3E3459}
+.endo div.bad{transform:rotate(1deg)}
+.q button{border-radius:10px;font-family:var(--f-body)}
+.qscore{font-family:var(--f-hand);font-size:24px;color:#F8C7DA}
+
+/* cierre y créditos */
+.closing h2{color:#FBF6FF}
+.closing h2 em{font-family:var(--f-hand);font-size:1.15em;color:var(--rose)}
+.credits dt{font:700 20px var(--f-hand);letter-spacing:0;text-transform:none}
+.members li{border-width:2px;box-shadow:2px 3px 0 color-mix(in srgb,var(--violet) 25%,transparent)}
+.members li span{background:#E7E0FF;color:#6A50C9;font-family:var(--f-hand);font-size:17px;font-weight:700}
+.members li:nth-child(2) span{background:#FFDDE8;color:#B9406F}
+.members li:nth-child(3) span{background:#D9F3EC;color:#21806F}
+.members li:nth-child(4) span{background:#FFF0CF;color:#9A630C}
+.members li:nth-child(5) span{background:#FFE1D9;color:#BC4A30}
+.sign{font:600 30px/1.1 var(--f-hand);color:#B9406F;margin-top:6px;transform:rotate(-2deg);display:inline-block}
+.refs li .org{display:inline-block;margin-left:8px;text-indent:0;font:800 10.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:99px;vertical-align:1px}
+.org.mx{background:#D9F3EC;color:#21806F}.org.us{background:#E7E0FF;color:#6A50C9}.org.int{background:#F6EEE6;color:#6E6479}
+.reflegend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:13px;color:var(--mut)}
+footer{background:#2B2340;font-family:var(--f-hand);font-size:21px;color:#C9BFD8}
+
+@media (max-width:860px){
+  .band:not(.dark)::before{display:none}
+  .bignum{font-size:64px}
+  .memo.r{margin-left:0}
+  .figure{max-width:260px}
+}
+@media (max-width:560px){
+  .trio .comp,.name div,.alert,.hstat,.figure{transform:none!important}
+  .subhead{font-size:23px}
+  .shead h2{font-size:30px}
+  .memo{font-size:20px}
+}
+.hero .hand{display:block;width:max-content;max-width:100%;margin-bottom:4px}
+.shead > div > .pill{display:table;margin-bottom:14px}
+.memo{font-size:24px}
+.cite{white-space:normal}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Secciones">
+  <a href="#inicio">Inicio</a>
+  <a href="#definicion"><b>01</b>Definición</a>
+  <a href="#fisiopatologia"><b>02</b>Fisiopatología</a>
+  <a href="#signos"><b>03</b>Signos y síntomas</a>
+  <a href="#diagnostico"><b>04</b>Diagnóstico</a>
+  <a href="#tratamiento"><b>05</b>Tratamiento</a>
+  <a href="#quiz">Mito o realidad</a>
+  <a href="#creditos">Elaborado por</a>
+  <a href="Infografia-SMPO-v2.pdf">PDF</a>
+</nav>
+
+<!-- ================= PORTADA ================= -->
+<header class="band hero" id="inicio">
+  <div class="w">
+    <div>
+      <span class="pill">Infografía · Equipo 7 · Grupo 5-4</span><br><span class="hand">nuestros apuntes de endocrinología ✎</span>
+      <h1>SMPO</h1>
+      <p class="full">Síndrome metabólico poliendocrino ovárico</p>
+      <span class="was">antes llamado SOP · síndrome de ovario poliquístico</span>
+      <p class="lede">Hicimos estos apuntes para entender el SMPO completo. No es solo un problema de los ovarios: une hormonas, metabolismo y reproducción, y por eso en 2026 cambió de nombre.</p>
+      <a class="cta" href="#definicion">EMPEZAR A LEER <span aria-hidden="true">↓</span></a>
+    </div>
+    <svg class="ovary" viewBox="0 0 320 320" role="img" aria-label="Ilustración de un ovario con muchos folículos pequeños en la periferia">
+      <g class="floaty"><polygon points="262,26 284,39 284,65 262,78 240,65 240,39" fill="none" stroke="#F4A940" stroke-width="4"/>
+        <text x="262" y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="13" fill="#F4A940">LH</text></g>
+      <g class="floaty d2"><polygon points="44,40 66,53 66,79 44,92 22,79 22,53" fill="none" stroke="#27B5A5" stroke-width="4"/>
+        <text x="44" y="71" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="12" fill="#27B5A5">INS</text></g>
+      <g class="floaty d3"><polygon points="270,236 292,249 292,275 270,288 248,275 248,249" fill="none" stroke="#8F7BF0" stroke-width="4"/>
+        <text x="270" y="267" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="14" fill="#8F7BF0">T</text></g>
+      <path d="M44 150c-30-6-40 22-20 34" fill="none" stroke="#F06A9B" stroke-width="7" stroke-linecap="round" opacity=".5"/>
+      <ellipse cx="160" cy="168" rx="112" ry="84" fill="#F06A9B"/>
+      <ellipse cx="160" cy="168" rx="92" ry="66" fill="#F99BBE"/>
+      <ellipse cx="160" cy="170" rx="46" ry="30" fill="#E35B8F" opacity=".55"/>
+      <g fill="#1A1030" stroke="#FFE3EE" stroke-width="3">
+        <circle class="fol" cx="88" cy="128" r="13"/><circle class="fol" cx="116" cy="108" r="12" style="animation-delay:.3s"/>
+        <circle class="fol" cx="148" cy="100" r="13" style="animation-delay:.6s"/><circle class="fol" cx="182" cy="100" r="12" style="animation-delay:.9s"/>
+        <circle class="fol" cx="214" cy="110" r="13" style="animation-delay:1.2s"/><circle class="fol" cx="238" cy="134" r="12" style="animation-delay:1.5s"/>
+        <circle class="fol" cx="246" cy="168" r="13" style="animation-delay:1.8s"/><circle class="fol" cx="236" cy="202" r="12" style="animation-delay:2.1s"/>
+        <circle class="fol" cx="210" cy="226" r="13" style="animation-delay:2.4s"/><circle class="fol" cx="176" cy="236" r="12" style="animation-delay:2.7s"/>
+        <circle class="fol" cx="142" cy="236" r="13" style="animation-delay:3s"/><circle class="fol" cx="108" cy="224" r="12" style="animation-delay:.2s"/>
+        <circle class="fol" cx="84" cy="200" r="13" style="animation-delay:.5s"/><circle class="fol" cx="74" cy="164" r="12" style="animation-delay:.8s"/>
+      </g>
+    </svg>
+  </div>
+  <div class="w hstats">
+    <div class="hstat"><b>10–13 %</b><span>de las mujeres en edad reproductiva lo tienen</span></div>
+    <div class="hstat"><b>hasta 70 %</b><span>no sabe que lo tiene</span></div>
+    <div class="hstat"><b>2 de 3</b><span>criterios de Rotterdam para diagnosticarlo en adultas</span></div>
+    <div class="hstat"><b>2026</b><span>año en que se adoptó el nombre SMPO</span></div>
+  </div>
+</header>
+
+<!-- ================= 01 DEFINICIÓN ================= -->
+<section class="band c-violet" id="definicion">
+  <div class="w">
+    <div class="shead"><span class="bignum" aria-hidden="true">01</span>
+      <div><span class="pill">Definición</span><h2>¿Qué es el SMPO?</h2>
+      <p class="sub">Un trastorno endocrino-metabólico y reproductivo, frecuente y multifactorial <span class="cite">(Eunice Kennedy Shriver National Institute of Child Health and Human Development [NICHD], 2024; Teede et al., 2023b)</span>.</p></div></div>
+
+    <div class="trio">
+      <div class="comp vis"><svg class="art" viewBox="0 0 200 120" aria-hidden="true">
+          <polygon points="100,14 140,37 140,83 100,106 60,83 60,37" fill="#EEE9FF" stroke="#5B45C4" stroke-width="5"/>
+          <text x="100" y="72" text-anchor="middle" font-family="Unbounded,Arial Black,sans-serif" font-weight="800" font-size="30" fill="#5B45C4">T</text>
+          <path d="M150 40l14-10M152 60h18M150 80l14 10M50 40l-14-10M48 60H30M50 80l-14 10" stroke="#8F7BF0" stroke-width="5" stroke-linecap="round"/></svg>
+        <h3>Endocrino</h3><p>Exceso de andrógenos <span class="mut">→ hirsutismo, acné, alopecia</span></p></div>
+      <div class="comp vis"><svg class="art" viewBox="0 0 200 120" aria-hidden="true">
+          <ellipse cx="100" cy="62" rx="70" ry="44" fill="#FDE7EF" stroke="#B8336A" stroke-width="5"/>
+          <g fill="#fff" stroke="#B8336A" stroke-width="4"><circle cx="62" cy="52" r="10"/><circle cx="84" cy="36" r="9"/><circle cx="112" cy="34" r="10"/><circle cx="138" cy="46" r="9"/><circle cx="146" cy="72" r="10"/><circle cx="124" cy="90" r="9"/><circle cx="94" cy="92" r="10"/><circle cx="66" cy="80" r="9"/></g></svg>
+        <h3>Reproductivo</h3><p>Ovula poco o nada <span class="mut">→ ciclos irregulares</span></p></div>
+      <div class="comp vis"><svg class="art" viewBox="0 0 200 120" aria-hidden="true">
+          <path d="M100 10c22 30 36 48 36 66a36 36 0 0 1-72 0c0-18 14-36 36-66z" fill="#DDF5F1" stroke="#0D7A6E" stroke-width="5"/>
+          <path d="M84 80a16 16 0 0 0 16 16" fill="none" stroke="#0D7A6E" stroke-width="5" stroke-linecap="round"/>
+          <path d="M150 96V60M164 96V44M178 96V72" stroke="#27B5A5" stroke-width="9" stroke-linecap="round"/></svg>
+        <h3>Metabólico</h3><p>Resistencia a la insulina <span class="mut">→ glucosa y lípidos</span></p></div>
+    </div>
+
+    <div class="blk grid2">
+      <div>
+        <div class="subhead">Tres rasgos que se combinan</div>
+        <div style="display:grid;gap:12px">
+          <details class="flip" open><summary><span class="ic">HA</span><span><b>Hiperandrogenismo</b><small>clínico o en sangre</small></span><span class="plus">+</span></summary>
+            <div class="body"><p>Hirsutismo, acné, alopecia o testosterona elevada. No todas tienen signos en la piel.</p></div></details>
+          <details class="flip"><summary><span class="ic">DO</span><span><b>Disfunción ovulatoria</b><small>oligo o anovulación</small></span><span class="plus">+</span></summary>
+            <div class="body"><p>Ciclos irregulares o ausentes. Dificulta el embarazo, pero <b>no es infertilidad permanente</b>.</p></div></details>
+          <details class="flip"><summary><span class="ic">MOP</span><span><b>Morfología poliquística</b><small>en el ultrasonido</small></span><span class="plus">+</span></summary>
+            <div class="body"><p>Muchos folículos pequeños: no son quistes, son <b>folículos detenidos</b>. Puede faltar.</p></div></details>
+        </div>
+      </div>
+      <div>
+        <div class="subhead">El nombre nuevo, letra por letra</div>
+        <div class="name">
+          <div><b>S</b><span>Síndrome</span></div>
+          <div><b>M</b><span>Metabólico</span></div>
+          <div><b>P</b><span>Poliendocrino</span></div>
+          <div><b>O</b><span>Ovárico</span></div>
+        </div>
+        <p class="note">Adoptado en 2026: «poliquístico» confundía y ocultaba lo metabólico <span class="cite">(Teede et al., 2026)</span>.</p>
+      </div>
+    </div>
+
+    <div class="blk alert c-violet">
+      <svg class="usg" viewBox="0 0 120 90" aria-hidden="true"><path d="M10 80 L60 10 L110 80 Z" fill="#1A1030"/><g fill="none" stroke="#B7ACC9" stroke-width="3"><circle cx="48" cy="58" r="6"/><circle cx="62" cy="50" r="5"/><circle cx="74" cy="60" r="6"/><circle cx="58" cy="68" r="5"/></g><path d="M20 20 L100 74" stroke="#FF7A5C" stroke-width="7" stroke-linecap="round"/></svg>
+      <p>El ultrasonido <b>solo, no diagnostica</b>: el SMPO es clínico y hormonal <span class="cite">(Secretaría de Salud, 2010; Teede et al., 2023b)</span>.</p>
+    </div>
+    <p class="memo">Al principio pensábamos que eran quistes de verdad. En realidad son folículos que no terminaron de madurar.</p>
+  </div>
+</section>
+
+<!-- ================= 02 FISIOPATOLOGÍA ================= -->
+<section class="band dark c-rose" id="fisiopatologia">
+  <div class="w">
+    <div class="shead"><span class="bignum" aria-hidden="true">02</span>
+      <div><span class="pill">Fisiopatología</span><h2>Un círculo vicioso</h2>
+      <p class="sub">Cerebro, ovario y metabolismo se alteran entre sí.</p></div></div>
+
+    <div class="cycle">
+      <p class="hint">Avanza paso a paso o toca un recuadro</p>
+      <div class="seg" id="fseg">
+        <button type="button" data-s="0" aria-pressed="true">Todo</button>
+        <button type="button" data-s="1" aria-pressed="false">1 · Cerebro</button>
+        <button type="button" data-s="2" aria-pressed="false">2 · Teca</button>
+        <button type="button" data-s="3" aria-pressed="false">3 · Insulina</button>
+        <button type="button" data-s="4" aria-pressed="false">4 · Hígado</button>
+        <button type="button" data-s="5" aria-pressed="false">5 · Folículo</button>
+        <button type="button" data-s="6" aria-pressed="false">6 · Se refuerza</button>
+      </div>
+      <div class="scroll">
+        <svg id="fsvg" viewBox="0 0 900 590" role="img" aria-label="Esquema de la fisiopatología del SMPO">
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6B5A8E"/></marker>
+            <marker id="ahon" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F06A9B"/></marker>
+          </defs>
+          <path class="arr" data-a="1" d="M155 124 C155 185 250 228 321 236" marker-end="url(#ah)"/>
+          <path class="arr" data-a="3" d="M700 124 C690 185 640 222 579 234" marker-end="url(#ah)"/>
+          <path class="arr" data-a="4" d="M790 124 L790 196" marker-end="url(#ah)"/>
+          <path class="arr" data-a="2" d="M450 292 L450 356" marker-end="url(#ah)"/>
+          <path class="arr" data-a="4" d="M745 282 C745 365 660 402 579 404" marker-end="url(#ah)"/>
+          <path class="arr" data-a="5" d="M323 404 L284 404" marker-end="url(#ah)"/>
+          <path class="arr" data-a="5" d="M155 448 L155 498" marker-end="url(#ah)"/>
+          <path class="arr dash" data-a="6" d="M335 360 C292 330 300 170 284 126" marker-end="url(#ah)"/>
+          <path class="arr dash" data-a="6" d="M579 432 C892 450 892 190 864 126" marker-end="url(#ah)"/>
+          <text class="alab" data-a="1" x="196" y="192">LH ↑</text>
+          <text class="alab" data-a="3" x="612" y="172">insulina ↑</text>
+          <text class="alab" data-a="4" x="800" y="166">insulina ↑</text>
+          <text class="alab" data-a="2" x="462" y="330">andrógenos</text>
+          <text class="alab" data-a="4" x="640" y="352">↓ SHBG</text>
+          <text class="alab" data-a="5" x="160" y="478">sin dominante</text>
+          <text class="alab" data-a="6" x="216" y="300">↑ pulsos GnRH</text>
+          <text class="alab" data-a="6" x="612" y="478">grasa visceral · ↑ RI</text>
+
+          <g class="node" data-n="1" tabindex="0" role="button" aria-label="Eje neuroendocrino">
+            <rect x="30" y="30" width="250" height="94" rx="18"/>
+            <text x="50" y="62">Hipotálamo · hipófisis</text>
+            <text class="s" x="50" y="86">↑ pulsos de GnRH</text>
+            <text class="s" x="50" y="106">↑ LH · FSH insuficiente</text></g>
+          <g class="node" data-n="3" tabindex="0" role="button" aria-label="Resistencia a la insulina">
+            <rect x="620" y="30" width="250" height="94" rx="18"/>
+            <text x="640" y="62">Resistencia a la insulina</text>
+            <text class="s" x="640" y="86">el páncreas compensa:</text>
+            <text class="s" x="640" y="106">hiperinsulinemia</text></g>
+          <g class="node" data-n="2" tabindex="0" role="button" aria-label="Ovario, células de la teca">
+            <rect x="325" y="190" width="250" height="102" rx="18"/>
+            <text x="345" y="222">Ovario · teca</text>
+            <text class="s" x="345" y="246">LH + insulina</text>
+            <text class="s" x="345" y="266">StAR y CYP17</text>
+            <text class="s" x="345" y="284">→ más andrógenos</text></g>
+          <g class="node" data-n="4" tabindex="0" role="button" aria-label="Hígado y SHBG">
+            <rect x="620" y="200" width="230" height="82" rx="18"/>
+            <text x="640" y="232">Hígado</text>
+            <text class="s" x="640" y="256">↓ SHBG</text></g>
+          <g class="node" data-n="5" tabindex="0" role="button" aria-label="Andrógenos libres elevados">
+            <rect x="325" y="360" width="250" height="88" rx="18"/>
+            <text x="345" y="392">↑ Andrógenos libres</text>
+            <text class="s" x="345" y="416">más producción,</text>
+            <text class="s" x="345" y="434">menos unión a SHBG</text></g>
+          <g class="node" data-n="6" tabindex="0" role="button" aria-label="Folículo detenido">
+            <rect x="30" y="360" width="250" height="88" rx="18"/>
+            <text x="50" y="392">Folículo detenido</text>
+            <text class="s" x="50" y="416">muchos pequeños,</text>
+            <text class="s" x="50" y="434">ninguno domina</text></g>
+          <g class="node" data-n="7" tabindex="0" role="button" aria-label="Oligoovulación o anovulación">
+            <rect x="30" y="500" width="250" height="70" rx="18"/>
+            <text x="50" y="530">Oligo / anovulación</text>
+            <text class="s" x="50" y="552">ciclos irregulares</text></g>
+
+          <!-- íconos de cada órgano -->
+          <g class="badge" transform="translate(248 100)"><circle r="26"/><path d="M-14 4h6l4-12 6 20 4-10h8" stroke-width="3.4"/></g>
+          <g class="badge" transform="translate(840 100)"><circle r="26"/><path d="M0-15c8 11 12 17 12 22a12 12 0 0 1-24 0c0-5 4-11 12-22z" stroke-width="3.4"/></g>
+          <g class="badge" transform="translate(533 248)"><circle r="26"/><ellipse rx="15" ry="10" stroke-width="3.2"/><circle cx="-6" cy="-2" r="3" class="dot"/><circle cx="4" cy="-4" r="3" class="dot"/><circle cx="6" cy="4" r="3" class="dot"/></g>
+          <g class="badge" transform="translate(808 241)"><circle r="26"/><path d="M-15 0c0-8 9-11 21-8 8 2 8 8 2 12-7 5-17 8-21 4-2-2-2-5-2-8z" stroke-width="3.2"/></g>
+          <g class="badge" transform="translate(533 404)"><circle r="26"/><polygon points="0,-14 12,-7 12,7 0,14 -12,7 -12,-7" stroke-width="3.2"/><text y="5" text-anchor="middle" class="bt">T</text></g>
+          <g class="badge" transform="translate(238 404)"><circle r="26"/><g stroke-width="2.6"><circle cx="-8" cy="-6" r="5"/><circle cx="6" cy="-8" r="4.5"/><circle cx="9" cy="5" r="5"/><circle cx="-5" cy="8" r="4.5"/></g></g>
+          <g class="badge" transform="translate(238 535)"><circle r="22"/><rect x="-11" y="-10" width="22" height="20" rx="3" stroke-width="3"/><path d="M-5-4l10 10M5-4l-10 10" stroke-width="3"/></g>
+        </svg>
+      </div>
+
+      <div class="fpanel" aria-live="polite">
+        <div class="fstep on" data-f="0"><h3>La visión completa</h3><p>Más LH + más insulina + menos SHBG = <b>exceso de andrógenos libres</b>, que detiene al folículo y vuelve a alimentar el ciclo <span class="cite">(Rosenfield &amp; Ehrmann, 2016)</span>.</p></div>
+        <div class="fstep" data-f="1"><h3>1 · Cerebro</h3><p>Pulsos de GnRH más rápidos → <b>más LH</b>; la FSH no alcanza para madurar al folículo <span class="cite">(Rosenfield &amp; Ehrmann, 2016)</span>.</p></div>
+        <div class="fstep" data-f="2"><h3>2 · Células de la teca</h3><p>La LH activa StAR y CYP17: el colesterol se vuelve andrógeno <span class="cite">(Wang et al., 2023)</span>.</p>
+          <div class="steroid"><span>Colesterol</span><i>StAR →</i><span>Pregnenolona</span><i>CYP17 →</i><span>DHEA</span><i>3β-HSD →</i><span>Androstenediona</span><i>17β-HSD →</i><span>Testosterona</span></div></div>
+        <div class="fstep" data-f="3"><h3>3 · Insulina</h3><p>Resistencia a la insulina → <b>hiperinsulinemia</b>, que potencia a la LH en la teca. También ocurre sin obesidad <span class="cite">(Rosenfield &amp; Ehrmann, 2016)</span>.</p></div>
+        <div class="fstep" data-f="4"><h3>4 · Hígado</h3><p>La insulina baja la <b>SHBG</b> → sube la fracción libre, la activa <span class="cite">(Wang et al., 2023)</span>.</p></div>
+        <div class="fstep" data-f="5"><h3>5 · Folículo</h3><p>Muchos folículos pequeños, <b>ninguno dominante</b> → oligo o anovulación. Los «quistes» son estos folículos <span class="cite">(Rosenfield &amp; Ehrmann, 2016)</span>.</p></div>
+        <div class="fstep" data-f="6"><h3>6 · Se refuerza</h3><p>Los andrógenos quitan el freno de la progesterona (más LH) y suman grasa visceral (más resistencia a la insulina) <span class="cite">(Rosenfield &amp; Ehrmann, 2016)</span>.</p></div>
+      </div>
+    </div>
+
+    <p class="memo r">Para estudiarlo nos sirvió verlo como un círculo: cualquier punto empeora a los demás.</p>
+
+    <div class="blk grid2">
+      <div>
+        <div class="subhead">Ovario: normal frente a SMPO</div>
+        <div class="seg" id="ovseg">
+          <button type="button" data-o="0" aria-pressed="true">Ciclo ovulatorio</button>
+          <button type="button" data-o="1" aria-pressed="false">En el SMPO</button>
+        </div>
+        <div class="ovwrap">
+          <svg class="ov" id="ovsvg" viewBox="0 0 420 260" role="img" aria-label="Ovario con folículo dominante comparado con ovario con muchos folículos pequeños">
+            <ellipse cx="210" cy="130" rx="190" ry="112" fill="#3A2A5C"/>
+            <ellipse cx="210" cy="130" rx="170" ry="96" fill="#4A3570"/>
+            <g class="stage normal">
+              <circle cx="250" cy="124" r="52" fill="#F06A9B" stroke="#FFD3E3" stroke-width="4"/>
+              <circle cx="262" cy="110" r="9" fill="#FFD3E3"/>
+              <text x="250" y="190" text-anchor="middle" fill="#FFD3E3" font-family="Manrope,sans-serif" font-weight="800" font-size="13">folículo dominante</text>
+              <circle cx="120" cy="96" r="12" fill="#1A1030" stroke="#B7ACC9" stroke-width="2.5"/>
+              <circle cx="132" cy="160" r="10" fill="#1A1030" stroke="#B7ACC9" stroke-width="2.5"/>
+              <circle cx="168" cy="190" r="9" fill="#1A1030" stroke="#B7ACC9" stroke-width="2.5"/>
+            </g>
+            <g class="stage smpo" fill="#1A1030" stroke="#F4A940" stroke-width="2.5">
+              <circle cx="78" cy="118" r="13"/><circle cx="96" cy="80" r="12"/><circle cx="132" cy="56" r="13"/><circle cx="172" cy="44" r="12"/>
+              <circle cx="214" cy="42" r="13"/><circle cx="256" cy="46" r="12"/><circle cx="296" cy="60" r="13"/><circle cx="330" cy="86" r="12"/>
+              <circle cx="346" cy="124" r="13"/><circle cx="336" cy="164" r="12"/><circle cx="306" cy="196" r="13"/><circle cx="264" cy="214" r="12"/>
+              <circle cx="220" cy="220" r="13"/><circle cx="176" cy="216" r="12"/><circle cx="134" cy="202" r="13"/><circle cx="98" cy="176" r="12"/>
+              <ellipse cx="214" cy="132" rx="78" ry="44" fill="#5D4590" stroke="none"/>
+              <text x="214" y="128" text-anchor="middle" fill="#F4EEF8" stroke="none" font-family="Manrope,sans-serif" font-weight="800" font-size="13">estroma aumentado</text>
+              <text x="214" y="148" text-anchor="middle" fill="#F4A940" stroke="none" font-family="Manrope,sans-serif" font-weight="700" font-size="12">ningún folículo domina</text>
+            </g>
+          </svg>
+        </div>
+        <p class="ovtxt on" data-o="0">La FSH elige <b>un folículo dominante</b> que ovula.</p>
+        <p class="ovtxt" data-o="1">Muchos folículos se detienen y <b>ninguno ovula</b>.</p>
+      </div>
+      <div>
+        <div class="subhead">Dos células, un folículo</div>
+        <svg class="twocell" viewBox="0 0 440 250" role="img" aria-label="Teoría de las dos células: la teca produce andrógenos con la LH y la granulosa los convierte en estrógenos con la FSH">
+          <rect x="10" y="40" width="190" height="150" rx="22" fill="#2D2050" stroke="#F4A940" stroke-width="3"/>
+          <rect x="240" y="40" width="190" height="150" rx="22" fill="#2D2050" stroke="#27B5A5" stroke-width="3"/>
+          <text x="105" y="28" text-anchor="middle" class="tc-t" fill="#F4A940">TECA</text>
+          <text x="335" y="28" text-anchor="middle" class="tc-t" fill="#27B5A5">GRANULOSA</text>
+          <text x="105" y="88" text-anchor="middle" class="tc-h">LH</text>
+          <text x="105" y="118" text-anchor="middle" class="tc-s">colesterol</text>
+          <text x="105" y="150" text-anchor="middle" class="tc-b" fill="#F4A940">andrógenos</text>
+          <text x="335" y="88" text-anchor="middle" class="tc-h">FSH</text>
+          <text x="335" y="118" text-anchor="middle" class="tc-s">aromatasa</text>
+          <text x="335" y="150" text-anchor="middle" class="tc-b" fill="#27B5A5">estrógenos</text>
+          <path d="M175 145 H262" stroke="#F06A9B" stroke-width="5" marker-end="url(#ahon)"/>
+          <text x="220" y="232" text-anchor="middle" class="tc-s" fill="#F06A9B">si la FSH no alcanza, sobran andrógenos</text>
+        </svg>
+        <div class="lhfsh">
+          <b>LH/FSH ↑</b>
+          <p>Puede verse, pero <b>no es necesaria ni suficiente</b> para el diagnóstico <span class="cite">(Teede et al., 2023c)</span>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 SIGNOS Y SÍNTOMAS ================= -->
+<section class="band c-teal" id="signos">
+  <div class="w">
+    <div class="shead"><span class="bignum" aria-hidden="true">03</span>
+      <div><span class="pill">Signos y síntomas</span><h2>¿Dónde se nota?</h2>
+      <p class="sub">No todas las manifestaciones aparecen en todas las pacientes.</p></div></div>
+
+    <div class="bodymap">
+      <div class="figure">
+        <svg viewBox="0 0 300 520" role="img" aria-label="Figura de una mujer con puntos que señalan las manifestaciones del SMPO">
+          <path d="M98 154 C78 172 70 232 64 300" stroke="#F2C9B0" stroke-width="22" stroke-linecap="round" fill="none"/>
+          <path d="M202 154 C222 172 230 232 236 300" stroke="#F2C9B0" stroke-width="22" stroke-linecap="round" fill="none"/>
+          <path d="M104 338 L196 338 L206 502 L162 502 L150 392 L138 502 L94 502 Z" fill="#4A3570"/>
+          <path d="M96 150 C120 138 180 138 204 150 L214 262 C208 300 200 322 196 342 L104 342 C100 322 92 300 86 262 Z" fill="#8F7BF0"/>
+          <rect x="137" y="122" width="26" height="30" rx="8" fill="#F2C9B0"/>
+          <ellipse cx="150" cy="86" rx="36" ry="44" fill="#F2C9B0"/>
+          <path d="M112 84 C108 36 192 36 188 84 C196 70 196 40 176 30 C160 20 132 22 120 32 C104 44 104 70 112 84Z" fill="#3A2A5C"/>
+          <ellipse cx="150" cy="40" rx="14" ry="7" fill="#F2C9B0" opacity=".9"/>
+          <circle cx="136" cy="86" r="3.5" fill="#1A1030"/><circle cx="164" cy="86" r="3.5" fill="#1A1030"/>
+          <path d="M140 108 Q150 114 160 108" stroke="#B8336A" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <g fill="#C2452A" opacity=".7"><circle cx="126" cy="98" r="2.6"/><circle cx="131" cy="104" r="2.2"/><circle cx="122" cy="104" r="2"/></g>
+          <g stroke="#3A2A5C" stroke-width="1.6" stroke-linecap="round"><path d="M144 118v5M150 119v5M156 118v5M147 126v4M153 126v4"/></g>
+          <path d="M126 150 Q150 160 174 150" stroke="#5D4590" stroke-width="5" fill="none" opacity=".6"/>
+          <g stroke="#FFFFFF" stroke-width="3.2" fill="none" stroke-linecap="round">
+            <path d="M136 290 C136 312 144 326 150 330 C156 326 164 312 164 290 C156 284 144 284 136 290Z"/>
+            <path d="M136 292 C126 286 120 290 116 296M164 292 C174 286 180 290 184 296"/>
+          </g>
+          <ellipse cx="112" cy="300" rx="8" ry="6" fill="#FFD3E3"/><ellipse cx="188" cy="300" rx="8" ry="6" fill="#FFD3E3"/>
+        </svg>
+        <button type="button" class="bhot g-ha" data-b="1" style="left:50%;top:7.5%" aria-label="Coronilla: alopecia">1</button>
+        <button type="button" class="bhot g-ha" data-b="2" style="left:38%;top:19%" aria-label="Cara: acné">2</button>
+        <button type="button" class="bhot g-ha" data-b="3" style="left:60%;top:24%" aria-label="Mentón y labio: hirsutismo">3</button>
+        <button type="button" class="bhot g-me" data-b="4" style="left:70%;top:31%" aria-label="Cuello y axilas: acantosis nigricans">4</button>
+        <button type="button" class="bhot g-me" data-b="5" style="left:50%;top:49%" aria-label="Abdomen: alteraciones metabólicas">5</button>
+        <button type="button" class="bhot g-mn" data-b="6" style="left:31%;top:57.5%" aria-label="Ovario: ciclos irregulares">6</button>
+        <button type="button" class="bhot g-re" data-b="7" style="left:61%;top:64%" aria-label="Útero: dificultad para embarazarse">7</button>
+      </div>
+      <div>
+        <div class="legend">
+          <span><i style="background:#8F7BF0"></i>Hiperandrogenismo</span>
+          <span><i style="background:#F4A940"></i>Metabólicas</span>
+          <span><i style="background:#27B5A5"></i>Menstruales</span>
+          <span><i style="background:#F06A9B"></i>Reproductivas</span>
+        </div>
+        <p class="hint">Toca un número de la figura</p>
+        <div class="bpanels" aria-live="polite">
+          <div class="bpan on" data-b="0"><span class="bico" style="--bc:#27B5A5">?</span><div><b>Elige un punto</b><p>Cada número muestra una manifestación.</p></div></div>
+          <div class="bpan" data-b="1"><span class="bico" style="--bc:#8F7BF0">1</span><div><b>Alopecia de patrón femenino</b><p>Pérdida difusa en la coronilla; la línea frontal se conserva (escalas de Ludwig u Olsen).</p></div></div>
+          <div class="bpan" data-b="2"><span class="bico" style="--bc:#8F7BF0">2</span><div><b>Acné</b><p>Los andrógenos estimulan la glándula sebácea. Solo, predice poco el exceso en sangre.</p></div></div>
+          <div class="bpan" data-b="3"><span class="bico" style="--bc:#8F7BF0">3</span><div><b>Hirsutismo</b><p>Vello terminal en labio, mentón, tórax y abdomen. Ferriman-Gallwey ≥4–6 según el origen étnico <span class="cite">(Teede et al., 2023c)</span>.</p></div></div>
+          <div class="bpan" data-b="4"><span class="bico" style="--bc:#F4A940">4</span><div><b>Acantosis nigricans</b><p>Placas oscuras y aterciopeladas en cuello, axilas e ingles: marcador de resistencia a la insulina.</p></div></div>
+          <div class="bpan" data-b="5"><span class="bico" style="--bc:#F4A940">5</span><div><b>Metabólicas</b><p>Resistencia a la insulina (también sin obesidad), triglicéridos altos, HDL bajo y más riesgo de diabetes tipo 2 <span class="cite">(American College of Obstetricians and Gynecologists [ACOG], 2018; Teede et al., 2023c)</span>.</p></div></div>
+          <div class="bpan" data-b="6"><span class="bico" style="--bc:#27B5A5">6</span><div><b>Menstruales y ovulatorias</b><p>Oligomenorrea, amenorrea o ciclos irregulares; puede haber ovulación infrecuente aun con ciclos regulares.</p></div></div>
+          <div class="bpan" data-b="7"><span class="bico" style="--bc:#F06A9B">7</span><div><b>Reproductivas</b><p>Dificultad para embarazarse por anovulación. <b>No es esterilidad</b>: hay tratamientos para ovular <span class="cite">(WHO, 2026)</span>.</p></div></div>
+        </div>
+        <div class="weight">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><rect x="6" y="14" width="48" height="40" rx="10" fill="none" stroke="#0D7A6E" stroke-width="4"/><path d="M20 30a10 10 0 0 1 20 0" fill="none" stroke="#0D7A6E" stroke-width="4"/><path d="M30 30l6-6" stroke="#FF7A5C" stroke-width="4" stroke-linecap="round"/></svg>
+          <p><b>Sobrepeso:</b> puede coexistir, pero <b>no es requisito</b>. Con peso normal también se evalúa el riesgo metabólico.</p>
+        </div>
+        <p class="memo">Esto fue lo que más nos sorprendió: también puede darse en mujeres delgadas.</p>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="subhead">¿Es irregular este ciclo?</div>
+      <div class="card calc">
+        <div>
+          <label for="cyc" style="font-weight:700">Días entre una menstruación y otra</label>
+          <input type="range" id="cyc" min="15" max="120" value="28">
+          <div class="cbar" aria-hidden="true"><span class="mk" id="cycMk"></span>
+            <span class="lb" style="left:5.7%">21</span><span class="lb" style="left:19%">35</span><span class="lb" style="left:71.4%">90</span></div>
+          <div class="seg" id="menseg" style="margin:0">
+            <button type="button" data-m="0" aria-pressed="false">&lt;1 año de menarquia</button>
+            <button type="button" data-m="1" aria-pressed="false">1 a 3 años</button>
+            <button type="button" data-m="2" aria-pressed="true">Más de 3 años</button>
+          </div>
+        </div>
+        <div>
+          <p class="days"><span id="cycOut">28</span><small>días</small></p>
+          <p class="verdict ok" id="cycV" aria-live="polite">Dentro de lo esperado.</p>
+          <p class="note">Definiciones de la guía internacional <span class="cite">(Teede et al., 2023c)</span>.</p>
+        </div>
+      </div>
+      <div class="chips3">
+        <div><b>&gt;35 d</b><span>oligomenorrea</span></div>
+        <div><b>3 o 6 meses</b><span>sin regla: amenorrea secundaria</span></div>
+        <div><b>15 años</b><span>sin menarquia: amenorrea primaria</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 DIAGNÓSTICO ================= -->
+<section class="band dark c-amber" id="diagnostico">
+  <div class="w">
+    <div class="shead"><span class="bignum" aria-hidden="true">04</span>
+      <div><span class="pill">Diagnóstico</span><h2>Criterios de Rotterdam</h2>
+      <p class="sub">En adultas: 2 de 3, tras excluir otras causas <span class="cite">(Teede et al., 2023c)</span>.</p></div></div>
+
+    <p class="hint">Marca los criterios y mira el diagrama</p>
+    <div class="seg" id="ageseg">
+      <button type="button" data-g="adulta" aria-pressed="true">Adulta</button>
+      <button type="button" data-g="adol" aria-pressed="false">Adolescente</button>
+    </div>
+    <div class="rott">
+      <div class="crit">
+        <button type="button" class="cbtn" data-c="ha" aria-pressed="false"><span class="box">✓</span><span><b>Hiperandrogenismo</b><small>clínico o bioquímico</small></span></button>
+        <button type="button" class="cbtn" data-c="do" aria-pressed="false"><span class="box">✓</span><span><b>Disfunción ovulatoria</b><small>ciclos irregulares o ausentes</small></span></button>
+        <button type="button" class="cbtn" data-c="mop" aria-pressed="false"><span class="box">✓</span><span><b>Morfología poliquística</b><small id="mopSmall">ultrasonido o AMH (solo adultas)</small></span></button>
+        <button type="button" class="cbtn ex" data-c="ex" aria-pressed="false"><span class="box">✓</span><span><b>Otras causas descartadas</b><small>TSH, prolactina, 17-OH progesterona</small></span></button>
+      </div>
+      <div class="result" id="result" aria-live="polite">
+        <svg class="venn" id="venn" viewBox="0 0 300 270" role="img" aria-label="Diagrama de Venn de los tres criterios de Rotterdam y sus fenotipos A, B, C y D">
+          <circle class="vc vha" cx="112" cy="100" r="74"/>
+          <circle class="vc vdo" cx="188" cy="100" r="74"/>
+          <circle class="vc vmop" cx="150" cy="166" r="74"/>
+          <text class="vl" x="48" y="34">HA</text><text class="vl" x="232" y="34">DO</text><text class="vl" x="150" y="262" text-anchor="middle">MOP</text>
+          <text class="vp" data-p="B" x="150" y="62" text-anchor="middle">B</text>
+          <text class="vp" data-p="A" x="150" y="132" text-anchor="middle">A</text>
+          <text class="vp" data-p="C" x="104" y="172" text-anchor="middle">C</text>
+          <text class="vp" data-p="D" x="196" y="172" text-anchor="middle">D</text>
+        </svg>
+        <p class="msg" id="rMsg">Marca los criterios.</p>
+        <p class="ph" id="rPh"></p>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="subhead">Ruta para llegar al diagnóstico</div>
+      <div class="route">
+        <div class="rstep"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="44" rx="8" fill="none" stroke="#F4A940" stroke-width="4"/><path d="M8 24h48M20 6v12M44 6v12" stroke="#F4A940" stroke-width="4" stroke-linecap="round"/><path d="M22 36l20 12M42 36L22 48" stroke="#FF7A5C" stroke-width="4" stroke-linecap="round"/></svg>
+          <b>Ciclos irregulares + signos de andrógenos</b><p>Ya son 2: <b>no necesita ultrasonido ni AMH</b>.</p></div>
+        <span class="rarrow" aria-hidden="true">→</span>
+        <div class="rstep"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 6h16M28 6v34a4 4 0 0 0 8 0V6" fill="none" stroke="#F4A940" stroke-width="4" stroke-linecap="round"/><path d="M28 28h8v12a4 4 0 0 1-8 0z" fill="#F06A9B"/><path d="M14 58h36" stroke="#F4A940" stroke-width="4" stroke-linecap="round"/></svg>
+          <b>Sin signos clínicos</b><p>Testosterona total y libre; si son normales, androstenediona y DHEAS.</p></div>
+        <span class="rarrow" aria-hidden="true">→</span>
+        <div class="rstep"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 54 L32 10 L56 54 Z" fill="none" stroke="#F4A940" stroke-width="4" stroke-linejoin="round"/><g fill="none" stroke="#F06A9B" stroke-width="3"><circle cx="26" cy="40" r="4"/><circle cx="36" cy="36" r="4"/><circle cx="34" cy="46" r="4"/></g></svg>
+          <b>Solo un criterio</b><p>Ultrasonido (≥20 folículos o ≥10 mL) o AMH, <b>solo en adultas</b>.</p></div>
+      </div>
+      <p class="note">Según la guía internacional de 2023 <span class="cite">(Teede et al., 2023c)</span>.</p>
+      <p class="memo r">Lo que nos quedó claro: primero se descartan otras causas y luego se cuentan los criterios.</p>
+    </div>
+
+    <div class="blk grid2">
+      <div>
+        <div class="subhead">Descartar antes</div>
+        <div class="dxs">
+          <div class="dx"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 22c-6-12-24-12-24 6 0 14 14 20 22 14M32 22c6-12 24-12 24 6 0 14-14 20-22 14" fill="#F06A9B" opacity=".85"/><rect x="29" y="18" width="6" height="30" rx="3" fill="#F4EEF8"/></svg><span>Tiroides</span><b>TSH</b></div>
+          <div class="dx"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 30c0-14 10-22 18-22s18 8 18 22c0 6-4 10-10 10H24c-6 0-10-4-10-10z" fill="#8F7BF0" opacity=".8"/><path d="M32 40v8" stroke="#F4EEF8" stroke-width="4"/><circle cx="32" cy="52" r="6" fill="#F4A940"/></svg><span>Hipófisis</span><b>Prolactina</b></div>
+          <div class="dx"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 26 L32 12 L44 26 Z" fill="#F4A940"/><path d="M22 30c-8 4-10 16-6 22 4 6 14 6 18 0 4-6 2-16-4-20" fill="#27B5A5" opacity=".85" transform="translate(6 0)"/></svg><span>Suprarrenal (HSC no clásica)</span><b>17-OH progesterona</b></div>
+        </div>
+        <p class="note">Otros estudios según el cuadro: Cushing, hipogonadismo o tumor si hay virilización rápida <span class="cite">(Teede et al., 2023c)</span>.</p>
+      </div>
+      <div>
+        <div class="subhead">En adolescentes</div>
+        <div class="teen">
+          <div class="tchk"><span class="ok">✓</span>Hiperandrogenismo</div>
+          <div class="tchk"><span class="ok">✓</span>Disfunción ovulatoria persistente</div>
+          <div class="tchk"><span class="x">✕</span>Ultrasonido</div>
+          <div class="tchk"><span class="x">✕</span>AMH</div>
+          <p class="note" style="color:var(--fg);opacity:.8;grid-column:1/-1">Si no alcanza, «en riesgo» y se revalora <span class="cite">(Teede et al., 2023c)</span>.</p>
+        </div>
+        <div class="screen4">
+          <p class="lab">Al diagnóstico, evaluar también</p>
+          <div><span><b>75 g</b>curva de glucosa</span><span><b>Lípidos</b>perfil</span><span><b>PA</b>presión</span><span><b>Ánimo</b>bienestar</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 TRATAMIENTO ================= -->
+<section class="band c-coral" id="tratamiento">
+  <div class="w">
+    <div class="shead"><span class="bignum" aria-hidden="true">05</span>
+      <div><span class="pill">Tratamiento</span><h2>Un plan para cada paciente</h2>
+      <p class="sub">Según síntomas, riesgo metabólico, preferencias y deseo de embarazo <span class="cite">(Teede et al., 2023a)</span>.</p></div></div>
+
+    <div class="base">
+      <div class="ring">BASE<br>PARA<br>TODAS</div>
+      <div class="habits">
+        <div><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="16" fill="none" stroke="#27B5A5" stroke-width="3.5"/><path d="M16 26a8 8 0 0 0 16 0" fill="#27B5A5"/><path d="M6 8v12M10 8v12M8 20v20M42 8c-4 2-4 10 0 12v20" stroke="#F4EEF8" stroke-width="3" stroke-linecap="round" fill="none"/></svg><span>Comer equilibrado</span></div>
+        <div><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="30" cy="8" r="5" fill="#F4A940"/><path d="M28 16l-8 10 8 6-4 12M20 26l-10 2M28 22l8 6 6-2" stroke="#F4EEF8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>Moverse</span></div>
+        <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h32v20H22l-8 8v-8H8z" fill="none" stroke="#8F7BF0" stroke-width="3.5" stroke-linejoin="round"/><path d="M16 20h16" stroke="#F4EEF8" stroke-width="3.5" stroke-linecap="round"/></svg><span>Apoyo conductual</span></div>
+        <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40C6 28 6 12 16 10c4-1 7 1 8 4 1-3 4-5 8-4 10 2 10 18-8 30z" fill="#F06A9B"/></svg><span>Bienestar emocional</span></div>
+      </div>
+      <p class="bnote">Sirve <b>aunque no se baje de peso</b>; sostenible, sin dietas extremas <span class="cite">(Teede et al., 2023a)</span>.</p>
+    </div>
+
+    <div class="blk">
+      <div class="subhead">Arma el plan: elige los objetivos</div>
+      <div class="goals" id="goals">
+        <button type="button" class="goal" data-g="ciclo" aria-pressed="true"><span class="gi">📅</span><b>Ciclos irregulares</b></button>
+        <button type="button" class="goal" data-g="piel" aria-pressed="false"><span class="gi">🪞</span><b>Hirsutismo o acné</b></button>
+        <button type="button" class="goal" data-g="meta" aria-pressed="false"><span class="gi">🩸</span><b>Riesgo metabólico</b></button>
+        <button type="button" class="goal" data-g="emb" aria-pressed="false"><span class="gi">👶</span><b>Busca embarazo</b></button>
+      </div>
+      <div class="plan" id="plan" aria-live="polite"></div>
+    </div>
+
+    <div class="blk">
+      <div class="subhead">¿Por qué regular los sangrados?</div>
+      <div class="endo">
+        <div><b>Sin ovulación</b><span>no hay progesterona</span></div>
+        <span class="earr" aria-hidden="true">→</span>
+        <div><b>Estrógeno sin freno</b><span>sobre el endometrio</span></div>
+        <span class="earr" aria-hidden="true">→</span>
+        <div class="bad"><b>Hiperplasia endometrial</b><span>riesgo que se previene</span></div>
+      </div>
+      <p class="memo">No hay un tratamiento único: se arma según lo que necesita cada paciente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section class="band dark c-violet" id="quiz">
+  <div class="w">
+    <div class="shead"><span class="bignum" aria-hidden="true">?</span>
+      <div><span class="pill">Pon a prueba lo aprendido</span><h2>¿Mito o realidad?</h2></div></div>
+    <div class="quiz" id="quizBox">
+      <div class="q" data-a="mito"><p class="st">Si el ultrasonido muestra ovarios poliquísticos, ya es SMPO.</p>
+        <div class="opts"><button type="button" data-v="mito">MITO</button><button type="button" data-v="realidad">REALIDAD</button></div>
+        <p class="ans"><b>Mito.</b> La imagen sola no basta: se necesitan 2 de 3 criterios y excluir otras causas.</p></div>
+      <div class="q" data-a="realidad"><p class="st">Una mujer con peso normal puede tener SMPO.</p>
+        <div class="opts"><button type="button" data-v="mito">MITO</button><button type="button" data-v="realidad">REALIDAD</button></div>
+        <p class="ans"><b>Realidad.</b> La obesidad puede coexistir, pero no es requisito; la resistencia a la insulina también ocurre sin ella.</p></div>
+      <div class="q" data-a="mito"><p class="st">Una relación LH/FSH elevada es necesaria para diagnosticarlo.</p>
+        <div class="opts"><button type="button" data-v="mito">MITO</button><button type="button" data-v="realidad">REALIDAD</button></div>
+        <p class="ans"><b>Mito.</b> Puede verse en algunas pacientes, pero no es necesaria ni suficiente.</p></div>
+      <div class="q" data-a="mito"><p class="st">En adolescentes se usa la AMH para confirmar el diagnóstico.</p>
+        <div class="opts"><button type="button" data-v="mito">MITO</button><button type="button" data-v="realidad">REALIDAD</button></div>
+        <p class="ans"><b>Mito.</b> En adolescentes no se usan ni la AMH ni el ultrasonido.</p></div>
+      <div class="q" data-a="realidad"><p class="st">Los «quistes» del ovario son, en realidad, folículos detenidos.</p>
+        <div class="opts"><button type="button" data-v="mito">MITO</button><button type="button" data-v="realidad">REALIDAD</button></div>
+        <p class="ans"><b>Realidad.</b> Son folículos antrales que no llegaron a ser dominantes.</p></div>
+      <div class="q" data-a="realidad"><p class="st">El letrozol es la primera línea para inducir la ovulación.</p>
+        <div class="opts"><button type="button" data-v="mito">MITO</button><button type="button" data-v="realidad">REALIDAD</button></div>
+        <p class="ans"><b>Realidad.</b> En infertilidad por anovulación, si no hay otras causas que cambien el plan.</p></div>
+    </div>
+    <p class="qscore" id="qscore" aria-live="polite">0 de 6 respondidas</p>
+  </div>
+</section>
+
+<!-- ================= CIERRE ================= -->
+<section class="band dark closing" style="background:radial-gradient(circle at 50% 0%, rgba(240,106,155,.30) 0, transparent 55%), #1A1030">
+  <div class="w">
+    <span class="pill">La idea más importante</span>
+    <h2 style="margin-top:20px">Más allá <em>del ovario</em></h2>
+    <p>El SMPO une hormonas, metabolismo y reproducción. Diagnosticarlo bien y tratarlo según cada paciente protege su salud a lo largo de toda la vida.</p>
+    <a class="cta" href="#inicio">↑ VOLVER AL INICIO</a>
+  </div>
+</section>
+
+<!-- ================= CRÉDITOS ================= -->
+<section class="band c-violet" id="creditos">
+  <div class="w">
+    <span class="pill">Elaborado por</span>
+    <div class="credits" style="margin-top:26px">
+      <dl style="margin:0">
+        <dt>Equipo</dt><dd>7</dd>
+        <dt>Grupo</dt><dd>5-4</dd>
+        <dt>Docente</dt><dd>Jonkani Espinoza López</dd>
+      </dl>
+      <div>
+        <div class="subhead">Integrantes</div>
+        <ol class="members">
+          <li><span>AB</span>Barraza López Alexia Sarahi</li>
+          <li><span>AH</span>Herrera Ureña Angela Guadalupe</li>
+          <li><span>HI</span>Iturbide Palacios Heidy Gabriela</li>
+          <li><span>JM</span>Muñoz Zavala Janeth Stefania</li>
+          <li><span>UV</span>Villalobos Zatarain Uriel Antonio</li>
+        </ol>
+        <p class="sign">con cariño, Equipo 7 ♡</p>
+      </div>
+    </div>
+
+    <div class="blk" id="referencias">
+      <div class="subhead">Referencias · APA 7.ª edición</div>
+      <p class="reflegend">Origen de cada fuente:<span class="org mx">México</span><span class="org us">EUA</span><span class="org int">Internacional</span></p>
+      <ol class="refs">
+        <li>American College of Obstetricians and Gynecologists. (2018). ACOG Practice Bulletin No. 194: Polycystic ovary syndrome. <i>Obstetrics &amp; Gynecology, 131</i>(6), e157–e171. https://doi.org/10.1097/AOG.0000000000002656 <span class="org us">EUA</span></li>
+        <li>Eunice Kennedy Shriver National Institute of Child Health and Human Development. (2024, 15 de noviembre). <i>Sobre el síndrome de ovario poliquístico (PCOS)</i>. National Institutes of Health. https://espanol.nichd.nih.gov/salud/temas/PCOS/informacion <span class="org us">EUA</span></li>
+        <li>Legro, R. S., Arslanian, S. A., Ehrmann, D. A., Hoeger, K. M., Murad, M. H., Pasquali, R., &amp; Welt, C. K. (2013). Diagnosis and treatment of polycystic ovary syndrome: An Endocrine Society clinical practice guideline. <i>The Journal of Clinical Endocrinology &amp; Metabolism, 98</i>(12), 4565–4592. https://doi.org/10.1210/jc.2013-2350 <span class="org us">EUA</span></li>
+        <li>Rosenfield, R. L., &amp; Ehrmann, D. A. (2016). The pathogenesis of polycystic ovary syndrome (PCOS): The hypothesis of PCOS as functional ovarian hyperandrogenism revisited. <i>Endocrine Reviews, 37</i>(5), 467–520. https://doi.org/10.1210/er.2015-1104 <span class="org us">EUA</span></li>
+        <li>Secretaría de Salud. (2010). <i>Diagnóstico y tratamiento del síndrome de ovarios poliquísticos</i> (Guía de Práctica Clínica SSA-293-10). Centro Nacional de Excelencia Tecnológica en Salud. http://www.cenetec.gob.mx/spry/gpc/catalogoMaestroGPC_no_js.html <span class="org mx">México</span></li>
+        <li>Teede, H. J., Khomami, M. B., Morman, R., Laven, J. S. E., Joham, A. E., Costello, M. F., Patil, M., Rees, D. A., Berry, L., Cree, M. G., Zhao, H., Norman, R. J., Dokras, A., Piltonen, T., Amao, S., Amiri, M., Andrews, C., Arcari, A., Arlt, W., . . . Zhang, Y. (2026). Polyendocrine metabolic ovarian syndrome, the new name for polycystic ovary syndrome: A multistep global consensus process. <i>The Lancet, 407</i>(10545), 2329–2339. https://doi.org/10.1016/S0140-6736(26)00717-8 <span class="org int">Internacional</span></li>
+        <li>Teede, H. J., Misso, M. L., Costello, M. F., Dokras, A., Laven, J., Moran, L., Piltonen, T., Norman, R. J., &amp; International PCOS Network. (2018). Recommendations from the international evidence-based guideline for the assessment and management of polycystic ovary syndrome. <i>Human Reproduction, 33</i>(9), 1602–1618. https://doi.org/10.1093/humrep/dey256 <span class="org int">Internacional</span></li>
+        <li>Teede, H. J., Tay, C. T., Laven, J. J. E., Dokras, A., Moran, L. J., Piltonen, T. T., Costello, M. F., Boivin, J., Redman, L. M., Boyle, J. A., Norman, R. J., Mousa, A., Joham, A. E., &amp; International PCOS Network. (2023a). Recommendations from the 2023 International Evidence-based Guideline for the Assessment and Management of Polycystic Ovary Syndrome. <i>Fertility and Sterility, 120</i>(4), 767–793. https://doi.org/10.1016/j.fertnstert.2023.07.025 <span class="org us">Internacional · publicada en EUA</span></li>
+        <li>Teede, H. J., Tay, C. T., Laven, J. J. E., Dokras, A., Moran, L. J., Piltonen, T. T., Costello, M. F., Boivin, J., Redman, L. M., Boyle, J. A., Norman, R. J., Mousa, A., Joham, A. E., &amp; International PCOS Network. (2023b). Recommendations from the 2023 International Evidence-based Guideline for the Assessment and Management of Polycystic Ovary Syndrome. <i>Human Reproduction, 38</i>(9), 1655–1679. https://doi.org/10.1093/humrep/dead156 <span class="org int">Internacional</span></li>
+        <li>Teede, H. J., Tay, C. T., Laven, J. J. E., Dokras, A., Moran, L. J., Piltonen, T. T., Costello, M. F., Boivin, J., Redman, L. M., Boyle, J. A., Norman, R. J., Mousa, A., &amp; Joham, A. E. (2023c). Recommendations from the 2023 International Evidence-based Guideline for the Assessment and Management of Polycystic Ovary Syndrome. <i>The Journal of Clinical Endocrinology &amp; Metabolism, 108</i>(10), 2447–2469. https://doi.org/10.1210/clinem/dgad463 <span class="org us">Internacional · publicada en EUA</span></li>
+        <li>Wang, K., Li, Y., &amp; Chen, Y. (2023). Androgen excess: A hallmark of polycystic ovary syndrome. <i>Frontiers in Endocrinology, 14</i>, 1273542. https://doi.org/10.3389/fendo.2023.1273542 <span class="org int">Internacional</span></li>
+        <li>World Health Organization. (2026, 22 de enero). <i>Polycystic ovary syndrome</i>. https://www.who.int/news-room/fact-sheets/detail/polycystic-ovary-syndrome <span class="org int">Internacional</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+<footer>SMPO · apuntes del Equipo 7 · Grupo 5-4 · con fines educativos, no sustituye la consulta médica</footer>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  function press(sel,b){ $$(sel).forEach(function(x){x.setAttribute("aria-pressed",String(x===b))}); }
+
+  // ---- 02 fisiopatología ----
+  var MAP={0:{n:[1,2,3,4,5,6,7],a:[1,2,3,4,5,6]},1:{n:[1],a:[1]},2:{n:[2],a:[1,2]},3:{n:[3],a:[3]},4:{n:[4,5],a:[4]},5:{n:[5,6,7],a:[5]},6:{n:[5,1,3],a:[6]}};
+  var NODE2STEP={1:1,2:2,3:3,4:4,5:4,6:5,7:5};
+  function fshow(s){
+    var m=MAP[s];
+    $$("#fsvg .node").forEach(function(g){g.classList.toggle("on", s!==0 && m.n.indexOf(+g.dataset.n)>-1)});
+    $$("#fsvg .arr,#fsvg .alab").forEach(function(p){var on=m.a.indexOf(+p.dataset.a)>-1;p.classList.toggle("on",s!==0&&on);p.style.opacity=(s===0||on)?1:.25;
+      if(p.tagName==="path")p.setAttribute("marker-end",(s!==0&&on)?"url(#ahon)":"url(#ah)")});
+    $$(".fstep").forEach(function(d){d.classList.toggle("on",+d.dataset.f===s)});
+    press("#fseg button",$('#fseg button[data-s="'+s+'"]'));
+  }
+  $("#fseg").addEventListener("click",function(e){var b=e.target.closest("button");if(b)fshow(+b.dataset.s)});
+  $$("#fsvg .node").forEach(function(g){
+    function go(){fshow(NODE2STEP[g.dataset.n])}
+    g.addEventListener("click",go);
+    g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});
+  });
+  fshow(0);
+
+  $("#ovseg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var o=+b.dataset.o;
+    press("#ovseg button",b);$("#ovsvg").classList.toggle("s1",o===1);
+    $$(".ovtxt").forEach(function(p){p.classList.toggle("on",+p.dataset.o===o)})});
+
+  // ---- 03 figura ----
+  $$(".bhot").forEach(function(b){b.setAttribute("aria-pressed","false");b.addEventListener("click",function(){
+    press(".bhot",b);$$(".bpan").forEach(function(t){t.classList.toggle("on",t.dataset.b===b.dataset.b)});
+  })});
+
+  var men=2;
+  function cyc(){
+    var d=+$("#cyc").value, v=$("#cycV"), t, c;
+    $("#cycOut").textContent=d;
+    $("#cycMk").style.left=((d-15)/(120-15)*100)+"%";
+    if(men===0){t="El primer año tras la menarquia, la irregularidad es normal.";c="neu";}
+    else if(d>90){t="Más de 90 días: irregular a cualquier edad tras el primer año.";c="bad";}
+    else if(men===1){ if(d<21||d>45){t="Irregular: entre 1 y 3 años, el rango es de 21 a 45 días.";c="bad";}
+                      else {t="Normal para 1 a 3 años de menarquia (21 a 45 días).";c="ok";} }
+    else { if(d<21){t="Irregular: menos de 21 días.";c="bad";}
+           else if(d>35){t="Irregular: más de 35 días (oligomenorrea).";c="bad";}
+           else {t="Normal: entre 21 y 35 días.";c="ok";} }
+    v.textContent=t; v.className="verdict "+c;
+  }
+  $("#cyc").addEventListener("input",cyc);
+  $("#menseg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;men=+b.dataset.m;press("#menseg button",b);cyc()});
+  cyc();
+
+  // ---- 04 diagnóstico ----
+  var st={ha:false,do:false,mop:false,ex:false}, grp="adulta";
+  function diag(){
+    var teen=grp==="adol", mopB=$('.cbtn[data-c="mop"]');
+    if(teen){st.mop=false;mopB.setAttribute("aria-disabled","true");$("#mopSmall").textContent="no se usa en adolescentes";}
+    else{mopB.removeAttribute("aria-disabled");$("#mopSmall").textContent="ultrasonido o AMH (solo adultas)";}
+    $$(".cbtn").forEach(function(b){b.setAttribute("aria-pressed",String(st[b.dataset.c]))});
+    $(".vha").classList.toggle("on",st.ha);$(".vdo").classList.toggle("on",st.do);$(".vmop").classList.toggle("on",st.mop);$(".vmop").classList.toggle("off",teen);
+    var n=(st.ha?1:0)+(st.do?1:0)+(st.mop?1:0), col, msg, ph="", key=(st.ha?"H":"")+(st.do?"D":"")+(st.mop?"M":"");
+    var P={HDM:"A",HD:"B",HM:"C",DM:"D"}[key]||"";
+    $$(".vp").forEach(function(t){t.classList.toggle("on",!teen&&t.dataset.p===P)});
+    if(teen){
+      if(st.ha&&st.do){ if(st.ex){col="#27B5A5";msg="✓ Cumple criterios en adolescente.";}else{col="#F4A940";msg="Falta excluir otras causas.";} }
+      else if(n===1){col="#F4A940";msg="Un solo rasgo: «en riesgo», revalorar después.";}
+      else{col="#B7ACC9";msg="Se requieren hiperandrogenismo y disfunción ovulatoria.";}
+    } else {
+      if(n>=2){ if(st.ex){col="#27B5A5";msg="✓ Cumple Rotterdam: SMPO.";}else{col="#F4A940";msg="2 o más criterios: falta excluir otras causas.";}
+        ph={A:"Fenotipo A: los tres criterios.",B:"Fenotipo B: HA + DO.",C:"Fenotipo C: HA + MOP.",D:"Fenotipo D: DO + MOP."}[P]||"";
+      } else if(n===1){col="#F06A9B";msg="1 criterio: no alcanza.";}
+      else{col="#B7ACC9";msg="Marca los criterios.";}
+    }
+    $("#result").style.setProperty("--rcol",col);
+    $("#rMsg").textContent=msg;$("#rPh").textContent=ph;
+  }
+  $$(".cbtn").forEach(function(b){b.addEventListener("click",function(){if(b.getAttribute("aria-disabled")==="true")return;st[b.dataset.c]=!st[b.dataset.c];diag()})});
+  $("#ageseg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;grp=b.dataset.g;press("#ageseg button",b);diag()});
+  diag();
+
+  // ---- 05 tratamiento ----
+  var goals={ciclo:true,piel:false,meta:false,emb:false};
+  var I={
+    aco:'<svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="32" rx="8" fill="none" stroke="currentColor" stroke-width="3"/><g fill="currentColor"><circle cx="16" cy="18" r="3.5"/><circle cx="24" cy="18" r="3.5"/><circle cx="32" cy="18" r="3.5"/><circle cx="16" cy="30" r="3.5"/><circle cx="24" cy="30" r="3.5"/><circle cx="32" cy="30" r="3.5" opacity=".35"/></g></svg>',
+    anti:'<svg viewBox="0 0 48 48"><polygon points="24,6 39,15 39,33 24,42 9,33 9,15" fill="none" stroke="currentColor" stroke-width="3"/><text x="24" y="30" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="15" fill="currentColor">T</text><path d="M10 40L38 8" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>',
+    met:'<svg viewBox="0 0 48 48"><rect x="8" y="16" width="32" height="16" rx="8" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(-35 24 24)"/><path d="M18 30l12-12" stroke="currentColor" stroke-width="3"/></svg>',
+    let:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="24" r="8" fill="currentColor" opacity=".35"/><circle cx="24" cy="24" r="3" fill="currentColor"/></svg>',
+    pause:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="3"/><path d="M19 16v16M29 16v16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>'};
+  function rx(tag,title,body,warn,c,t,ic){return '<div class="rx" style="--rxc:'+c+';--rxt:'+t+'"><span class="rxi" style="color:'+t+'">'+I[ic]+'</span><div><span class="tag">'+tag+'</span><b>'+title+'</b>'+body+(warn?'<p class="warn">'+warn+'</p>':'')+'</div></div>'}
+  function plan(){
+    var h="", e=goals.emb;
+    if(goals.ciclo && !e) h+=rx("Ciclos y endometrio","Anticonceptivos combinados","<p>Regulan el sangrado y bajan los andrógenos. Alternativas: progestágeno cíclico o DIU con levonorgestrel.</p>","","#FF7A5C","#C2452A","aco");
+    if(goals.piel && !e) h+=rx("Hirsutismo y acné","Combinados → antiandrógeno","<p>Primero anticonceptivos (varios meses). Si a los ~6 meses no basta, se agrega un antiandrógeno.</p>","Antiandrógeno solo con anticoncepción eficaz.","#8F7BF0","#5B45C4","anti");
+    if(goals.meta) h+=rx("Metabólico","Metformina","<p>Para objetivos metabólicos (IMC ≥25, glucosa alterada). Se sube la dosis poco a poco por efectos digestivos.</p>","No reemplaza el estilo de vida.","#27B5A5","#0D7A6E","met");
+    if(e){
+      h+=rx("Busca embarazo","Letrozol: primera línea","<p>Induce la ovulación. Si no funciona: gonadotropinas o reproducción asistida con un equipo especializado <span class=cite>(ACOG, 2018; Teede et al., 2023a)</span>.</p>","","#F06A9B","#B8336A","let");
+      if(goals.ciclo||goals.piel) h+=rx("Mientras busca embarazo","Se pausan anticonceptivos y antiandrógenos","<p>El objetivo pasa a ser ovular.</p>","","#F4A940","#9A600A","pause");
+    }
+    if(!h) h='<p class="empty">Elige al menos un objetivo.</p>';
+    $("#plan").innerHTML=h;
+  }
+  $("#goals").addEventListener("click",function(e){var b=e.target.closest(".goal");if(!b)return;var g=b.dataset.g;goals[g]=!goals[g];b.setAttribute("aria-pressed",String(goals[g]));plan()});
+  plan();
+
+  // ---- quiz ----
+  var done=0, ok=0;
+  $("#quizBox").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var q=b.closest(".q");if(q.classList.contains("done"))return;
+    var right=b.dataset.v===q.dataset.a;q.classList.add("done",right?"right":"wrong");done++;if(right)ok++;
+    $("#qscore").textContent=done<6?(done+" de 6 respondidas · "+ok+" correctas"):("¡Listo! "+ok+" de 6 correctas");});
+})();
+</script>
+</body>
+</html>
